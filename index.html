@@ -498,4 +498,43 @@ stories=load(ARCHIVE_KEY).filter(n=>n&&n.id&&n.title);videos=load(VIDEO_KEY).fil
 })();
 </script>
 <script data-goatcounter="https://gunnerkiller.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body></html>
+<!-- STICKY FOOTER AD -->
+<style>
+  .sticky-ad {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    text-align: center;
+    z-index: 9999;
+    padding: 5px 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+  }
+  .sticky-ad-close {
+    position: absolute;
+    top: -12px;
+    right: 8px;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  body {
+    padding-bottom: 90px !important;
+  }
+</style>
+
+<div class="sticky-ad" id="stickyAd">
+  <button class="sticky-ad-close" onclick="document.getElementById('stickyAd').style.display='none'">x</button>
+  
+  <ins data-tr-zone="01M8YBVMDFF2XJDKR1EQYE9Z8V">
+    <script type="text/javascript" async src="https://s.ad.twinrdengine.com/adlib.js"></script>
+  </ins>
+</div>
+<!-- FIM STICKY FOOTER AD -->
+  </body></html>
