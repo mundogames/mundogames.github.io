@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<link rel="canonical" href="https://www.mundogames.co.mz/renda-limpa.html">
+<meta name="description" content="RENDA LIMPA — Vagas legítimas e formas honestas de ganhar dinheiro. 100% legal e transparente.">
+<title>RENDA LIMPA — Oportunidades | MundoGames</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a1628;
+  --panel: #122036;
+  --panel2: #1a2d4a;
+  --line: #2a4060;
+  --text: #f0f6ff;
+  --muted: #8ba3c4;
+  --accent: #00c853;
+  --accent2: #00e5ff;
+  --wa: #25D366;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+body { overflow-x: hidden; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+
+.topbar {
+  height: 70px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(10, 22, 40, 0.95);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.topbar-inner {
+  max-width: 1200px;
+  height: 100%;
+  margin: auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.8px;
+}
+.brand span {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav a {
+  color: #b0c4de;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+.nav a:hover {
+  background: var(--panel2);
+  color: #fff;
+}
+.nav .active {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(0,200,83,0.25), rgba(0,229,255,0.15));
+  border: 1px solid rgba(0,200,83,0.4);
+}
+
+/* WhatsApp Channel Banner */
+.wa-banner {
+  background: linear-gradient(135deg, #0d2818 0%, #0a1f2e 100%);
+  border-bottom: 1px solid rgba(37, 211, 102, 0.25);
+  padding: 14px 20px;
+}
+.wa-banner-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.wa-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.wa-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #25D366;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+}
+.wa-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: #fff;
+}
+.wa-text strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 2px;
+}
+.wa-text span {
+  font-size: 13px;
+  color: #a8d5b8;
+  line-height: 1.4;
+}
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #25D366;
+  color: #003d1f;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35);
+  transition: 0.2s;
+}
+.wa-btn:hover {
+  background: #2be074;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(37, 211, 102, 0.45);
+}
+.wa-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: #003d1f;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+
+.hero {
+  background: linear-gradient(145deg, #122036 0%, #0d1f35 50%, #0a2a22 100%);
+  border: 1px solid rgba(0,200,83,0.25);
+  border-radius: 24px;
+  padding: 40px 36px;
+  margin-bottom: 36px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0,200,83,0.15), transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  color: var(--accent);
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-size: clamp(32px, 6vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+  margin: 0 0 16px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ffffff 30%, #a0f0c0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 560px;
+  margin: 0 0 28px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none;
+  border: 0;
+  transition: 0.2s;
+}
+.hero-btn.main {
+  background: linear-gradient(135deg, #00c853, #00e676);
+  color: #003d1f;
+  box-shadow: 0 6px 24px rgba(0,200,83,0.4);
+}
+.hero-btn.main:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,200,83,0.5); }
+.hero-btn.sec {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.hero-btn.sec:hover { background: rgba(255,255,255,0.14); }
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+  align-items: start;
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-title span {
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(0,200,83,0.15);
+  color: var(--accent);
+  padding: 5px 12px;
+  border-radius: 99px;
+  letter-spacing: 0.5px;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 24px;
+}
+
+.opps-grid {
+  display: grid;
+  gap: 20px;
+}
+.opp-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.25s;
+  display: grid;
+  grid-template-columns: 180px 1fr;
+}
+.opp-card:hover {
+  border-color: rgba(0,200,83,0.45);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+}
+.opp-media {
+  position: relative;
+  min-height: 160px;
+  background: linear-gradient(145deg, #1a3a2a, #0d2840);
+  overflow: hidden;
+}
+.opp-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.opp-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 6px 11px;
+  border-radius: 99px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.badge-vaga { color: #00e676; border-color: rgba(0,230,118,0.4); }
+.badge-renda { color: #ffd740; border-color: rgba(255,215,64,0.4); }
+.badge-dica { color: #40c4ff; border-color: rgba(64,196,255,0.4); }
+.opp-body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.opp-body h2 {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.6px;
+  margin: 0 0 8px;
+  line-height: 1.25;
+  color: #fff;
+}
+.opp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.opp-desc {
+  font-size: 14px;
+  color: #b0c4de;
+  line-height: 1.55;
+  margin: 0 0 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.opp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.salary {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.btn-ver {
+  background: linear-gradient(135deg, #00c853, #00b0ff);
+  color: #fff;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 11px;
+  font-weight: 800;
+  font-size: 13px;
+  text-decoration: none;
+  transition: 0.2s;
+  display: inline-block;
+}
+.btn-ver:hover { filter: brightness(1.1); transform: scale(1.03); }
+
+.articles {
+  margin-top: 48px;
+}
+.article-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  margin-bottom: 28px;
+  transition: 0.25s;
+}
+.article-card:hover {
+  border-color: rgba(0,229,255,0.35);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.3);
+}
+.article-cover {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #1a3a5c, #0d2a20);
+  display: block;
+}
+.article-content {
+  padding: 32px 36px 36px;
+}
+.article-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent2);
+  background: rgba(0,229,255,0.12);
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+.article-content h2 {
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 900;
+  letter-spacing: -1.4px;
+  line-height: 1.15;
+  margin: 0 0 16px;
+  color: #fff;
+}
+.article-meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 22px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.article-body {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #c8d6e8;
+}
+.article-body p {
+  margin: 0 0 18px;
+}
+.article-body h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  margin: 28px 0 12px;
+  letter-spacing: -0.5px;
+}
+.article-body ul {
+  padding-left: 22px;
+  margin: 0 0 18px;
+}
+.article-body li {
+  margin-bottom: 8px;
+}
+
+.side {
+  position: sticky;
+  top: 90px;
+}
+.side-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+.side-card h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0 0 14px;
+}
+.side-card p, .side-card li {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.side-card ul {
+  padding-left: 18px;
+  margin: 8px 0;
+}
+.tip-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.tip-item:last-child { border-bottom: 0; }
+.tip-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(0,200,83,0.2), rgba(0,229,255,0.15));
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  font-weight: 800;
+  color: var(--accent);
+}
+.tip-text strong {
+  display: block;
+  font-size: 13px;
+  color: #fff;
+  margin-bottom: 3px;
+}
+.tip-text span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.badge-clean {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,200,83,0.15);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: 99px;
+  margin-top: 8px;
+}
+
+.cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.cat-btn {
+  padding: 9px 16px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+.cat-btn:hover, .cat-btn.active {
+  background: linear-gradient(135deg, rgba(0,200,83,0.2), rgba(0,229,255,0.12));
+  border-color: rgba(0,200,83,0.45);
+  color: #fff;
+}
+
+.footer {
+  margin-top: 60px;
+  border-top: 1px solid var(--line);
+  padding: 40px 20px 30px;
+  background: #08111f;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 32px;
+}
+.footer-brand {
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  text-decoration: none;
+}
+.footer-brand span {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.footer p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 12px;
+  max-width: 300px;
+}
+.footer h4 {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #a0b4cc;
+  margin: 0 0 14px;
+}
+.footer a {
+  display: block;
+  color: #8ba3c4;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+.footer a:hover { color: #fff; }
+.footer-copy {
+  max-width: 1200px;
+  margin: 28px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: #5a7088;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .side { position: static; }
+  .opp-card { grid-template-columns: 1fr; }
+  .opp-media { height: 180px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .wa-banner-inner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+  }
+  .wa-btn {
+    justify-content: center;
+    width: 100%;
+  }
+}
+@media (max-width: 560px) {
+  .hero { padding: 28px 20px; }
+  .hero h1 { font-size: 28px; }
+  .article-content { padding: 24px 20px; }
+  .article-cover { height: 200px; }
+  .nav a:nth-child(1), .nav a:nth-child(2) { display: none; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .topbar-inner { padding: 0 12px; }
+  .brand { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">MUNDOGAMES <span>· RENDA LIMPA</span></a>
+    <nav class="nav" aria-label="Navegação Renda Limpa">
+      <a href="/">MundoGames</a>
+      <a href="#vagas">Oportunidades</a>
+      <a href="#formas">Formas de Ganhar</a>
+      <a href="#noticias" class="active">Guias</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Banner Canal WhatsApp -->
+<div class="wa-banner">
+  <div class="wa-banner-inner">
+    <div class="wa-banner-left">
+      <div class="wa-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </div>
+      <div class="wa-text">
+        <strong>Faça parte do nosso canal no WhatsApp</strong>
+        <span>Receba vagas e oportunidades legítimas em primeira mão, todos os dias.</span>
+      </div>
+    </div>
+    <a class="wa-btn" href="https://whatsapp.com/channel/0029VbE5svvI1rcqU7R0DD1j" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Entrar no Canal
+    </a>
+  </div>
+</div>
+
+<main class="page">
+
+  <section class="hero">
+    <div class="hero-eyebrow">100% LEGAL • TRANSPARENTE • HONESTO</div>
+    <h1>Vagas reais e formas limpas de ganhar dinheiro</h1>
+    <p>Descubra oportunidades de emprego, freelas e negócios digitais totalmente legais. Sem esquemas, sem promessas falsas — apenas caminhos honestos para construir a sua renda.</p>
+    <div class="hero-actions">
+      <a href="#vagas" class="hero-btn main">Ver Vagas Disponíveis</a>
+      <a href="#formas" class="hero-btn sec">Formas de Ganhar</a>
+    </div>
+  </section>
+
+  <div class="main-grid">
+    <div class="content">
+
+      <div class="cats" id="cats">
+        <button class="cat-btn active" data-cat="all">Todas</button>
+        <button class="cat-btn" data-cat="vaga">Vagas de Emprego</button>
+        <button class="cat-btn" data-cat="renda">Renda Extra</button>
+        <button class="cat-btn" data-cat="digital">Negócio Digital</button>
+        <button class="cat-btn" data-cat="dica">Dicas & Guias</button>
+      </div>
+
+      <section id="vagas"><span id="formas" aria-hidden="true"></span>
+        <h2 class="section-title">Oportunidades em Destaque <span>HOJE</span></h2>
+        <p class="section-sub">Vagas e ideias legítimas atualizadas regularmente. Tudo verificado e transparente.</p>
+
+        <div class="opps-grid" id="oppsGrid">
+
+          <article class="opp-card" data-cat="vaga">
+            <div class="opp-media">
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&h=300&fit=crop" alt="Equipe trabalhando">
+              <span class="opp-badge badge-vaga">VAGA</span>
+            </div>
+            <div class="opp-body">
+              <h2>Assistente Administrativo Remoto</h2>
+              <div class="opp-meta">
+                <span>📍 Remoto (Moçambique / CPLP)</span>
+                <span>🕒 Tempo integral</span>
+              </div>
+              <p class="opp-desc">Empresa de serviços precisa de pessoa organizada para gestão de emails, agendamento e suporte administrativo. Experiência prévia é um plus.</p>
+              <div class="opp-footer">
+                <div class="salary">15.000 – 22.000 MZN</div>
+                <a href="#" class="btn-ver">Ver detalhes</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="opp-card" data-cat="renda">
+            <div class="opp-media">
+              <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop" alt="Vendas">
+              <span class="opp-badge badge-renda">RENDA EXTRA</span>
+            </div>
+            <div class="opp-body">
+              <h2>Venda de Produtos Digitais Próprios</h2>
+              <div class="opp-meta">
+                <span>💻 100% Online</span>
+                <span>⏱ Flexível</span>
+              </div>
+              <p class="opp-desc">Crie e venda e-books, templates, cursos curtos ou planilhas. Modelo totalmente legal e escalável. Ideal para quem tem conhecimento em alguma área.</p>
+              <div class="opp-footer">
+                <div class="salary">Renda variável</div>
+                <a href="#noticia1" class="btn-ver">Como começar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="opp-card" data-cat="vaga">
+            <div class="opp-media">
+              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=300&fit=crop" alt="Atendimento">
+              <span class="opp-badge badge-vaga">VAGA</span>
+            </div>
+            <div class="opp-body">
+              <h2>Atendimento ao Cliente (Chat / WhatsApp)</h2>
+              <div class="opp-meta">
+                <span>📍 Remoto</span>
+                <span>🕒 Part-time ou Full</span>
+              </div>
+              <p class="opp-desc">Loja online busca pessoas com boa escrita e paciência para atender clientes via chat e WhatsApp. Treinamento fornecido.</p>
+              <div class="opp-footer">
+                <div class="salary">12.000 – 18.000 MZN</div>
+                <a href="#" class="btn-ver">Candidatar-se</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="opp-card" data-cat="digital">
+            <div class="opp-media">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop" alt="Marketing digital">
+              <span class="opp-badge badge-renda">NEGÓCIO DIGITAL</span>
+            </div>
+            <div class="opp-body">
+              <h2>Gestão de Redes Sociais para Pequenos Negócios</h2>
+              <div class="opp-meta">
+                <span>📱 Freelance</span>
+                <span>🌍 Qualquer lugar</span>
+              </div>
+              <p class="opp-desc">Muitos negócios locais precisam de alguém para publicar conteúdo, responder mensagens e criar artes simples. Pode começar com 2–3 clientes.</p>
+              <div class="opp-footer">
+                <div class="salary">Por cliente / mês</div>
+                <a href="#noticia2" class="btn-ver">Ver guia</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="opp-card" data-cat="dica">
+            <div class="opp-media">
+              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=300&fit=crop" alt="Estudos">
+              <span class="opp-badge badge-dica">GUIA</span>
+            </div>
+            <div class="opp-body">
+              <h2>Como Criar um Currículo que Chama Atenção</h2>
+              <div class="opp-meta">
+                <span>📄 Gratuito</span>
+                <span>⏱ 10 min de leitura</span>
+              </div>
+              <p class="opp-desc">Modelo prático e atualizado para candidaturas online e presenciais. Inclui o que colocar e o que evitar em 2026.</p>
+              <div class="opp-footer">
+                <div class="salary">Guia completo</div>
+                <a href="#noticia3" class="btn-ver">Ler agora</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="opp-card" data-cat="renda">
+            <div class="opp-media">
+              <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=400&h=300&fit=crop" alt="Programação">
+              <span class="opp-badge badge-renda">RENDA EXTRA</span>
+            </div>
+            <div class="opp-body">
+              <h2>Freela de Design / Edição de Vídeo</h2>
+              <div class="opp-meta">
+                <span>🎨 Online</span>
+                <span>💼 Plataformas oficiais</span>
+              </div>
+              <p class="opp-desc">Use plataformas legítimas como Workana, 99Freelas ou grupos verificados. Comece com trabalhos pequenos e construa reputação.</p>
+              <div class="opp-footer">
+                <div class="salary">Por projeto</div>
+                <a href="#" class="btn-ver">Ver plataformas</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="articles" id="noticias">
+        <h2 class="section-title">Notícias & Guias Completos</h2>
+        <p class="section-sub">Artigos longos, práticos e atualizados. Leia com calma e aplique.</p>
+
+        <article class="article-card" id="noticia1">
+          <img class="article-cover" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&h=400&fit=crop" alt="Produtos digitais">
+          <div class="article-content">
+            <span class="article-tag">RENDA DIGITAL</span>
+            <h2>Como Vender Produtos Digitais de Forma 100% Legal em 2026</h2>
+            <div class="article-meta">
+              <span>📅 28 Nov 2026</span>
+              <span>⏱ 12 min de leitura</span>
+              <span>✅ Conteúdo verificado</span>
+            </div>
+            <div class="article-body">
+              <p>Vender produtos digitais é uma das formas mais acessíveis e legítimas de gerar renda online. Não precisa de estoque, não precisa de envio físico e pode começar com pouco investimento. Neste guia completo explicamos o caminho correto e transparente.</p>
+
+              <h3>1. O que pode ser vendido legalmente</h3>
+              <p>Qualquer conteúdo original criado por si ou com direitos de uso claros:</p>
+              <ul>
+                <li>E-books e guias em PDF</li>
+                <li>Templates (Canva, PowerPoint, Excel, Notion)</li>
+                <li>Cursos curtos gravados</li>
+                <li>Planilhas financeiras e de organização</li>
+                <li>Presets de edição de foto/vídeo</li>
+                <li>Arquivos de design (logos, artes, stickers)</li>
+              </ul>
+
+              <h3>2. Plataformas oficiais e seguras</h3>
+              <p>Evite sites duvidosos. Prefira plataformas conhecidas e com proteção ao comprador e ao vendedor:</p>
+              <ul>
+                <li><strong>Hotmart / Eduzz / Monetizze</strong> — ideais para cursos e e-books</li>
+                <li><strong>Gumroad</strong> — simples e internacional</li>
+                <li><strong>Shopify + arquivo digital</strong> — se quiser loja própria</li>
+                <li><strong>Google Drive / Notion + pagamento via M-Pesa ou cartão</strong> — modelo manual para começar</li>
+              </ul>
+
+              <h3>3. Passos práticos para começar</h3>
+              <p>1. Escolha um tema que você realmente domina.<br>
+              2. Crie o produto com qualidade (mesmo que simples no início).<br>
+              3. Defina um preço justo (comece baixo para conseguir as primeiras vendas).<br>
+              4. Divulgue de forma ética: grupos relevantes, conteúdo útil no Instagram/TikTok, indicação de amigos.<br>
+              5. Emita nota ou recibo sempre que possível e declare a renda conforme a legislação local.</p>
+
+              <h3>4. Aviso importante</h3>
+              <p>Não existe “dinheiro fácil”. Quem vende produtos digitais de verdade trabalha em criação, melhoria e divulgação. Qualquer promessa de “fique rico em 7 dias sem esforço” deve ser ignorada. Renda limpa exige consistência e honestidade.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" id="noticia2">
+          <img class="article-cover" src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=900&h=400&fit=crop" alt="Redes sociais">
+          <div class="article-content">
+            <span class="article-tag">FREELANCE</span>
+            <h2>Gestão de Redes Sociais: Como Cobrar e Conseguir os Primeiros Clientes</h2>
+            <div class="article-meta">
+              <span>📅 25 Nov 2026</span>
+              <span>⏱ 10 min de leitura</span>
+              <span>✅ Conteúdo verificado</span>
+            </div>
+            <div class="article-body">
+              <p>Muitos negócios locais (lojas, salões, restaurantes, clínicas) precisam de alguém para cuidar do Instagram e WhatsApp, mas não têm tempo nem conhecimento. Essa é uma oportunidade real de renda extra ou mesmo de trabalho full-time.</p>
+
+              <h3>O que o cliente normalmente espera</h3>
+              <ul>
+                <li>3 a 5 publicações por semana</li>
+                <li>Stories diários ou quase diários</li>
+                <li>Resposta a mensagens (dentro de horário combinado)</li>
+                <li>Criação de artes simples (Canva é suficiente no início)</li>
+              </ul>
+
+              <h3>Como precificar no início</h3>
+              <p>Para os primeiros clientes, valores entre 4.000 e 8.000 MZN por mês por conta são realistas em muitos mercados da CPLP. À medida que ganha experiência e resultados, pode subir. Sempre deixe claro o que está incluído no pacote.</p>
+
+              <h3>Onde encontrar clientes</h3>
+              <ul>
+                <li>Indicação de amigos e familiares</li>
+                <li>Grupos de empreendedores no Facebook e WhatsApp</li>
+                <li>Visitas educadas a negócios locais (leve um portfólio simples)</li>
+                <li>Conteúdo útil no seu próprio perfil mostrando o que você faz</li>
+              </ul>
+
+              <p>Trabalhe com contrato simples (mesmo que seja uma mensagem clara no WhatsApp) e peça depoimento após os primeiros resultados. Reputação é o que permite crescer de forma limpa e sustentável.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" id="noticia3">
+          <img class="article-cover" src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=900&h=400&fit=crop" alt="Currículo">
+          <div class="article-content">
+            <span class="article-tag">CARREIRA</span>
+            <h2>Currículo que Funciona em 2026: O Que Colocar e o Que Evitar</h2>
+            <div class="article-meta">
+              <span>📅 20 Nov 2026</span>
+              <span>⏱ 8 min de leitura</span>
+              <span>✅ Conteúdo verificado</span>
+            </div>
+            <div class="article-body">
+              <p>Um currículo bem feito ainda abre portas. Muitas pessoas perdem oportunidades por erros simples de formatação ou por não destacar o que realmente importa.</p>
+
+              <h3>Estrutura recomendada</h3>
+              <ul>
+                <li><strong>Dados de contacto</strong> — nome, telefone, email profissional, cidade</li>
+                <li><strong>Objetivo ou resumo</strong> — 2 a 3 linhas claras sobre o que procura e o que oferece</li>
+                <li><strong>Experiência</strong> — comece pela mais recente, use verbos de ação e números sempre que possível</li>
+                <li><strong>Formação</strong> — cursos relevantes também contam</li>
+                <li><strong>Competências</strong> — ferramentas e soft skills reais</li>
+              </ul>
+
+              <h3>Erros comuns a evitar</h3>
+              <ul>
+                <li>Foto informal ou de baixa qualidade</li>
+                <li>Texto longo demais (ideal: 1 página)</li>
+                <li>Erros de português</li>
+                <li>Informação desatualizada ou inventada</li>
+                <li>Design excessivamente colorido ou difícil de ler</li>
+              </ul>
+
+              <p>Adapte o currículo para cada vaga. Destaque a experiência mais relevante para aquela oportunidade. E nunca minta — a honestidade é a base de qualquer carreira sustentável.</p>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </div>
+
+    <aside class="side">
+      <div class="side-card">
+        <h3>✅ Compromisso Renda Limpa</h3>
+        <p>Este portal só divulga oportunidades e métodos <strong>legais, transparentes e honestos</strong>. Não promovemos esquemas de pirâmide, apostas, “ganhe fácil” ou qualquer atividade ilegal.</p>
+        <div class="badge-clean">🔒 100% Conteúdo Branco</div>
+      </div>
+
+      <div class="side-card">
+        <h3>💡 Dicas Rápidas</h3>
+        <div class="tip-item">
+          <div class="tip-icon">1</div>
+          <div class="tip-text">
+            <strong>Comece pequeno</strong>
+            <span>Melhor 1 cliente real do que 10 promessas.</span>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-icon">2</div>
+          <div class="tip-text">
+            <strong>Documente tudo</strong>
+            <span>Contratos simples e comprovativos protegem você.</span>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-icon">3</div>
+          <div class="tip-text">
+            <strong>Aprenda continuamente</strong>
+            <span>Cursos gratuitos oficiais existem. Use-os.</span>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-icon">4</div>
+          <div class="tip-text">
+            <strong>Desconfie do “fácil”</strong>
+            <span>Se parece bom demais, provavelmente não é limpo.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>📌 Categorias</h3>
+        <ul>
+          <li>Vagas de emprego (remoto e presencial)</li>
+          <li>Freelance e prestação de serviços</li>
+          <li>Produtos digitais</li>
+          <li>Pequenos negócios legítimos</li>
+          <li>Guias de carreira e produtividade</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <a class="footer-brand" href="/">MUNDOGAMES <span>· RENDA LIMPA</span></a>
+      <p>Portal dedicado a vagas reais e formas honestas de ganhar dinheiro. Sem esquemas. Sem ilusões. Apenas oportunidades legítimas.</p>
+    </div>
+    <div>
+      <h4>Explorar</h4>
+      <a href="#vagas">Vagas</a>
+      <a href="#formas">Formas de Ganhar</a>
+      <a href="#noticias">Notícias & Guias</a>
+    </div>
+    <div>
+      <h4>Institucional</h4>
+      <a href="/sobre-nos.html">Sobre nós</a>
+      <a href="/contacto.html">Contacto</a>
+      <a href="/">MundoGames</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="/politica-de-privacidade.html">Política de Privacidade</a>
+      <a href="/termos-de-uso.html">Termos de Uso</a>
+      <a href="#">Aviso de Conteúdo</a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    © 2026 Renda Limpa. Todos os direitos reservados. Conteúdo informativo. Sempre verifique a legitimidade de qualquer oportunidade antes de se candidatar ou investir tempo/dinheiro.
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const catBtns = document.querySelectorAll(".cat-btn");
+  const cards = document.querySelectorAll(".opp-card");
+
+  catBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      catBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const cat = btn.dataset.cat;
+      cards.forEach(card => {
+        if (cat === "all" || card.dataset.cat === cat) {
+          card.style.display = "";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    });
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener("click", e => {
+      const id = a.getAttribute("href");
+      if (id.length > 1) {
+        const el = document.querySelector(id);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
