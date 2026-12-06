@@ -638,6 +638,33 @@ button { cursor: pointer; }
   .topbar-inner { padding: 0 12px; }
   .brand { font-size: 18px; }
 }
+
+/* Cartões e leitura integral das publicações da API */
+.api-news-grid { grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); }
+.api-news-card { padding:0; overflow:hidden; min-height:0; }
+.api-news-cover { height:170px; display:grid; place-items:center; position:relative; overflow:hidden;
+  background:radial-gradient(circle at 75% 20%,rgba(0,229,255,.24),transparent 38%),linear-gradient(135deg,#173c39,#14294a 65%,#102036); }
+.api-news-cover::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,rgba(5,14,25,.35),transparent); }
+.api-news-cover span { font-size:54px; filter:drop-shadow(0 8px 18px rgba(0,0,0,.3)); }
+.api-news-card-inner { display:flex; flex:1; flex-direction:column; gap:11px; padding:20px; }
+.api-news-card p { color:#c8d6e8; font-size:14px; line-height:1.55; }
+.api-news-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:auto; padding-top:8px; }
+.api-news-actions button,.api-news-actions a,.article-source-link { border:0; border-radius:10px; padding:11px 15px; font-weight:800; font-size:13px; text-decoration:none; cursor:pointer; }
+.api-read-btn { color:#06251a; background:linear-gradient(135deg,#00c853,#00e5ff); }
+.api-source-btn { color:#bceeff; background:#203852; border:1px solid #355575 !important; }
+.api-detail { margin:22px 0 30px; padding:clamp(20px,4vw,36px); background:#10223a; border:1px solid #31506e; border-radius:20px; }
+.api-detail h2 { font-size:clamp(24px,4vw,36px); line-height:1.2; margin:12px 0; }
+.api-detail-body { color:#d2deed; font-size:16px; line-height:1.8; overflow-wrap:anywhere; }
+.api-detail-body p { margin:0 0 16px; }
+.api-detail-body a { color:#56d9ff; }
+.api-detail-actions { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0; }
+.api-detail-actions a,.api-detail-actions button { padding:12px 16px; border-radius:10px; border:0; font-weight:800; text-decoration:none; cursor:pointer; }
+.api-apply { background:#00c853; color:#052817; }
+.api-close { background:#263e59; color:#fff; }
+.api-source-list { margin-top:20px; padding-top:16px; border-top:1px solid #2a4060; }
+.api-source-list a { display:block; margin:8px 0; overflow-wrap:anywhere; }
+@media(max-width:560px){ .api-news-cover{height:145px;} .api-news-card-inner{padding:16px;} }
+
 </style>
 </head>
 <body>
@@ -670,88 +697,158 @@ button { cursor: pointer; }
     </div>
     <a class="wa-btn" href="https://whatsapp.com/channel/0029VbE5svvI1rcqU7R0DD1j" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-      </svg>
-      Entrar no Canal
-    </a>
-  </div>
-</div>
-
-<main class="page">
-  <div class="main-grid">
-    <div class="content">
-      <section class="articles" id="publicacoes">
-        <section class="api-news" aria-labelledby="apiNewsTitle">
-          <h2 class="section-title" id="apiNewsTitle">Últimas publicações</h2>
-          <div id="apiArticles" aria-live="polite" aria-busy="true">
-          </div>
-        </section>
-      </section>
-    </div>
-
-    <aside class="side">
-      <div class="side-card">
-        <h3>Compromisso Renda Limpa</h3>
-        <p>Divulgamos apenas oportunidades e informação de carácter legal e transparente. Não promovemos esquemas de pirâmide, apostas como fonte de rendimento ou promessas de dinheiro fácil.</p>
-        <div class="badge-clean">Conteúdo responsável</div>
-      </div>
-    </aside>
-  </div>
-</main>
-
-<footer class="footer">
-  <div class="footer-inner">
-    <div>
-      <a class="footer-brand" href="/">MUNDOGAMES <span>· RENDA LIMPA</span></a>
-      <p>Portal dedicado a vagas reais e formas honestas de ganhar dinheiro. Sem esquemas. Sem ilusões. Apenas oportunidades legítimas.</p>
-    </div>
-    <div>
-      <h4>Explorar</h4>
-      <a href="#publicacoes">Vagas</a>
-      <a href="#publicacoes">Formas de Ganhar</a>
-      <a href="#publicacoes">Publicações</a>
-    </div>
-    <div>
-      <h4>Institucional</h4>
-      <a href="/sobre-nos.html">Sobre nós</a>
-      <a href="/contacto.html">Contacto</a>
-      <a href="/">MundoGames</a>
-    </div>
-    <div>
-      <h4>Legal</h4>
-      <a href="/politica-de-privacidade.html">Política de Privacidade</a>
-      <a href="/termos-de-uso.html">Termos de Uso</a>
-      <a href="#">Aviso de Conteúdo</a>
-    </div>
-  </div>
-  <div class="footer-copy">
-    © 2026 Renda Limpa. Todos os direitos reservados. Conteúdo informativo. Sempre verifique a legitimidade de qualquer oportunidade antes de se candidatar ou investir tempo/dinheiro.
-  </div>
-</footer>
-
-<script>
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.8<script>
 (() => {
   "use strict";
-
-
-  // Liga a página RENDA LIMPA ao endpoint público do backend MundoGames.
-  const API_ARTICLES_URL = "https://renda-limpa-backend.onrender.com/api/articles";
-  const apiArticlesContainer = document.getElementById("apiArticles");
-
-  function safeArticleUrl(value) {
-    try {
-      const url = new URL(value);
-      if (url.protocol !== "https:" || !["mundogames.co.mz", "www.mundogames.co.mz"].includes(url.hostname)) return null;
-      return url.href;
-    } catch { return null; }
+  const API = "https://renda-limpa-backend.onrender.com/api/articles";
+  const container = document.getElementById("apiArticles");
+  const detailId = "apiArticleDetail";
+  const categoryVisual = category => {
+    const c = String(category || "").toLowerCase();
+    if (c.includes("public") || c.includes("monetiz")) return "📢";
+    if (c.includes("freel")) return "💻";
+    if (c.includes("vaga") || c.includes("emprego")) return "💼";
+    if (c.includes("curso") || c.includes("form")) return "🎓";
+    return "💡";
+  };
+  const safeHttps = value => {
+    try { const u = new URL(value); return u.protocol === "https:" ? u.href : null; }
+    catch { return null; }
+  };
+  const makeLink = (url, label, cls) => {
+    const href = safeHttps(url);
+    if (!href) return null;
+    const a = document.createElement("a");
+    a.href = href; a.textContent = label; a.target = "_blank"; a.rel = "noopener noreferrer";
+    if (cls) a.className = cls;
+    return a;
+  };
+  const setBusy = value => container && container.setAttribute("aria-busy", String(value));
+  function showError(message) {
+    const p = document.createElement("p"); p.className = "api-news-status"; p.textContent = message;
+    container.replaceChildren(p); setBusy(false);
   }
-
-  async function loadPublishedArticles() {
-    if (!apiArticlesContainer) return;
+  function safeContent(htmlText) {
+    const parsed = new DOMParser().parseFromString(String(htmlText || ""), "text/html");
+    const allowed = new Set(["P","H2","H3","H4","UL","OL","LI","STRONG","B","EM","I","BR","BLOCKQUOTE","A"]);
+    const clean = node => {
+      const fragment = document.createDocumentFragment();
+      [...node.childNodes].forEach(child => {
+        if (child.nodeType === Node.TEXT_NODE) { fragment.append(document.createTextNode(child.textContent)); return; }
+        if (child.nodeType !== Node.ELEMENT_NODE || !allowed.has(child.tagName)) {
+          fragment.append(clean(child)); return;
+        }
+        const el = document.createElement(child.tagName.toLowerCase());
+        if (child.tagName === "A") {
+          const href = safeHttps(child.getAttribute("href"));
+          if (href) { el.href = href; el.target = "_blank"; el.rel = "noopener noreferrer"; }
+        }
+        el.append(clean(child)); fragment.append(el);
+      });
+      return fragment;
+    };
+    return clean(parsed.body);
+  }
+  async function openArticle(id, updateHash = true) {
+    const detail = document.getElementById(detailId);
+    if (detail) detail.remove();
+    const panel = document.createElement("article");
+    panel.id = detailId; panel.className = "api-detail";
+    const loading = document.createElement("p"); loading.textContent = "A carregar publicação…"; panel.append(loading);
+    container.parentElement.insertBefore(panel, container);
+    if (updateHash) history.pushState({articleId:id}, "", "#" + encodeURIComponent(id));
     try {
-      const response = await fetch(API_ARTICLES_URL, { headers: { "Accept": "application/json" } });
+      const response = await fetch(API + "/" + encodeURIComponent(id), {headers:{"Accept":"application/json"}});
       if (!response.ok) throw new Error("HTTP " + response.status);
       const payload = await response.json();
+      const item = payload.article;
+      if (!item) throw new Error("Publicação não encontrada.");
+      panel.replaceChildren();
+      const tag = document.createElement("span"); tag.className = "article-tag"; tag.textContent = item.category || "Publicação";
+      const title = document.createElement("h2"); title.textContent = item.title || "Publicação";
+      const meta = document.createElement("div"); meta.className = "article-meta";
+      [item.employer, item.work_location, item.work_mode, item.salary].filter(Boolean).forEach(value => {
+        const span = document.createElement("span"); span.textContent = value; meta.append(span);
+      });
+      const actions = document.createElement("div"); actions.className = "api-detail-actions";
+      const apply = makeLink(item.application_url, "Visitar empresa / Candidatar-me", "api-apply");
+      if (apply) actions.append(apply);
+      const close = document.createElement("button"); close.className = "api-close"; close.textContent = "Fechar publicação";
+      close.addEventListener("click", () => { panel.remove(); history.pushState({}, "", location.pathname + location.search + "#publicacoes"); });
+      actions.append(close);
+      const body = document.createElement("div"); body.className = "api-detail-body"; body.append(safeContent(item.content || item.summary || "O conteúdo integral desta publicação não está disponível."));
+      panel.append(tag,title);
+      if (meta.childNodes.length) panel.append(meta);
+      panel.append(actions,body);
+      const sources = Array.isArray(item.source_urls) ? item.source_urls : [];
+      const sourceList = document.createElement("div"); sourceList.className = "api-source-list";
+      const sourceTitle = document.createElement("strong"); sourceTitle.textContent = "Fontes e página oficial"; sourceList.append(sourceTitle);
+      let sourceCount = 0;
+      sources.forEach(url => { const a = makeLink(url, url); if (a) { sourceList.append(a); sourceCount++; } });
+      if (!apply && sourceCount === 0) {
+        const note = document.createElement("p"); note.textContent = "Não foi fornecido um endereço externo verificável para esta publicação."; sourceList.append(note);
+      }
+      if (sourceCount || !apply) panel.append(sourceList);
+      panel.scrollIntoView({behavior:"smooth",block:"start"});
+    } catch (error) {
+      console.error("Falha ao abrir publicação:", error);
+      panel.replaceChildren();
+      const msg = document.createElement("p"); msg.textContent = "Não foi possível carregar esta publicação. Tente novamente dentro de instantes.";
+      const retry = document.createElement("button"); retry.className = "api-read-btn"; retry.textContent = "Tentar novamente"; retry.addEventListener("click",()=>openArticle(id,false));
+      panel.append(msg,retry);
+    }
+  }
+  async function loadPublishedArticles() {
+    if (!container) return;
+    setBusy(true);
+    try {
+      const response = await fetch(API, {headers:{"Accept":"application/json"}});
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const payload = await response.json();
+      const items = Array.isArray(payload.articles) ? payload.articles : [];
+      if (!items.length) { showError("Ainda não existem publicações disponíveis."); return; }
+      const grid = document.createElement("div"); grid.className = "api-news-grid";
+      items.forEach(item => {
+        if (!item || typeof item.id !== "string" || !item.title) return;
+        const card = document.createElement("article"); card.className = "api-news-card";
+        const cover = document.createElement("div"); cover.className = "api-news-cover";
+        const visual = document.createElement("span"); visual.textContent = categoryVisual(item.category); cover.append(visual);
+        const inner = document.createElement("div"); inner.className = "api-news-card-inner";
+        const tag = document.createElement("span"); tag.className = "article-tag"; tag.textContent = item.category || "Geral";
+        const title = document.createElement("h3"); title.textContent = item.title;
+        inner.append(tag,title);
+        if (item.summary) { const p = document.createElement("p"); p.textContent = item.summary; inner.append(p); }
+        const actions = document.createElement("div"); actions.className = "api-news-actions";
+        const read = document.createElement("button"); read.className = "api-read-btn"; read.textContent = "Ler conteúdo"; read.addEventListener("click",()=>openArticle(item.id));
+        actions.append(read);
+        const external = safeHttps(item.application_url) || (Array.isArray(item.source_urls) ? item.source_urls.map(safeHttps).find(Boolean) : null);
+        const source = makeLink(external,"Visitar empresa / fonte","api-source-btn"); if (source) actions.append(source);
+        inner.append(actions); card.append(cover,inner); grid.append(card);
+      });
+      if (!grid.children.length) { showError("Não foram encontradas publicações válidas."); return; }
+      container.replaceChildren(grid); setBusy(false);
+      const hashId = decodeURIComponent(location.hash.slice(1));
+      if (hashId && hashId !== "publicacoes" && items.some(x => x.id === hashId)) openArticle(hashId,false);
+    } catch (error) {
+      console.error("Falha ao carregar publicações:",error);
+      showError("Não foi possível carregar as publicações. Verifique a ligação e tente novamente.");
+    }
+  }
+  window.addEventListener("popstate", () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (id && id !== "publicacoes") openArticle(id,false);
+    else { const panel = document.getElementById(detailId); if (panel) panel.remove(); }
+  });
+  loadPublishedArticles();
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click",e => {
+    const target = a.getAttribute("href");
+    if (target.length > 1 && target !== "#") {
+      const el = document.querySelector(target);
+      if (el) { e.preventDefault(); history.pushState({}, "", target); el.scrollIntoView({behavior:"smooth",block:"start"}); }
+    }
+  }));
+})();
+</script>on();
       const items = Array.isArray(payload.articles) ? payload.articles : [];
       if (!items.length) {
         apiArticlesContainer.replaceChildren();
