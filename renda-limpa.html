@@ -848,69 +848,6 @@ button { cursor: pointer; }
     }
   }));
 })();
-</script>on();
-      const items = Array.isArray(payload.articles) ? payload.articles : [];
-      if (!items.length) {
-        apiArticlesContainer.replaceChildren();
-        apiArticlesContainer.setAttribute("aria-busy", "false");
-        return;
-      }
-
-      const grid = document.createElement("div");
-      grid.className = "api-news-grid";
-      items.forEach(item => {
-        const link = safeArticleUrl(item.article_url);
-        if (!link || typeof item.title !== "string") return;
-        const card = document.createElement("article");
-        card.className = "api-news-card";
-        const tag = document.createElement("span");
-        tag.className = "article-tag";
-        tag.textContent = typeof item.category === "string" ? item.category : "Geral";
-        const title = document.createElement("h3");
-        title.textContent = item.title;
-        card.append(tag, title);
-        if (typeof item.summary === "string" && item.summary.trim()) {
-          const summary = document.createElement("p");
-          summary.textContent = item.summary;
-          card.append(summary);
-        }
-        const anchor = document.createElement("a");
-        anchor.href = link;
-        anchor.textContent = "Ler conteúdo ↗";
-        anchor.target = "_blank";
-        anchor.rel = "noopener noreferrer";
-        card.append(anchor);
-        grid.append(card);
-      });
-      if (!grid.children.length) {
-        apiArticlesContainer.replaceChildren();
-        apiArticlesContainer.setAttribute("aria-busy", "false");
-      } else {
-        apiArticlesContainer.replaceChildren(grid);
-        apiArticlesContainer.setAttribute("aria-busy", "false");
-      }
-    } catch (error) {
-      console.error("Falha ao carregar conteúdos do MundoGames:", error);
-      apiArticlesContainer.replaceChildren();
-      apiArticlesContainer.setAttribute("aria-busy", "false");
-    }
-  }
-
-  loadPublishedArticles();
-
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener("click", e => {
-      const id = a.getAttribute("href");
-      if (id.length > 1) {
-        const el = document.querySelector(id);
-        if (el) {
-          e.preventDefault();
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }
-    });
-  });
-})();
 </script>
 </body>
 </html>
