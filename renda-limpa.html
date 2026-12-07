@@ -665,7 +665,7 @@ button { cursor: pointer; }
 .api-source-list a { display:block; margin:8px 0; overflow-wrap:anywhere; }
 @media(max-width:560px){ .api-news-cover{height:145px;} .api-news-card-inner{padding:16px;} }
 
-</style>
+\n@media(max-width:560px){ .topbar{height:auto;min-height:70px}.topbar-inner{min-height:70px;flex-wrap:wrap;padding:10px 14px}.brand{font-size:17px;line-height:1.25;max-width:58%}.nav{gap:4px}.nav a{font-size:12px;padding:8px 10px}.wa-btn{color:#06351e!important}.wa-btn span{display:inline!important;visibility:visible!important;font-size:14px;font-weight:900}.api-news-status{display:block!important;color:#d9e8f8!important;font-size:14px!important;line-height:1.5;padding:18px!important}}\n</style>
 </head>
 <body>
 
@@ -724,6 +724,7 @@ button { cursor: pointer; }
     return a;
   };
   const setBusy = value => container && container.setAttribute("aria-busy", String(value));
+  if (container) { const initial = document.createElement("p"); initial.className = "api-news-status"; initial.textContent = "A carregar as últimas publicações…"; container.append(initial); }
   function showError(message) {
     const p = document.createElement("p"); p.className = "api-news-status"; p.textContent = message;
     container.replaceChildren(p); setBusy(false);
@@ -802,14 +803,20 @@ button { cursor: pointer; }
     if (!container) return;
     setBusy(true);
     try {
-      const response = await fetch(API, {headers:{"Accept":"application/json"}});
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      let response;
+      try { response = await fetch(API, {headers:{"Accept":"application/json"}, signal:controller.signal, cache:"no-store"}); }
+      finally { clearTimeout(timeout); }
       if (!response.ok) throw new Error("HTTP " + response.status);
       const payload = await response.json();
       const items = Array.isArray(payload.articles) ? payload.articles : [];
       if (!items.length) { showError("Ainda não existem publicações disponíveis."); return; }
       const grid = document.createElement("div"); grid.className = "api-news-grid";
       items.forEach(item => {
-        if (!item || typeof item.id !== "string" || !item.title) return;
+        if (!item || !item.title) return;
+        const articleId = typeof item.id === "string" && item.id ? item.id : (() => { try { return new URL(item.article_url).hash.slice(1); } catch { return ""; } })();
+        if (!articleId) return;
         const card = document.createElement("article"); card.className = "api-news-card";
         const cover = document.createElement("div"); cover.className = "api-news-cover";
         const visual = document.createElement("span"); visual.textContent = categoryVisual(item.category); cover.append(visual);
@@ -819,7 +826,7 @@ button { cursor: pointer; }
         inner.append(tag,title);
         if (item.summary) { const p = document.createElement("p"); p.textContent = item.summary; inner.append(p); }
         const actions = document.createElement("div"); actions.className = "api-news-actions";
-        const read = document.createElement("button"); read.className = "api-read-btn"; read.textContent = "Ler conteúdo"; read.addEventListener("click",()=>openArticle(item.id));
+        const read = document.createElement("button"); read.className = "api-read-btn"; read.textContent = "Ler conteúdo"; read.addEventListener("click",()=>openArticle(articleId));
         actions.append(read);
         const external = safeHttps(item.application_url) || (Array.isArray(item.source_urls) ? item.source_urls.map(safeHttps).find(Boolean) : null);
         const source = makeLink(external,"Visitar empresa / fonte","api-source-btn"); if (source) actions.append(source);
@@ -831,7 +838,7 @@ button { cursor: pointer; }
       if (hashId && hashId !== "publicacoes" && items.some(x => x.id === hashId)) openArticle(hashId,false);
     } catch (error) {
       console.error("Falha ao carregar publicações:",error);
-      showError("Não foi possível carregar as publicações. Verifique a ligação e tente novamente.");
+      showError(error && error.name === "AbortError" ? "O servidor demorou demasiado a responder. Actualize a página para tentar novamente." : "Não foi possível carregar as publicações. O servidor pode estar temporariamente indisponível. Actualize a página para tentar novamente.");
     }
   }
   window.addEventListener("popstate", () => {
