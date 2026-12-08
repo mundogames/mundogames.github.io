@@ -638,6 +638,16 @@ button { cursor: pointer; }
   .topbar-inner { padding: 0 12px; }
   .brand { font-size: 18px; }
 }
+
+.api-news-read-button { margin-top: auto; padding: 0; border: 0; background: transparent; color: var(--accent2); font: inherit; font-weight: 800; text-align: left; cursor: pointer; }
+.api-news-read-button:hover { text-decoration: underline; }
+.api-news-detail { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); color: #c8d6e8; line-height: 1.6; overflow-wrap: anywhere; }
+.api-news-detail[hidden] { display: none; }
+.api-news-detail h3 { margin: 0 0 10px; }
+.api-news-detail p { margin: 8px 0; }
+.api-news-full-content { margin-top: 12px; white-space: pre-wrap; }
+.api-news-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.api-news-external-link { color: var(--accent2); font-weight: 800; text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -732,18 +742,95 @@ button { cursor: pointer; }
 <script>
 (() => {
   "use strict";
-
-
-  // Liga a página RENDA LIMPA ao endpoint público do backend MundoGames.
   const API_ARTICLES_URL = "https://renda-limpa-backend.onrender.com/api/articles";
   const apiArticlesContainer = document.getElementById("apiArticles");
 
-  function safeArticleUrl(value) {
+  function externalHttpsUrl(value) {
     try {
       const url = new URL(value);
-      if (url.protocol !== "https:" || !["mundogames.co.mz", "www.mundogames.co.mz"].includes(url.hostname)) return null;
-      return url.href;
+      return url.protocol === "https:" ? url.href : null;
     } catch { return null; }
+  }
+
+  function addText(parent, tagName, text, className) {
+    if (text === null || text === undefined || String(text).trim() === "") return;
+    const el = document.createElement(tagName);
+    if (className) el.className = className;
+    el.textContent = String(text);
+    parent.append(el);
+  }
+
+  function addExternalLink(parent, value, label) {
+    const url = externalHttpsUrl(value);
+    if (!url) return;
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = label;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "api-news-external-link";
+    parent.append(link);
+  }
+
+  async function showArticle(id, detail, button) {
+    detail.hidden = false;
+    detail.replaceChildren();
+    addText(detail, "p", "A carregar conteúdo…");
+    button.setAttribute("aria-expanded", "true");
+    try {
+      const response = await fetch(API_ARTICLES_URL + "/" + encodeURIComponent(id), {
+        headers: { "Accept": "application/json" }
+      });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const payload = await response.json();
+      const article = payload.article;
+      if (!article) throw new Error("Artigo não encontrado");
+
+      detail.replaceChildren();
+      addText(detail, "h3", article.title);
+      addText(detail, "p", article.summary);
+      const facts = [
+        ["Empresa / rede", article.employer],
+        ["Modalidade", article.work_mode],
+        ["Localização", article.work_location],
+        ["Valor anunciado", article.salary],
+        ["Requisitos", article.requirements],
+        ["Prazo", article.deadline]
+      ];
+      facts.forEach(([label, value]) => {
+        if (!value || value === "Não divulgado") return;
+        const row = document.createElement("p");
+        const strong = document.createElement("strong");
+        strong.textContent = label + ": ";
+        row.append(strong, document.createTextNode(String(value)));
+        detail.append(row);
+      });
+      if (typeof article.content === "string" && article.content.trim()) {
+        const content = document.createElement("div");
+        content.className = "api-news-full-content";
+        content.textContent = article.content;
+        detail.append(content);
+      }
+      const links = document.createElement("div");
+      links.className = "api-news-links";
+      addExternalLink(links, article.application_url, "Consultar rede / candidatura ↗");
+      if (Array.isArray(article.source_urls)) {
+        article.source_urls.forEach((url, index) =>
+          addExternalLink(links, url, article.source_urls.length > 1 ? "Fonte " + (index + 1) + " ↗" : "Consultar fonte ↗")
+        );
+      }
+      if (links.children.length) detail.append(links);
+      else addText(detail, "p", "Ainda não foi disponibilizado um link externo para esta oportunidade.");
+    } catch (error) {
+      console.error("Falha ao abrir artigo:", error);
+      detail.replaceChildren();
+      addText(detail, "p", "Não foi possível carregar este conteúdo. Tenta novamente.");
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.textContent = "Tentar novamente";
+      retry.addEventListener("click", () => showArticle(id, detail, button));
+      detail.append(retry);
+    }
   }
 
   async function loadPublishedArticles() {
@@ -753,66 +840,52 @@ button { cursor: pointer; }
       if (!response.ok) throw new Error("HTTP " + response.status);
       const payload = await response.json();
       const items = Array.isArray(payload.articles) ? payload.articles : [];
-      if (!items.length) {
-        apiArticlesContainer.replaceChildren();
-        apiArticlesContainer.setAttribute("aria-busy", "false");
-        return;
-      }
-
       const grid = document.createElement("div");
       grid.className = "api-news-grid";
+
       items.forEach(item => {
-        const link = safeArticleUrl(item.article_url);
-        if (!link || typeof item.title !== "string") return;
+        if (!item || typeof item.id !== "string" || typeof item.title !== "string") return;
         const card = document.createElement("article");
         card.className = "api-news-card";
-        const tag = document.createElement("span");
-        tag.className = "article-tag";
-        tag.textContent = typeof item.category === "string" ? item.category : "Geral";
-        const title = document.createElement("h3");
-        title.textContent = item.title;
-        card.append(tag, title);
-        if (typeof item.summary === "string" && item.summary.trim()) {
-          const summary = document.createElement("p");
-          summary.textContent = item.summary;
-          card.append(summary);
-        }
-        const anchor = document.createElement("a");
-        anchor.href = link;
-        anchor.textContent = "Ler conteúdo ↗";
-        anchor.target = "_blank";
-        anchor.rel = "noopener noreferrer";
-        card.append(anchor);
+        addText(card, "span", item.category || "Geral", "article-tag");
+        addText(card, "h3", item.title);
+        addText(card, "p", item.summary);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "api-news-read-button";
+        button.textContent = "Ler conteúdo ↗";
+        button.setAttribute("aria-expanded", "false");
+        const detail = document.createElement("section");
+        detail.className = "api-news-detail";
+        detail.hidden = true;
+        button.addEventListener("click", () => {
+          if (!detail.hidden) {
+            detail.hidden = true;
+            button.setAttribute("aria-expanded", "false");
+          } else {
+            showArticle(item.id, detail, button);
+          }
+        });
+        card.append(button, detail);
         grid.append(card);
       });
+
+      apiArticlesContainer.replaceChildren();
       if (!grid.children.length) {
-        apiArticlesContainer.replaceChildren();
-        apiArticlesContainer.setAttribute("aria-busy", "false");
+        addText(apiArticlesContainer, "p", "Ainda não existem publicações disponíveis.");
       } else {
-        apiArticlesContainer.replaceChildren(grid);
-        apiArticlesContainer.setAttribute("aria-busy", "false");
+        apiArticlesContainer.append(grid);
       }
+      apiArticlesContainer.setAttribute("aria-busy", "false");
     } catch (error) {
       console.error("Falha ao carregar conteúdos do MundoGames:", error);
       apiArticlesContainer.replaceChildren();
+      addText(apiArticlesContainer, "p", "Não foi possível carregar as publicações. Tenta actualizar a página.");
       apiArticlesContainer.setAttribute("aria-busy", "false");
     }
   }
 
   loadPublishedArticles();
-
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener("click", e => {
-      const id = a.getAttribute("href");
-      if (id.length > 1) {
-        const el = document.querySelector(id);
-        if (el) {
-          e.preventDefault();
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }
-    });
-  });
 })();
 </script>
 </body>
