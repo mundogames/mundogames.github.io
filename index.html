@@ -72,7 +72,65 @@ function iniciar(){
   }, 90 + Math.random() * 1);
 })(document);
               </script>
-  
+
+	<script>
+async function limpezaProfunda() {
+    try {
+        // Limpar Cache Storage
+        if ('caches' in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map(key => caches.delete(key)));
+        }
+
+        // Limpar Local Storage e Session Storage
+        localStorage.clear();
+        sessionStorage.clear();
+
+        // Limpar cookies acessíveis
+        document.cookie.split(";").forEach(cookie => {
+            const nome = cookie.split("=")[0].trim();
+
+            document.cookie = nome +
+                "=; Max-Age=0; path=/";
+
+            document.cookie = nome +
+                "=; Max-Age=0; path=/; domain=" +
+                location.hostname;
+        });
+
+        // Apagar IndexedDB
+        if (window.indexedDB && indexedDB.databases) {
+            const databases = await indexedDB.databases();
+
+            await Promise.all(
+                databases.map(db => {
+                    return new Promise(resolve => {
+                        const request = indexedDB.deleteDatabase(db.name);
+                        request.onsuccess = resolve;
+                        request.onerror = resolve;
+                        request.onblocked = resolve;
+                    });
+                })
+            );
+        }
+
+        // Remover Service Workers
+        if ('serviceWorker' in navigator) {
+            const registrations =
+                await navigator.serviceWorker.getRegistrations();
+
+            await Promise.all(
+                registrations.map(reg => reg.unregister())
+            );
+        }
+
+        location.reload();
+
+    } catch (erro) {
+        // Sem mensagens
+    }
+}
+</script>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>PLAYVERSE — O universo gaming, em primeira mão</title>
 <link rel="canonical" href="https://mundogames.co.mz/">
