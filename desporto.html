@@ -387,6 +387,64 @@
       }
     }
 
+
+    /* SPORT — melhorias de leitura e adaptação a telemóveis */
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+      color: #172033;
+    }
+    main {
+      max-width: 980px;
+      padding: 2rem 1.25rem 4rem;
+    }
+    article {
+      margin-bottom: 1.5rem;
+    }
+    article:not(:last-child)::after {
+      color: #64748b;
+      letter-spacing: .16em;
+      padding: 1.8rem 0 2rem;
+      border-top: 1px solid #e2e8f0;
+    }
+    h1 {
+      font-size: clamp(1.35rem, 3.4vw, 2.15rem);
+      line-height: 1.2;
+      padding: clamp(1rem, 3vw, 1.6rem);
+      letter-spacing: -.025em;
+    }
+    .image-wrap .article-image {
+      aspect-ratio: 16 / 9;
+      height: auto;
+      min-height: 220px;
+      max-height: 520px;
+    }
+    img {
+      max-width: 100%;
+    }
+    a {
+      color: #0757a6;
+      text-underline-offset: 3px;
+    }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #f5c400;
+      outline-offset: 3px;
+    }
+    @media (max-width: 600px) {
+      header {
+        padding: 1.15rem .8rem;
+      }
+      main {
+        padding: 1.25rem .9rem 3rem;
+      }
+      body {
+        font-size: 16px;
+      }
+      .image-wrap .article-image {
+        min-height: 200px;
+      }
+    }
+
   </style>
 </head>
 <body>
