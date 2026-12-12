@@ -443,7 +443,6 @@
     #sport-refresh{background:#f5c400;color:#111827}
     .sport-hub-tabs{display:flex;gap:.45rem;flex-wrap:wrap;border-bottom:1px solid #34445a;padding-bottom:.75rem}
     .sport-hub-tabs button{background:#1b304b;color:#e2e8f0}.sport-hub-tabs button.active{background:#f5c400;color:#111827}
-    .sport-hub-status{padding:.75rem 0;color:#cbd5e1;font-size:.85rem}
     .sport-news-grid,.sport-events-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem}
     .sport-news-card,.sport-event-card{overflow:hidden;background:#fff;color:#172033;border-radius:12px;min-width:0}
     .sport-news-card img{width:100%;height:165px;object-fit:cover;display:block;background:#dbe3ed}
@@ -496,7 +495,6 @@
       <button type="button" data-sport-tab="events" role="tab" aria-selected="false">Jogos e resultados</button>
       <button type="button" data-sport-tab="standings" role="tab" aria-selected="false">Classificações</button>
     </div>
-    <div class="sport-hub-status" id="sport-api-status" role="status">A ligar à central desportiva…</div>
     <div id="sport-news-panel" class="sport-panel"><div id="sport-news-list" class="sport-news-grid"></div></div>
     <div id="sport-events-panel" class="sport-panel" hidden><div id="sport-events-list" class="sport-events-grid"></div></div>
     <div id="sport-standings-panel" class="sport-panel" hidden>
@@ -661,7 +659,6 @@
     const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
       "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
     }[char]));
-    const message = (text) => { $("sport-api-status").textContent = text; };
     async function api(path) {
       const response = await fetch(API + path, { headers: { Accept: "application/json" }, cache: "no-store" });
       const payload = await response.json().catch(() => ({}));
@@ -692,7 +689,6 @@
             <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Ler notícia ↗</a>
           </div>
         </article>`).join("");
-      message(payload.message || "Notícias atualizadas.");
     }
     async function loadEvents() {
       const query = new URLSearchParams();
@@ -709,7 +705,6 @@
           </div>
           <small>${escapeHtml(event.status)}</small>
         </article>`).join("");
-      message(payload.message || "Resultados atualizados.");
     }
     async function loadStandings() {
       const league = $("sport-league-filter").value;
@@ -718,21 +713,18 @@
       $("sport-standings-list").innerHTML = '<table><thead><tr><th>#</th><th>Equipa</th><th>J</th><th>V</th><th>D</th><th>Pts</th></tr></thead><tbody>' +
         payload.data.map((team, index) => '<tr><td>' + escapeHtml(team.rank || index + 1) + '</td><td>' + escapeHtml(team.team) + '</td><td>' + escapeHtml(team.played ?? "–") + '</td><td>' + escapeHtml(team.wins ?? "–") + '</td><td>' + escapeHtml(team.losses ?? "–") + '</td><td>' + escapeHtml(team.points ?? "–") + '</td></tr>').join("") +
         '</tbody></table>';
-      message(payload.message || "Classificação atualizada.");
     }
     async function refresh() {
       if (state.loading) return;
       state.loading = true;
       $("sport-refresh").disabled = true;
-      message("A atualizar dados desportivos…");
       try {
         if (state.tab === "news") await loadNews();
         else if (state.tab === "events") await loadEvents();
         else await loadStandings();
       } catch (error) {
-        message("Este conteúdo não está disponível neste momento.");
         const target = state.tab === "news" ? "sport-news-list" : state.tab === "events" ? "sport-events-list" : "sport-standings-list";
-        empty(target, error.message || "Não foi possível carregar este conteúdo agora.");
+        empty(target, "Não foi possível apresentar este conteúdo agora. Tenta novamente mais tarde.");
       } finally {
         state.loading = false;
         $("sport-refresh").disabled = false;
