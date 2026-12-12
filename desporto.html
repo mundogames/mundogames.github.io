@@ -666,7 +666,9 @@
       return payload;
     }
     function empty(target, text) {
-      $(target).innerHTML = '<div class="sport-empty">' + escapeHtml(text) + '</div>';
+      $(target).innerHTML = text
+        ? '<div class="sport-empty">' + escapeHtml(text) + '</div>'
+        : "";
     }
     function formatDate(value) {
       if (!value) return "Data não disponível";
@@ -678,7 +680,7 @@
       if (state.sport) query.set("sport", state.sport);
       const payload = await api("/news?" + query.toString());
       const list = $("sport-news-list");
-      if (!payload.data?.length) return empty("sport-news-list", payload.emptyMessage || "Não existem notícias disponíveis neste momento.");
+      if (!payload.data?.length) return empty("sport-news-list", payload.emptyMessage || payload.message || "");
       list.innerHTML = payload.data.map((item) => `
         <article class="sport-news-card">
           ${item.image ? '<img loading="lazy" src="' + escapeHtml(item.image) + '" alt="">' : ''}
@@ -694,7 +696,7 @@
       const query = new URLSearchParams();
       if (state.sport) query.set("sport", state.sport);
       const payload = await api("/events?" + query.toString());
-      if (!payload.data?.length) return empty("sport-events-list", payload.emptyMessage || "Não existem resultados disponíveis neste momento.");
+      if (!payload.data?.length) return empty("sport-events-list", payload.emptyMessage || payload.message || "");
       $("sport-events-list").innerHTML = payload.data.map((event) => `
         <article class="sport-event-card">
           <small>${escapeHtml(event.league)} · ${escapeHtml(formatDate(event.date))}</small>
@@ -709,7 +711,7 @@
     async function loadStandings() {
       const league = $("sport-league-filter").value;
       const payload = await api("/standings?league=" + encodeURIComponent(league));
-      if (!payload.data?.length) return empty("sport-standings-list", payload.emptyMessage || "Classificação indisponível neste momento.");
+      if (!payload.data?.length) return empty("sport-standings-list", payload.emptyMessage || payload.message || "");
       $("sport-standings-list").innerHTML = '<table><thead><tr><th>#</th><th>Equipa</th><th>J</th><th>V</th><th>D</th><th>Pts</th></tr></thead><tbody>' +
         payload.data.map((team, index) => '<tr><td>' + escapeHtml(team.rank || index + 1) + '</td><td>' + escapeHtml(team.team) + '</td><td>' + escapeHtml(team.played ?? "–") + '</td><td>' + escapeHtml(team.wins ?? "–") + '</td><td>' + escapeHtml(team.losses ?? "–") + '</td><td>' + escapeHtml(team.points ?? "–") + '</td></tr>').join("") +
         '</tbody></table>';
@@ -724,7 +726,8 @@
         else await loadStandings();
       } catch (error) {
         const target = state.tab === "news" ? "sport-news-list" : state.tab === "events" ? "sport-events-list" : "sport-standings-list";
-        empty(target, "Não foi possível apresentar este conteúdo agora. Tenta novamente mais tarde.");
+        console.warn("[SPORT] Falha ao atualizar o conteúdo:", error);
+        empty(target, "");
       } finally {
         state.loading = false;
         $("sport-refresh").disabled = false;
