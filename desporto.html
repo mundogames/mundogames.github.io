@@ -429,6 +429,38 @@
     }
 
   </style>
+
+  <style id="sport-live-hub-style">
+    #sport-live-hub{margin:0 0 2.4rem;padding:clamp(1rem,3vw,2rem);background:#071426;color:#f8fafc;border-radius:16px;box-shadow:0 14px 36px rgba(7,20,38,.16);font-family:Arial,Helvetica,sans-serif}
+    #sport-live-hub *{box-sizing:border-box}
+    .sport-hub-heading{text-align:left;margin-bottom:1.2rem}.sport-kicker{font-size:.7rem;font-weight:800;letter-spacing:.16em;color:#f5c400}
+    .sport-hub-heading h2{font-size:clamp(1.45rem,4vw,2.25rem);line-height:1.12;margin:.55rem 0;color:#fff}
+    .sport-hub-heading p{padding:0;color:#cbd5e1;margin:0}
+    .sport-hub-controls{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin:1.1rem 0}
+    #sport-live-hub label{font-size:.8rem;font-weight:700;color:#cbd5e1}
+    #sport-live-hub select{min-height:42px;max-width:100%;padding:.6rem .75rem;border:1px solid #53657a;border-radius:8px;background:#fff;color:#152238;font:inherit}
+    #sport-refresh,.sport-hub-tabs button{border:0;border-radius:8px;padding:.72rem .95rem;font-weight:800;cursor:pointer}
+    #sport-refresh{background:#f5c400;color:#111827}
+    .sport-hub-tabs{display:flex;gap:.45rem;flex-wrap:wrap;border-bottom:1px solid #34445a;padding-bottom:.75rem}
+    .sport-hub-tabs button{background:#1b304b;color:#e2e8f0}.sport-hub-tabs button.active{background:#f5c400;color:#111827}
+    .sport-hub-status{padding:.75rem 0;color:#cbd5e1;font-size:.85rem}
+    .sport-news-grid,.sport-events-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem}
+    .sport-news-card,.sport-event-card{overflow:hidden;background:#fff;color:#172033;border-radius:12px;min-width:0}
+    .sport-news-card img{width:100%;height:165px;object-fit:cover;display:block;background:#dbe3ed}
+    .sport-news-copy{padding:1rem}.sport-news-copy small,.sport-event-card small{display:block;color:#526174;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.45rem}
+    .sport-news-copy h3{font-size:1.05rem;line-height:1.35;margin:0 0 .55rem;color:#14243a}
+    .sport-news-copy p{font-size:.9rem;line-height:1.5;margin:0 0 .8rem;padding:0;color:#475569}
+    .sport-news-copy a{display:inline-block;color:#0757a5;font-weight:800;text-decoration:none}
+    .sport-event-card{padding:1rem}.sport-event-card .sport-scoreline{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem;align-items:center;font-weight:800;margin:.75rem 0}
+    .sport-event-card .sport-scoreline span:last-child{text-align:right}.sport-event-card .sport-score{font-size:1.15rem;background:#edf2f7;border-radius:7px;padding:.35rem .55rem;white-space:nowrap}
+    .sport-empty{grid-column:1/-1;padding:1rem;background:#1b304b;border-radius:10px;color:#e2e8f0}
+    .sport-source-note{font-size:.72rem;color:#aab8c9;margin:1.2rem 0 0;padding:0}
+    #sport-standings-list{overflow-x:auto;margin-top:.9rem}#sport-standings-list table{width:100%;border-collapse:collapse;background:#fff;color:#172033;border-radius:10px;overflow:hidden;font-size:.85rem}
+    #sport-standings-list th,#sport-standings-list td{padding:.65rem .55rem;text-align:left;border-bottom:1px solid #e5eaf0;white-space:nowrap}
+    #sport-standings-list th{background:#eaf0f6;font-size:.72rem;text-transform:uppercase}
+    @media(max-width:520px){.sport-hub-controls{align-items:stretch}.sport-hub-controls select{flex:1;min-width:150px}.sport-hub-tabs button{flex:1;font-size:.78rem;padding:.65rem .4rem}}
+  </style>
+
 </head>
 <body>
   <header>
@@ -437,6 +469,49 @@
   </header>
 
   <main>
+
+  <section id="sport-live-hub" aria-labelledby="sport-hub-title">
+    <div class="sport-hub-heading">
+      <span class="sport-kicker">MUNDOGAMES · DESPORTO GLOBAL</span>
+      <h2 id="sport-hub-title">O MUNDO DO DESPORTO, EM TEMPO REAL</h2>
+      <p>Notícias, jogos e resultados reunidos numa só página.</p>
+    </div>
+    <div class="sport-hub-controls">
+      <label for="sport-filter">Modalidade</label>
+      <select id="sport-filter">
+        <option value="">Todas as modalidades</option>
+        <option value="football">Futebol</option><option value="basketball">Basquetebol</option>
+        <option value="motorsport">Automobilismo</option><option value="hockey">Hóquei</option>
+        <option value="baseball">Basebol</option><option value="american-football">Futebol americano</option>
+        <option value="cricket">Críquete</option><option value="tennis">Ténis</option>
+        <option value="athletics">Atletismo</option><option value="rugby">Râguebi</option>
+        <option value="volleyball">Voleibol</option><option value="combat-sports">Desportos de combate</option>
+        <option value="swimming">Natação</option><option value="cycling">Ciclismo</option>
+        <option value="golf">Golfe</option><option value="handball">Andebol</option>
+      </select>
+      <button type="button" id="sport-refresh">Atualizar agora</button>
+    </div>
+    <div class="sport-hub-tabs" role="tablist" aria-label="Conteúdos desportivos">
+      <button type="button" class="active" data-sport-tab="news" role="tab" aria-selected="true">Últimas notícias</button>
+      <button type="button" data-sport-tab="events" role="tab" aria-selected="false">Jogos e resultados</button>
+      <button type="button" data-sport-tab="standings" role="tab" aria-selected="false">Classificações</button>
+    </div>
+    <div class="sport-hub-status" id="sport-api-status" role="status">A ligar à central desportiva…</div>
+    <div id="sport-news-panel" class="sport-panel"><div id="sport-news-list" class="sport-news-grid"></div></div>
+    <div id="sport-events-panel" class="sport-panel" hidden><div id="sport-events-list" class="sport-events-grid"></div></div>
+    <div id="sport-standings-panel" class="sport-panel" hidden>
+      <label for="sport-league-filter">Liga</label>
+      <select id="sport-league-filter">
+        <option value="eng.1">Premier League</option><option value="esp.1">La Liga</option>
+        <option value="por.1">Liga Portugal</option><option value="uefa.champions">Liga dos Campeões</option>
+        <option value="nba">NBA</option><option value="wnba">WNBA</option><option value="nhl">NHL</option>
+        <option value="mlb">MLB</option><option value="nfl">NFL</option>
+      </select>
+      <div id="sport-standings-list"></div>
+    </div>
+    <p class="sport-source-note">Dados desportivos fornecidos pela ESPN. A cobertura depende da disponibilidade da fonte e da competição.</p>
+  </section>
+
     <article>
       <div class="meta">Futebol · 28 de novembro de 2026</div>
       <h1>Manchester United sofre goleada de 4-0 em casa e Pochettino admite pressão de despromoção</h1>
@@ -577,5 +652,109 @@
     DESPORTO · Autoridade e rigor no desporto<br>
     © 2026 · Todos os direitos reservados
   </footer>
+
+  <script>
+  (() => {
+    const API = "https://mundogames-sports-backend.onrender.com/api/v1";
+    const $ = (id) => document.getElementById(id);
+    const state = { tab: "news", sport: "", loading: false };
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[char]));
+    const message = (text) => { $("sport-api-status").textContent = text; };
+    async function api(path) {
+      const response = await fetch(API + path, { headers: { Accept: "application/json" }, cache: "no-store" });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok && response.status !== 503) throw new Error(payload.message || "Não foi possível obter os dados.");
+      return payload;
+    }
+    function empty(target, text) {
+      $(target).innerHTML = '<div class="sport-empty">' + escapeHtml(text) + '</div>';
+    }
+    function formatDate(value) {
+      if (!value) return "Data não disponível";
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? "Data não disponível" : date.toLocaleString("pt-PT", { dateStyle:"medium", timeStyle:"short" });
+    }
+    async function loadNews() {
+      const query = new URLSearchParams({ limit:"12" });
+      if (state.sport) query.set("sport", state.sport);
+      const payload = await api("/news?" + query.toString());
+      const list = $("sport-news-list");
+      if (!payload.data?.length) return empty("sport-news-list", "Não há notícias disponíveis neste momento para esta seleção. Os artigos existentes abaixo continuam disponíveis.");
+      list.innerHTML = payload.data.map((item) => `
+        <article class="sport-news-card">
+          ${item.image ? '<img loading="lazy" src="' + escapeHtml(item.image) + '" alt="">' : ''}
+          <div class="sport-news-copy">
+            <small>${escapeHtml(item.sport || item.league || "Desporto")} · ${escapeHtml(formatDate(item.publishedAt))}</small>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.summary || "Consulta a notícia na fonte original.")}</p>
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Ler na ESPN ↗</a>
+          </div>
+        </article>`).join("");
+      message("Notícias atualizadas · Fonte: ESPN · " + (payload.count || 0) + " artigos" + (payload.status === "partial" ? " · algumas fontes indisponíveis" : ""));
+    }
+    async function loadEvents() {
+      const query = new URLSearchParams();
+      if (state.sport) query.set("sport", state.sport);
+      const payload = await api("/events?" + query.toString());
+      if (!payload.data?.length) return empty("sport-events-list", "Não foram encontrados jogos para hoje nesta seleção. Isso não significa que não existam jogos noutras competições.");
+      $("sport-events-list").innerHTML = payload.data.map((event) => `
+        <article class="sport-event-card">
+          <small>${escapeHtml(event.league)} · ${escapeHtml(formatDate(event.date))}</small>
+          <div class="sport-scoreline">
+            <span>${escapeHtml(event.home?.name)}</span>
+            <span class="sport-score">${escapeHtml(event.home?.score ?? "–")} : ${escapeHtml(event.away?.score ?? "–")}</span>
+            <span>${escapeHtml(event.away?.name)}</span>
+          </div>
+          <small>${escapeHtml(event.status)}</small>
+        </article>`).join("");
+      message("Calendário e resultados atualizados · Fonte: ESPN · " + payload.count + " eventos");
+    }
+    async function loadStandings() {
+      const league = $("sport-league-filter").value;
+      const payload = await api("/standings?league=" + encodeURIComponent(league));
+      if (!payload.data?.length) return empty("sport-standings-list", "A fonte não disponibilizou uma classificação para esta liga.");
+      $("sport-standings-list").innerHTML = '<table><thead><tr><th>#</th><th>Equipa</th><th>J</th><th>V</th><th>D</th><th>Pts</th></tr></thead><tbody>' +
+        payload.data.map((team, index) => '<tr><td>' + escapeHtml(team.rank || index + 1) + '</td><td>' + escapeHtml(team.team) + '</td><td>' + escapeHtml(team.played ?? "–") + '</td><td>' + escapeHtml(team.wins ?? "–") + '</td><td>' + escapeHtml(team.losses ?? "–") + '</td><td>' + escapeHtml(team.points ?? "–") + '</td></tr>').join("") +
+        '</tbody></table>';
+      message("Classificação atualizada · " + escapeHtml(payload.league) + " · Fonte: ESPN");
+    }
+    async function refresh() {
+      if (state.loading) return;
+      state.loading = true;
+      $("sport-refresh").disabled = true;
+      message("A atualizar dados desportivos…");
+      try {
+        if (state.tab === "news") await loadNews();
+        else if (state.tab === "events") await loadEvents();
+        else await loadStandings();
+      } catch (error) {
+        message("A central de dados está temporariamente indisponível. Os artigos existentes continuam visíveis abaixo.");
+        const target = state.tab === "news" ? "sport-news-list" : state.tab === "events" ? "sport-events-list" : "sport-standings-list";
+        empty(target, error.message || "Não foi possível ligar ao backend SPORT.");
+      } finally {
+        state.loading = false;
+        $("sport-refresh").disabled = false;
+      }
+    }
+    document.querySelectorAll("[data-sport-tab]").forEach((button) => button.addEventListener("click", () => {
+      state.tab = button.dataset.sportTab;
+      document.querySelectorAll("[data-sport-tab]").forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+      ["news","events","standings"].forEach((name) => $("sport-" + name + "-panel").hidden = name !== state.tab);
+      refresh();
+    }));
+    $("sport-filter").addEventListener("change", (event) => { state.sport = event.target.value; refresh(); });
+    $("sport-league-filter").addEventListener("change", refresh);
+    $("sport-refresh").addEventListener("click", refresh);
+    refresh();
+    window.setInterval(() => { if (!document.hidden) refresh(); }, 5 * 60 * 1000);
+  })();
+  </script>
+
 </body>
 </html>
