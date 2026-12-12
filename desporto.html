@@ -665,7 +665,7 @@
     async function api(path) {
       const response = await fetch(API + path, { headers: { Accept: "application/json" }, cache: "no-store" });
       const payload = await response.json().catch(() => ({}));
-      if (!response.ok && response.status !== 503) throw new Error(payload.message || "Não foi possível obter os dados.");
+      if (!response.ok && response.status !== 503) throw new Error(payload.message || "Não foi possível carregar este conteúdo agora.");
       return payload;
     }
     function empty(target, text) {
@@ -681,7 +681,7 @@
       if (state.sport) query.set("sport", state.sport);
       const payload = await api("/news?" + query.toString());
       const list = $("sport-news-list");
-      if (!payload.data?.length) return empty("sport-news-list", "Não há notícias disponíveis neste momento para esta seleção. Os artigos existentes abaixo continuam disponíveis.");
+      if (!payload.data?.length) return empty("sport-news-list", payload.emptyMessage || "Não existem notícias disponíveis neste momento.");
       list.innerHTML = payload.data.map((item) => `
         <article class="sport-news-card">
           ${item.image ? '<img loading="lazy" src="' + escapeHtml(item.image) + '" alt="">' : ''}
@@ -692,13 +692,13 @@
             <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Ler na ESPN ↗</a>
           </div>
         </article>`).join("");
-      message("Notícias atualizadas · Fonte: ESPN · " + (payload.count || 0) + " artigos" + (payload.status === "partial" ? " · algumas fontes indisponíveis" : ""));
+      message(payload.message || "Notícias atualizadas.");
     }
     async function loadEvents() {
       const query = new URLSearchParams();
       if (state.sport) query.set("sport", state.sport);
       const payload = await api("/events?" + query.toString());
-      if (!payload.data?.length) return empty("sport-events-list", "Não foram encontrados jogos para hoje nesta seleção. Isso não significa que não existam jogos noutras competições.");
+      if (!payload.data?.length) return empty("sport-events-list", payload.emptyMessage || "Não existem resultados disponíveis neste momento.");
       $("sport-events-list").innerHTML = payload.data.map((event) => `
         <article class="sport-event-card">
           <small>${escapeHtml(event.league)} · ${escapeHtml(formatDate(event.date))}</small>
@@ -709,16 +709,16 @@
           </div>
           <small>${escapeHtml(event.status)}</small>
         </article>`).join("");
-      message("Calendário e resultados atualizados · Fonte: ESPN · " + payload.count + " eventos");
+      message(payload.message || "Resultados atualizados.");
     }
     async function loadStandings() {
       const league = $("sport-league-filter").value;
       const payload = await api("/standings?league=" + encodeURIComponent(league));
-      if (!payload.data?.length) return empty("sport-standings-list", "A fonte não disponibilizou uma classificação para esta liga.");
+      if (!payload.data?.length) return empty("sport-standings-list", payload.emptyMessage || "Classificação indisponível neste momento.");
       $("sport-standings-list").innerHTML = '<table><thead><tr><th>#</th><th>Equipa</th><th>J</th><th>V</th><th>D</th><th>Pts</th></tr></thead><tbody>' +
         payload.data.map((team, index) => '<tr><td>' + escapeHtml(team.rank || index + 1) + '</td><td>' + escapeHtml(team.team) + '</td><td>' + escapeHtml(team.played ?? "–") + '</td><td>' + escapeHtml(team.wins ?? "–") + '</td><td>' + escapeHtml(team.losses ?? "–") + '</td><td>' + escapeHtml(team.points ?? "–") + '</td></tr>').join("") +
         '</tbody></table>';
-      message("Classificação atualizada · " + escapeHtml(payload.league) + " · Fonte: ESPN");
+      message(payload.message || "Classificação atualizada.");
     }
     async function refresh() {
       if (state.loading) return;
@@ -730,9 +730,9 @@
         else if (state.tab === "events") await loadEvents();
         else await loadStandings();
       } catch (error) {
-        message("A central de dados está temporariamente indisponível. Os artigos existentes continuam visíveis abaixo.");
+        message("Este conteúdo não está disponível neste momento.");
         const target = state.tab === "news" ? "sport-news-list" : state.tab === "events" ? "sport-events-list" : "sport-standings-list";
-        empty(target, error.message || "Não foi possível ligar ao backend SPORT.");
+        empty(target, error.message || "Não foi possível carregar este conteúdo agora.");
       } finally {
         state.loading = false;
         $("sport-refresh").disabled = false;
