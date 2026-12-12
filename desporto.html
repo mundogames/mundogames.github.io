@@ -270,6 +270,123 @@
       transition: background .2s ease, border-color .2s ease;
     }
     .site-return:hover { background: rgba(255,255,255,.17); border-color: #f5c400; }
+
+    /* SPORT — melhorias de apresentação e acessibilidade */
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f6fa;
+      color: #172033;
+      line-height: 1.75;
+    }
+    header {
+      border-bottom: 4px solid #f5c400;
+      background: linear-gradient(135deg, #071426 0%, #102b4c 100%);
+      padding-bottom: 1.35rem;
+    }
+    .site-return {
+      border-radius: 999px;
+      padding: .8rem 1.35rem;
+      background: #f5c400;
+      color: #101828;
+      border: 0;
+      font-weight: 800;
+    }
+    .site-return:hover {
+      background: #fff;
+      color: #101828;
+    }
+    main {
+      max-width: 980px;
+      padding: 2rem 1.1rem 4rem;
+    }
+    article {
+      background: #fff;
+      border: 1px solid #e4eaf1;
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 0 0 2rem;
+      padding: 0 0 1.6rem;
+      box-shadow: 0 8px 28px rgba(16, 36, 62, .06);
+    }
+    article:not(:last-child)::after {
+      content: none;
+    }
+    article .meta {
+      margin: 1.35rem 1.4rem .8rem;
+      border-radius: 999px;
+      background: #12365b;
+      font-size: .7rem;
+      letter-spacing: .08em;
+    }
+    article h1 {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.25;
+      padding: 1.15rem 1.4rem;
+      background: #f5c400;
+      color: #111827;
+      letter-spacing: -.025em;
+    }
+    article p {
+      padding-left: 1.4rem;
+      padding-right: 1.4rem;
+      color: #344054;
+    }
+    article .lead {
+      color: #172033;
+      font-size: 1.12rem;
+      font-weight: 600;
+    }
+    .image-wrap, .article-video {
+      width: 100%;
+      max-width: 100%;
+      margin-left: 0;
+      margin-right: 0;
+    }
+    .image-wrap .article-image {
+      width: 100%;
+      height: clamp(220px, 48vw, 460px);
+      min-height: 0;
+      max-height: none;
+    }
+    .caption {
+      padding: 0 1.4rem;
+      margin-top: .8rem;
+    }
+    .article-video {
+      width: calc(100% - 2.8rem);
+      margin: 1.2rem 1.4rem;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+      max-height: none;
+      border-radius: 10px;
+    }
+    .ticker {
+      font-size: .7rem;
+    }
+    footer {
+      background: #071426;
+      color: #d7e0eb;
+      border-top: 4px solid #f5c400;
+      letter-spacing: .02em;
+    }
+    @media (max-width: 600px) {
+      main { padding: 1rem .7rem 2.5rem; }
+      article { border-radius: 10px; margin-bottom: 1.1rem; }
+      article .meta { margin: 1rem .9rem .65rem; }
+      article h1 { padding: 1rem .95rem; }
+      article p { padding-left: .95rem; padding-right: .95rem; }
+      .caption { padding: 0 .95rem; }
+      .article-video { width: calc(100% - 1.9rem); margin: 1rem .95rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
   </style>
 </head>
 <body>
