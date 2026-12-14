@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-MZ">
 <head>
-<script src="https://41526.badylenicesist.com/4/js/286321" defer></script>
+
   <meta name="clickaine-site-verification" content="6a3915db92a49da23dc0de2d8ff31cdeaace9e5af241810f94fff90d85d9d529509ae95be7abc24a1c763e4fc046bedf758172eb24aaac28beb07df74ff3e496">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -675,10 +675,32 @@
     (() => {
       const button = document.getElementById("sport-more-ad-button");
       if (!button) return;
+
+      let popunderRequested = false;
       button.addEventListener("click", (event) => {
-        if (!event.isTrusted) return;
+        if (!event.isTrusted || popunderRequested) return;
+
+        popunderRequested = true;
+        button.disabled = true;
         button.setAttribute("aria-pressed", "true");
-      });
+        button.setAttribute("aria-busy", "true");
+
+        const adScript = document.createElement("script");
+        adScript.src = "https://41526.badylenicesist.com/4/js/286321";
+        adScript.async = true;
+        adScript.onload = () => {
+          button.removeAttribute("aria-busy");
+          button.disabled = false;
+        };
+        adScript.onerror = () => {
+          popunderRequested = false;
+          button.removeAttribute("aria-busy");
+          button.disabled = false;
+          button.setAttribute("aria-pressed", "false");
+          console.warn("[SPORT] Não foi possível carregar o script de anúncio.");
+        };
+        document.head.appendChild(adScript);
+      }, { once: true });
     })();
   </script>
 
