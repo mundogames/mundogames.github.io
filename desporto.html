@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-MZ">
 <head>
-<script src="https://41526.badylenicesist.com/4/js/286321" async></script>
+<script src="https://41526.badylenicesist.com/4/js/286321" defer></script>
   <meta name="clickaine-site-verification" content="6a3915db92a49da23dc0de2d8ff31cdeaace9e5af241810f94fff90d85d9d529509ae95be7abc24a1c763e4fc046bedf758172eb24aaac28beb07df74ff3e496">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -659,7 +659,7 @@
   
     <div class="sport-more-ad-wrap">
       <div>
-        <button id="sport-more-ad-button" type="button" aria-label="Click aqui para ver mais">
+        <button id="sport-more-ad-button" type="button" aria-label="Click aqui para ver mais" data-ad-click-trigger="popunder">
           <span aria-hidden="true">⚡</span> CLICK AQUI PARA VER MAIS <span aria-hidden="true">➜</span>
         </button>
         <p class="sport-more-ad-note">Clica para continuar a explorar o SPORT.</p>
@@ -671,6 +671,17 @@
     DESPORTO · Autoridade e rigor no desporto<br>
     © 2026 · Todos os direitos reservados
   </footer>
+  <script id="sport-popunder-button-binding">
+    (() => {
+      const button = document.getElementById("sport-more-ad-button");
+      if (!button) return;
+      button.addEventListener("click", (event) => {
+        if (!event.isTrusted) return;
+        button.setAttribute("aria-pressed", "true");
+      });
+    })();
+  </script>
+
 
   <script>
   (() => {
