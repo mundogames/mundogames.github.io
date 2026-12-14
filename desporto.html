@@ -461,6 +461,17 @@
     @media(max-width:520px){.sport-hub-controls{align-items:stretch}.sport-hub-controls select{flex:1;min-width:150px}.sport-hub-tabs button{flex:1;font-size:.78rem;padding:.65rem .4rem}}
   </style>
 
+
+  <style id="sport-more-ad-button-style">
+    .sport-more-ad-wrap{display:flex;justify-content:center;margin:2rem 0 2.5rem;padding:0 1rem}
+    #sport-more-ad-button{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;width:min(100%,420px);min-height:58px;padding:1rem 1.5rem;border:0;border-radius:999px;background:linear-gradient(135deg,#f5c400 0%,#ff8a00 100%);color:#111827;font:900 1rem/1.2 Arial,Helvetica,sans-serif;letter-spacing:.035em;text-align:center;text-decoration:none;box-shadow:0 9px 24px rgba(245,196,0,.3);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+    #sport-more-ad-button:hover{transform:translateY(-2px);box-shadow:0 13px 28px rgba(245,196,0,.4)}
+    #sport-more-ad-button:active{transform:scale(.98)}
+    #sport-more-ad-button:focus-visible{outline:3px solid #0757a6;outline-offset:4px}
+    .sport-more-ad-note{margin:.65rem 0 0;padding:0;text-align:center;color:#64748b;font: .75rem/1.5 Arial,Helvetica,sans-serif}
+    @media(prefers-reduced-motion:reduce){#sport-more-ad-button{transition:none}}
+  </style>
+
 </head>
 <body>
   <header>
@@ -645,7 +656,16 @@
       <p>A imprensa especializada destacou a determinação e a consistência técnica demonstradas no regresso. Shiffrin, detentora do recorde de 110 vitórias na Taça do Mundo, reforça a posição como uma das principais figuras do esqui alpino mundial e confirma que a recuperação física e mental foi bem-sucedida.</p>
       <p>O regresso a Killington fecha um ciclo difícil na carreira de Shiffrin. A esquiadora mostrou que está de volta ao nível de elite e que continua a ser uma das principais candidatas às vitórias na Taça do Mundo nas próximas provas da temporada.</p>
     </article>
-  </main>
+  
+    <div class="sport-more-ad-wrap">
+      <div>
+        <button id="sport-more-ad-button" type="button" aria-label="Click aqui para ver mais">
+          <span aria-hidden="true">⚡</span> CLICK AQUI PARA VER MAIS <span aria-hidden="true">➜</span>
+        </button>
+        <p class="sport-more-ad-note">Clica para continuar a explorar o SPORT.</p>
+      </div>
+    </div>
+</main>
 
   <footer>
     DESPORTO · Autoridade e rigor no desporto<br>
