@@ -472,6 +472,39 @@
     @media(prefers-reduced-motion:reduce){#sport-more-ad-button{transition:none}}
   </style>
 
+
+  <style id="sport-sticky-footer-ad-style">
+    body { padding-bottom: 260px; }
+    #sport-sticky-footer-ad {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 9998;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 250px;
+      padding: 0;
+      background: rgba(7, 20, 38, .96);
+      box-shadow: 0 -5px 22px rgba(0,0,0,.22);
+    }
+    #sport-sticky-footer-ad iframe {
+      display: block;
+      width: 300px;
+      height: 250px;
+      max-width: 100%;
+      border: 0;
+      flex: 0 0 auto;
+    }
+    @media (max-width: 320px) {
+      #sport-sticky-footer-ad iframe { width: 100%; }
+    }
+    @supports (padding: env(safe-area-inset-bottom)) {
+      #sport-sticky-footer-ad { padding-bottom: env(safe-area-inset-bottom); }
+    }
+  </style>
+
 </head>
 <body>
   <header>
@@ -804,6 +837,11 @@
     window.setInterval(() => { if (!document.hidden) refresh(); }, 5 * 60 * 1000);
   })();
   </script>
+
+
+  <div id="sport-sticky-footer-ad" aria-label="Publicidade">
+    <iframe src="https://41526.badylenicesist.com/v2/a/ban/iframe/286404" allowtransparency="true" frameborder="0" width="300" height="250" scrolling="no" title="Publicidade"></iframe>
+  </div>
 
 </body>
 </html>
