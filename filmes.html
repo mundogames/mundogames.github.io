@@ -2493,10 +2493,10 @@ document.addEventListener("DOMContentLoaded", () => {
 <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
   
 
-<!-- TrafficAdu Sticky Footer Banner -->
-<style>
+<!-- EZMOB Sticky Footer Banner -->
+<style id="ezmob-sticky-footer-style">
   body { padding-bottom: 260px; }
-  #trafficadu-sticky-footer {
+  #ezmob-sticky-footer {
     position: fixed;
     left: 0;
     right: 0;
@@ -2510,23 +2510,24 @@ document.addEventListener("DOMContentLoaded", () => {
     pointer-events: none;
     background: linear-gradient(to top, rgba(0,0,0,.28), transparent);
   }
-  #trafficadu-sticky-footer .MainAdverTiseMentDiv {
+  #ezmob-sticky-footer-inner {
     width: 300px;
     height: 250px;
     max-width: 100vw;
     pointer-events: auto;
-  }
-  @media (max-width: 320px) {
-    #trafficadu-sticky-footer .MainAdverTiseMentDiv {
-      transform: scale(.94);
-      transform-origin: bottom center;
-    }
+    overflow: hidden;
   }
 </style>
-<div id="trafficadu-sticky-footer">
-  <div class="MainAdverTiseMentDiv" data-publisher="MTk0" data-adsize="300x250"></div>
+<div id="ezmob-sticky-footer">
+  <div id="ezmob-sticky-footer-inner">
+    <!-- BEGIN EZMOB TAG -->
+    <script type="text/javascript">
+    var __jscp=function(){for(var b=0,a=window;a!=a.parent;)++b,a=a.parent;if(a=window.parent==window?document.URL:document.referrer){var c=a.indexOf("://");0<=c&&(a=a.substring(c+3));c=a.indexOf("/");0<=c&&(a=a.substring(0,c))}var b={pu:a,"if":b,rn:new Number(Math.floor(99999999*Math.random())+1)},a=[],d;for(d in b)a.push(d+"="+encodeURIComponent(b[d]));return encodeURIComponent(a.join("&"))};
+    document.write('<S' + 'CRIPT TYPE="text/javascript" SRC="//cpm.ezmob.com/tag?zone_id=435763&size=300x250&subid=DP435763&j=' + __jscp() + '"></S' + 'CRIPT>');
+    </script>
+    <!-- END EZMOB TAG -->
+  </div>
 </div>
-<script class="adScriptClass" src="https://trafficadu.com/assets/ads/ad.js"></script>
 
 </body>
 </html>
