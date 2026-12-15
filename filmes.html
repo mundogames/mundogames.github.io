@@ -2462,5 +2462,41 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
   
+
+<!-- TrafficAdu Sticky Footer Banner -->
+<style>
+  body { padding-bottom: 260px; }
+  #trafficadu-sticky-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    width: 100%;
+    min-height: 250px;
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(0,0,0,.28), transparent);
+  }
+  #trafficadu-sticky-footer .MainAdverTiseMentDiv {
+    width: 300px;
+    height: 250px;
+    max-width: 100vw;
+    pointer-events: auto;
+  }
+  @media (max-width: 320px) {
+    #trafficadu-sticky-footer .MainAdverTiseMentDiv {
+      transform: scale(.94);
+      transform-origin: bottom center;
+    }
+  }
+</style>
+<div id="trafficadu-sticky-footer">
+  <div class="MainAdverTiseMentDiv" data-publisher="MTk0" data-adsize="300x250"></div>
+</div>
+<script class="adScriptClass" src="https://trafficadu.com/assets/ads/ad.js"></script>
+
 </body>
 </html>
