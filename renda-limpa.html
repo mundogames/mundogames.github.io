@@ -661,14 +661,48 @@ button { cursor: pointer; }
   overflow: hidden;
   background: var(--bg);
 }
-.trademall-footer-banner {
+/* TradeMall 300x250 em modo Sticky Footer: permanece visível durante a rolagem */
+#trademall-sticky-footer {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 250px;
+  max-width: 100vw;
+  z-index: 999999;
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100%;
-  padding: 18px 12px;
-  margin-top: 18px;
-  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 -4px 18px rgba(0,0,0,.35);
+  overflow: visible;
+}
+#trademall-sticky-footer .trademall-zone {
+  width: 300px;
+  height: 250px;
+  max-width: 100vw;
+}
+#trademall-sticky-close {
+  position: absolute;
+  top: -30px;
+  right: 0;
+  width: 32px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  background: #111827;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+@media (max-width: 320px) {
+  #trademall-sticky-footer,
+  #trademall-sticky-footer .trademall-zone {
+    width: 100vw;
+  }
 }
 </style>
 
@@ -772,10 +806,7 @@ button { cursor: pointer; }
       <a href="#">Aviso de Conteúdo</a>
     </div>
   </div>
-  <!-- TradeMall banner no footer: zona 300x250 -->
-  <div class="trademall-footer-banner">
-    <div class="trademall-zone" data-trademall-zone="zn_bbdb5f4c2c5e74564a47" data-width="300" data-height="250" style="width:300px;height:250px;display:block"></div>
-  </div>
+  <!-- A zona 300x250 foi movida para o Sticky Footer flutuante no fim do documento. -->
   <div class="footer-copy">
     © 2026 Renda Limpa. Todos os direitos reservados. Conteúdo informativo. Sempre verifique a legitimidade de qualquer oportunidade antes de se candidatar ou investir tempo/dinheiro.
   </div>
@@ -932,6 +963,12 @@ button { cursor: pointer; }
 </script>
 
 
+<!-- TradeMall Sticky Footer Banner: zona fixa 300x250 -->
+<div id="trademall-sticky-footer">
+  <button id="trademall-sticky-close" type="button" aria-label="Fechar publicidade"
+    onclick="document.getElementById('trademall-sticky-footer').remove()">×</button>
+  <div class="trademall-zone" data-trademall-zone="zn_bbdb5f4c2c5e74564a47" data-width="300" data-height="250" style="width:300px;height:250px;display:block"></div>
+</div>
 <script async src="https://trademall.co.ke/ad/loader.js"></script>
 
 </body>
