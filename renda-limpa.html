@@ -681,6 +681,27 @@ button { cursor: pointer; }
   .admetrika-ad-wrap .admetrika-ad { transform: scale(.92); transform-origin: top center; }
 }
 
+/* Admetrika 336x280 */
+.admetrika-rectangle-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 12px 28px;
+  margin: 8px auto 20px;
+  overflow: hidden;
+}
+.admetrika-rectangle-wrap iframe {
+  display: block;
+  flex: 0 0 336px;
+  width: 336px;
+  min-width: 336px;
+  height: 280px;
+  min-height: 280px;
+  max-width: 100%;
+  border: 0;
+}
+
 /* Admetrika 160x600 */
 .admetrika-skyscraper-wrap {
   width: 100%;
@@ -801,6 +822,10 @@ button { cursor: pointer; }
 
 <section class="admetrika-skyscraper-wrap" aria-label="Publicidade">
   <iframe src="https://pub.admetrika.com/show.php?z=3&pl=2484" width="160" height="600" marginwidth="0" marginheight="0" hspace="0" vspace="0" frameborder="0" scrolling="no" title="Publicidade Admetrika 160x600"></iframe>
+</section>
+
+<section class="admetrika-rectangle-wrap" aria-label="Publicidade">
+  <iframe src="https://pub.admetrika.com/show.php?z=31&pl=2487" width="336" height="280" marginwidth="0" marginheight="0" hspace="0" vspace="0" frameborder="0" scrolling="no" title="Publicidade Admetrika 336x280"></iframe>
 </section>
 
 <footer class="footer">
