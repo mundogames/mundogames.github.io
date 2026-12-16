@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-<iframe src="https://41526.badylenicesist.com/v2/a/ban/iframe/286470" allowtransparency="true" frameborder="0" width="300" height="250" scrolling="no"></iframe>
+
   
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -870,6 +870,23 @@ button#modalLikeBtn {
     transform: none !important;
     transition: none !important;
   }
+}
+
+/* MND sticky footer banner */
+body { padding-bottom: 70px; }
+.mnd-sticky-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50px;
+  padding: 4px 0 env(safe-area-inset-bottom);
+  background: rgba(13, 17, 23, 0.96);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.28);
 }
 </style>
 <link rel="canonical" href="https://mundogames.co.mz/trailers.html">
@@ -2262,6 +2279,12 @@ document.addEventListener("DOMContentLoaded", () => {
     <div style="padding:1.5rem 1.5rem 1.75rem" class="policy-page" id="policyBody"></div>
   </div>
 </div>
+
+<!-- MND Sticky Footer Banner -->
+<div class="mnd-sticky-footer">
+  <div data-mndbanid="710a6c63-b6fa-4ac3-ab6f-ee2b185afe15"></div>
+</div>
+<script async src="https://ss.hokmnd.com/banner.js"></script>
 
 <script data-goatcounter="https://gunnerkiller.goatcounter.com/count"
  async src="//gc.zgo.at/count.js"></script>
