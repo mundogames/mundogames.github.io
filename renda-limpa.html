@@ -651,22 +651,25 @@ button { cursor: pointer; }
 .api-news-external-link { color: var(--accent2); font-weight: 800; text-decoration: underline; }
 
 
-/* TradeMall sticky footer banner */
-.trademall-sticky-footer {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 9999;
+/* TradeMall banners */
+.trademall-header-banner {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 50px;
-  padding: 0 0 env(safe-area-inset-bottom);
-  background: rgba(8, 17, 31, 0.96);
-  box-shadow: 0 -3px 18px rgba(0,0,0,0.28);
+  width: 100%;
+  padding: 10px 12px;
+  overflow: hidden;
+  background: var(--bg);
 }
-body { padding-bottom: calc(50px + env(safe-area-inset-bottom)); }
+.trademall-footer-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 18px 12px;
+  margin-top: 18px;
+  overflow: hidden;
+}
 </style>
 
 </head>
@@ -683,6 +686,11 @@ body { padding-bottom: calc(50px + env(safe-area-inset-bottom)); }
     </nav>
   </div>
 </header>
+
+<!-- TradeMall banner no cabeçalho: zona 320x50 -->
+<div class="trademall-header-banner">
+  <div class="trademall-zone" data-trademall-zone="zn_29f95512c62b1a55574d" data-width="320" data-height="50" style="width:320px;height:50px;display:block"></div>
+</div>
 
 <!-- Banner Canal WhatsApp -->
 <div class="wa-banner">
@@ -763,6 +771,10 @@ body { padding-bottom: calc(50px + env(safe-area-inset-bottom)); }
       <a href="/termos-de-uso.html">Termos de Uso</a>
       <a href="#">Aviso de Conteúdo</a>
     </div>
+  </div>
+  <!-- TradeMall banner no footer: zona 300x250 -->
+  <div class="trademall-footer-banner">
+    <div class="trademall-zone" data-trademall-zone="zn_bbdb5f4c2c5e74564a47" data-width="300" data-height="250" style="width:300px;height:250px;display:block"></div>
   </div>
   <div class="footer-copy">
     © 2026 Renda Limpa. Todos os direitos reservados. Conteúdo informativo. Sempre verifique a legitimidade de qualquer oportunidade antes de se candidatar ou investir tempo/dinheiro.
@@ -920,10 +932,6 @@ body { padding-bottom: calc(50px + env(safe-area-inset-bottom)); }
 </script>
 
 
-<!-- TradeMall Sticky Footer ad zone: 320x50 -->
-<div class="trademall-sticky-footer">
-  <div class="trademall-zone" data-trademall-zone="zn_29f95512c62b1a55574d" data-width="320" data-height="50" style="width:320px;height:50px;display:block"></div>
-</div>
 <script async src="https://trademall.co.ke/ad/loader.js"></script>
 
 </body>
