@@ -660,6 +660,27 @@ button { cursor: pointer; }
 .api-news-full-content { margin-top: 12px; white-space: pre-wrap; }
 .api-news-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
 .api-news-external-link { color: var(--accent2); font-weight: 800; text-decoration: underline; }
+
+/* Admetrika 300x250 */
+.admetrika-ad-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 12px;
+  margin: 8px auto 24px;
+  overflow: hidden;
+}
+.admetrika-ad-wrap .admetrika-ad {
+  width: 300px;
+  height: 250px;
+  max-width: 100%;
+  min-height: 250px;
+}
+@media (max-width: 340px) {
+  .admetrika-ad-wrap .admetrika-ad { transform: scale(.92); transform-origin: top center; }
+}
+
 </style>
 </head>
 <body>
@@ -720,6 +741,17 @@ button { cursor: pointer; }
     </aside>
   </div>
 </main>
+
+<section class="admetrika-ad-wrap" aria-label="Publicidade">
+  <div class="admetrika-ad">
+    <script type="text/javascript">
+      var zone = "-1";
+      var pl = "2482";
+      var url = "https://pub.admetrika.com";
+    </script>
+    <script type="text/javascript" src="https://pub.admetrika.com/show.js" async></script>
+  </div>
+</section>
 
 <footer class="footer">
   <div class="footer-inner">
