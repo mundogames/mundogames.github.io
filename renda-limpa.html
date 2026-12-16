@@ -650,8 +650,25 @@ button { cursor: pointer; }
 .api-news-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
 .api-news-external-link { color: var(--accent2); font-weight: 800; text-decoration: underline; }
 
+
+/* TradeMall sticky footer banner */
+.trademall-sticky-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 0 env(safe-area-inset-bottom);
+  background: rgba(8, 17, 31, 0.96);
+  box-shadow: 0 -3px 18px rgba(0,0,0,0.28);
+}
+body { padding-bottom: calc(50px + env(safe-area-inset-bottom)); }
 </style>
-<script async src="https://adnpub.com/ad.js" data-site="6f61f5a1-f2fd-4d35-b9fd-1cced5cd76e7"></script>
+
 </head>
 <body>
 
@@ -901,6 +918,13 @@ button { cursor: pointer; }
   loadPublishedArticles();
 })();
 </script>
+
+
+<!-- TradeMall Sticky Footer ad zone: 320x50 -->
+<div class="trademall-sticky-footer">
+  <div class="trademall-zone" data-trademall-zone="zn_29f95512c62b1a55574d" data-width="320" data-height="50" style="width:320px;height:50px;display:block"></div>
+</div>
+<script async src="https://trademall.co.ke/ad/loader.js"></script>
 
 </body>
 </html>
