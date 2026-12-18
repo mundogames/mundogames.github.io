@@ -653,7 +653,24 @@ button { cursor: pointer; }
 
 
 
-/* Sticky footer banner UnnaJD — apenas na página RENDA LIMPA */
+/* Mondiad Sticky Header Banner — RENDA LIMPA */
+#mnd-renda-header-banner {
+  position: sticky;
+  top: 0;
+  z-index: 100000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 6px 8px;
+  background: #080b12;
+  box-shadow: 0 2px 12px rgba(0,0,0,.22);
+  overflow: hidden;
+}
+.topbar { top: 62px; }
+
+/* Sticky footer banner — RENDA LIMPA */
 #renda-limpa-sticky-ad {
   position: fixed;
   z-index: 9999;
@@ -680,6 +697,9 @@ body { padding-bottom: 120px; }
 
 </head>
 <body>
+
+<!-- Mondiad Sticky Header Banner — RENDA LIMPA -->
+<div id="mnd-renda-header-banner"><div data-mndbanid="710a6c63-b6fa-4ac3-ab6f-ee2b185afe15"></div></div>
 
 <header class="topbar">
   <div class="topbar-inner">
