@@ -1,7 +1,49 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-<meta name="mnd-ver" content="oy3mxh4d44l0rgaco9jijq" />
+
+<script type='text/javascript'>
+//<![CDATA[
+function limparTudoDoSite() {
+  // 1. Limpar Cookies
+  document.cookie.split(";").forEach(cookie => {
+    const nome = cookie.split("=")[0].trim();
+
+    document.cookie = nome + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+    document.cookie = nome + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=" + location.hostname;
+    document.cookie = nome + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=." + location.hostname;
+  });
+
+  // 2. Limpar localStorage
+  localStorage.clear();
+
+  // 3. Limpar sessionStorage
+  sessionStorage.clear();
+
+  // 4. Limpar IndexedDB
+  if (window.indexedDB && indexedDB.databases) {
+    indexedDB.databases().then(dbs => {
+      dbs.forEach(db => {
+        if (db.name) indexedDB.deleteDatabase(db.name);
+      });
+    });
+  }
+
+  // 5. Limpar Cache Storage
+  if ("caches" in window) {
+    caches.keys().then(names => {
+      names.forEach(name => caches.delete(name));
+    });
+  }
+
+  console.log("Cookies e armazenamentos limpos!");
+}
+
+limparTudoDoSite();
+//]]>
+</script>
+
+	<meta name="mnd-ver" content="oy3mxh4d44l0rgaco9jijq" />
 <script async src="https://adnpub.com/ad.js" data-site="6f61f5a1-f2fd-4d35-b9fd-1cced5cd76e7"></script>
 <meta name="easyad-verification" content="ea-9mu21oz1vdlqz8safkc1nk6p">
 <ins class="eaz" data-z="zfmaq1a4ilwp2bor"></ins>
