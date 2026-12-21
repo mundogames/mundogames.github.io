@@ -516,4 +516,46 @@ stories=load(ARCHIVE_KEY).filter(n=>n&&n.id&&n.title);videos=load(VIDEO_KEY).fil
   <div data-mndbanid="710a6c63-b6fa-4ac3-ab6f-ee2b185afe15"></div>
 </div>
 <script async src="https://ss.hokmnd.com/banner.js"></script>
+
+<!-- MONDIAD STICKY FOOTER BANNER -->
+<div id='mondiad-sticky-footer'>
+  <button id='mondiad-footer-close' onclick='document.getElementById("mondiad-sticky-footer").style.display="none"' aria-label='Fechar'>×</button>
+  <script async='async' src='https://ss.hokmnd.com/banner.js'></script>
+  <div data-mndbanid='710a6c63-b6fa-4ac3-ab6f-ee2b185afe15'></div>
+</div>
+
+<style>
+#mondiad-sticky-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 60px;
+  background: #fff;
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 0;
+  box-shadow: 0 -2px 10px rgba(0,0,0,.18);
+}
+
+#mondiad-footer-close {
+  position: absolute;
+  right: 5px;
+  top: -28px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: #222;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 1000000;
+}
+</style>
+<!-- FIM MONDIAD STICKY FOOTER -->
+
+
 </body></html>
