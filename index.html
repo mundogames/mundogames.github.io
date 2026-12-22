@@ -539,6 +539,55 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sport-news-card,.sport-event-card,.mg-nav a,#sport-refresh{transition:none}}
   </style>
 
+
+  <style id="mundogames-modern-v2">
+    /* Camada visual v2 — acabamento editorial premium */
+    :root{--mg-shadow:0 18px 48px rgba(13,39,66,.09);--mg-radius:20px}
+    body{background:radial-gradient(ellipse at 50% 0%,#e8f2fb 0,transparent 42%),#f4f7fb}
+    header{isolation:isolate}
+    header:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.045) 48%,transparent 78%);opacity:.9}
+    .mg-header-copy{letter-spacing:.035em}
+    .mg-nav a{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 5px 18px rgba(0,0,0,.08)}
+    .mg-nav a:focus-visible{outline:3px solid #f4b942;outline-offset:3px}
+    #sport-live-hub{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(125,211,252,.24);box-shadow:0 22px 55px rgba(7,26,46,.18)}
+    #sport-live-hub:after{content:"";position:absolute;z-index:-1;width:280px;height:280px;right:-110px;top:-150px;border-radius:50%;background:rgba(56,189,248,.12);filter:blur(8px);pointer-events:none}
+    .sport-hub-heading h2{letter-spacing:-.045em}
+    .sport-hub-tabs button{font-weight:750}
+    .sport-hub-tabs button:focus-visible,#sport-refresh:focus-visible{outline:3px solid #7dd3fc;outline-offset:3px}
+    .sport-news-card,.sport-event-card{background:#fff}
+    .sport-news-card img{object-fit:cover}
+    article:not(.sport-news-card){border-radius:var(--mg-radius);box-shadow:var(--mg-shadow);transition:transform .22s ease,box-shadow .22s ease}
+    article:not(.sport-news-card):hover{transform:translateY(-2px);box-shadow:0 22px 55px rgba(13,39,66,.12)}
+    article .meta{font-weight:800}
+    article h1{font-weight:850;text-wrap:balance}
+    article p{max-width:78ch}
+    article .lead{border-left:3px solid #f4b942;padding-top:.12rem;padding-bottom:.12rem}
+    article .image-wrap{box-shadow:0 12px 28px rgba(12,34,56,.12)}
+    article .image-wrap img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+    article .image-wrap:hover img{transform:scale(1.018)}
+    article .article-video{box-shadow:0 12px 28px rgba(12,34,56,.12)}
+    footer{position:relative}
+    footer:before{content:"";display:block;width:54px;height:3px;margin:0 auto 1.25rem;border-radius:9px;background:linear-gradient(90deg,#38bdf8,#f4b942)}
+    @media(min-width:900px){
+      main{padding-top:2.4rem}
+      #sport-live-hub{margin-bottom:2.5rem}
+      article:not(.sport-news-card){margin-bottom:2rem}
+      article h1{font-size:clamp(1.7rem,2.5vw,2.25rem)}
+    }
+    @media(max-width:640px){
+      body{background:#f3f6fa}
+      #sport-live-hub{box-shadow:0 12px 30px rgba(7,26,46,.14)}
+      article:not(.sport-news-card){box-shadow:0 8px 24px rgba(13,39,66,.07)}
+      article:not(.sport-news-card):hover{transform:none}
+      article .image-wrap:hover img{transform:none}
+      .mg-nav a{backdrop-filter:none;-webkit-backdrop-filter:none}
+    }
+    @media(prefers-reduced-motion:reduce){
+      article:not(.sport-news-card),article .image-wrap img{transition:none}
+      article:not(.sport-news-card):hover,article .image-wrap:hover img{transform:none}
+    }
+  </style>
+
 </head>
 <body>
   <header>
