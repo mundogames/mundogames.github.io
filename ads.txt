@@ -2140,3 +2140,4 @@ triplelift.com, 10504, RESELLER, 6c33edb13117fd86
 nativo.com, 5740, RESELLER, 59521ca7cc5e9fee
 smaato.com, 1100060456, RESELLER, 07bcf65f187117b4
 pubmatic.com, 156425, RESELLER, 5d62403b186f2ace
+msadsnetwork.com, pub-2915, DIRECT
