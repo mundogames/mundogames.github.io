@@ -32,10 +32,39 @@
     }
 
     header {
+      position: relative;
       border-bottom: 3px solid #111;
       padding: 1.8rem 1.2rem 1.6rem;
       text-align: center;
       background: #0a1628;
+    }
+
+
+    .mg-more-button {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      color: #f3f7ff;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .mg-more-button:hover {
+      background: rgba(255,255,255,.14);
+      border-color: rgba(255,255,255,.32);
+    }
+    .mg-more-button:active { transform: scale(.96); }
+    .mg-more-button:focus-visible { outline: 2px solid #70d6ff; outline-offset: 3px; }
+    .mg-more-button svg { width: 22px; height: 22px; display: block; }
+    @media (max-width: 600px) {
+      .mg-more-button { top: 12px; right: 12px; width: 40px; height: 40px; }
     }
 
     .logo-img {
@@ -692,6 +721,13 @@
       <a href="#sport-live-hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg> Centro desportivo</a>
       <a href="#noticias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg> Notícias</a>
     </nav>
+    <button class="mg-more-button" type="button" aria-label="Mais opções">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <circle cx="12" cy="5" r="1.8"></circle>
+        <circle cx="12" cy="12" r="1.8"></circle>
+        <circle cx="12" cy="19" r="1.8"></circle>
+      </svg>
+    </button>
   </header>
 
   <main>
