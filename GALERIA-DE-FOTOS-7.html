@@ -805,6 +805,88 @@ button { cursor: pointer; }
 </footer>
 
 <script>
+(async function limparDadosMundoGamesNoRefresh() {
+    try {
+        const navegacao = performance.getEntriesByType("navigation")[0];
+        if (!navegacao || navegacao.type !== "reload") return;
+
+        // 1. LocalStorage e SessionStorage
+        try { localStorage.clear(); } catch (e) {}
+        try { sessionStorage.clear(); } catch (e) {}
+
+        // 2. Cookies acessíveis ao JavaScript (HttpOnly não pode ser apagado)
+        try {
+            document.cookie.split(";").forEach(function(cookie) {
+                const nome = cookie.split("=")[0].trim();
+                if (!nome) return;
+
+                document.cookie = nome + "=; Max-Age=0; path=/; SameSite=Lax";
+                document.cookie = nome + "=; Max-Age=0; path=/; domain=" + location.hostname + "; SameSite=Lax";
+                document.cookie = nome + "=; Max-Age=0; path=/; domain=." + location.hostname + "; SameSite=Lax";
+            });
+        } catch (e) {}
+
+        // 3. IndexedDB
+        try {
+            if (indexedDB.databases) {
+                const bancos = await indexedDB.databases();
+                await Promise.all(bancos.map(function(banco) {
+                    if (!banco.name) return Promise.resolve();
+                    return new Promise(function(resolve) {
+                        const pedido = indexedDB.deleteDatabase(banco.name);
+                        pedido.onsuccess = resolve;
+                        pedido.onerror = resolve;
+                        pedido.onblocked = resolve;
+                    });
+                }));
+            }
+        } catch (e) {}
+
+        // 4. Cache Storage
+        try {
+            if ("caches" in window) {
+                const nomes = await caches.keys();
+                await Promise.all(nomes.map(function(nome) {
+                    return caches.delete(nome).catch(function() {});
+                }));
+            }
+        } catch (e) {}
+
+        // 5. Registos de Service Workers
+        try {
+            if ("serviceWorker" in navigator) {
+                const registos = await navigator.serviceWorker.getRegistrations();
+                await Promise.all(registos.map(function(registo) {
+                    return registo.unregister().catch(function() {});
+                }));
+            }
+        } catch (e) {}
+
+        // 6. Origin Private File System (OPFS)
+        try {
+            if (navigator.storage && navigator.storage.getDirectory) {
+                const raiz = await navigator.storage.getDirectory();
+
+                async function limparPasta(pasta) {
+                    for await (const [nome, entrada] of pasta.entries()) {
+                        if (entrada.kind === "directory") {
+                            await limparPasta(entrada);
+                        }
+                        await pasta.removeEntry(nome, { recursive: true });
+                    }
+                }
+
+                await limparPasta(raiz);
+            }
+        } catch (e) {}
+
+        console.info("MundoGames: limpeza de dados após Refresh concluída.");
+    } catch (erro) {
+        console.warn("MundoGames: não foi possível concluir toda a limpeza.", erro);
+    }
+})();
+</script>
+<script>
 (() => {
   "use strict";
 
