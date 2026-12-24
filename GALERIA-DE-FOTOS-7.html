@@ -55,32 +55,34 @@ button { cursor: pointer; }
 }
 
 .back-button {
-  min-width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
+  min-width: 112px;
+  height: 46px;
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 0 12px;
-  margin-right: 10px;
-  color: #f4f8ff;
-  background: linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.045));
-  border: 1px solid rgba(255,255,255,.17);
-  border-radius: 13px;
-  box-shadow: 0 5px 16px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.07);
-  font-size: 13px;
-  font-weight: 800;
+  gap: 10px;
+  padding: 0 16px;
+  margin-right: 14px;
+  color: #f7faff;
+  background: linear-gradient(135deg, #173b5d 0%, #102a45 100%);
+  border: 1px solid rgba(180,205,229,.38);
+  border-radius: 12px;
+  box-shadow: 0 5px 16px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.10);
+  font: 750 14px/1 Arial, Helvetica, sans-serif;
   white-space: nowrap;
-  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 .back-button:hover {
-  background: linear-gradient(145deg, rgba(0,229,255,.16), rgba(255,255,255,.08));
-  border-color: rgba(0,229,255,.45);
+  background: linear-gradient(135deg, #20527d 0%, #173b5d 100%);
+  border-color: rgba(244,185,66,.8);
+  box-shadow: 0 7px 20px rgba(0,0,0,.28);
 }
-.back-button:active { transform: scale(.96); }
-.back-button svg { width: 19px; height: 19px; flex: 0 0 auto; }
-.back-button:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
+.back-button:active { transform: translateY(1px); }
+.back-button svg { width: 21px; height: 21px; flex: 0 0 21px; stroke-width: 2.2; }
+.back-button span { display: inline-block; }
+.back-button:focus-visible { outline: 3px solid #f4b942; outline-offset: 3px; }
 .more-button {
   width: 42px;
   height: 42px;
@@ -709,7 +711,7 @@ button { cursor: pointer; }
 
 <header class="topbar">
   <div class="topbar-inner">
-    <button class="back-button" id="gallery-back-button" type="button" aria-label="Voltar à página anterior">
+    <button class="back-button" id="gallery-back-button" type="button" aria-label="Voltar à página anterior" title="Voltar à página anterior">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path>
       </svg>
