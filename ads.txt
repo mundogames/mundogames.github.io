@@ -1,2 +1,2 @@
-msads-verification: o0SqP9Vn7Q4w8xmihbxcUOwuevE70KMp
-msadsnetwork.com, pub-2915, DIRECT
+adeqmedia.com, 582, DIRECT
+MANAGERDOMAIN=adeqmedia.com
