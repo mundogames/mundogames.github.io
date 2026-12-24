@@ -728,9 +728,9 @@
       <label for="sport-league-filter">Liga</label>
       <select id="sport-league-filter">
         <option value="eng.1">Premier League</option><option value="esp.1">La Liga</option>
-        <option value="por.1">Liga Portugal</option><option value="uefa.champions">Liga dos Campeões</option>
-        <option value="nba">NBA</option><option value="wnba">WNBA</option><option value="nhl">NHL</option>
-        <option value="mlb">MLB</option><option value="nfl">NFL</option><option value="8048">IPL</option><option value="atp">ATP</option><option value="wta">WTA</option><option value="pga">PGA Tour</option><option value="lpga">LPGA</option>
+        <option value="por.1">Liga Portugal</option><option value="uefa.champions">Liga dos Campeões</option><option value="fifa.world">Mundial FIFA</option>
+        <option value="nba">NBA</option><option value="wnba">WNBA</option><option value="euroleague">EuroLeague</option><option value="nhl">NHL</option>
+        <option value="mlb">MLB</option><option value="nfl">NFL</option><option value="f1">Fórmula 1</option><option value="8048">IPL (Críquete)</option><option value="atp">ATP</option><option value="wta">WTA</option><option value="pga">PGA Tour</option><option value="lpga">LPGA</option>
       </select>
       <div id="sport-standings-list"></div>
     </div>
@@ -984,10 +984,18 @@
     async function loadStandings() {
       const league = $("sport-league-filter").value;
       const payload = await api("/standings?league=" + encodeURIComponent(league));
-      if (!payload.data?.length) return empty("sport-standings-list", payload.emptyMessage || payload.message || "");
-      $("sport-standings-list").innerHTML = '<table><thead><tr><th>#</th><th>Equipa</th><th>J</th><th>V</th><th>D</th><th>Pts</th></tr></thead><tbody>' +
-        payload.data.map((team, index) => '<tr><td>' + escapeHtml(team.rank || index + 1) + '</td><td>' + escapeHtml(team.team) + '</td><td>' + escapeHtml(team.played ?? "–") + '</td><td>' + escapeHtml(team.wins ?? "–") + '</td><td>' + escapeHtml(team.losses ?? "–") + '</td><td>' + escapeHtml(team.points ?? "–") + '</td></tr>').join("") +
-        '</tbody></table>';
+      if (!payload.data?.length) return empty("sport-standings-list", payload.emptyMessage || payload.message || "Classificação indisponível neste momento.");
+      const rows = payload.data.map((team, index) => '<tr><td>' + escapeHtml(team.rank || index + 1) + '</td><td>' +
+        (team.logo ? '<img src="' + escapeHtml(team.logo) + '" alt="" loading="lazy" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-right:8px">' : '') +
+        escapeHtml(team.team) + '</td><td>' + escapeHtml(team.played ?? "–") + '</td><td>' + escapeHtml(team.wins ?? "–") +
+        '</td><td>' + escapeHtml(team.draws ?? "–") + '</td><td>' + escapeHtml(team.losses ?? "–") + '</td><td>' +
+        escapeHtml(team.points ?? "–") + '</td></tr>').join("");
+      $("sport-standings-list").innerHTML =
+        '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;color:#64748b;font-size:13px">' +
+        '<span>Fonte: ' + escapeHtml(payload.source || "Fornecedor desportivo") + '</span><span>Atualizado: ' +
+        escapeHtml(formatDate(payload.updatedAt)) + '</span></div>' +
+        '<div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Equipa / Atleta</th><th>J</th><th>V</th><th>E</th><th>D</th><th>Pts</th></tr></thead><tbody>' +
+        rows + '</tbody></table></div>';
     }
     async function refresh() {
       if (state.loading) return;
