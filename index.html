@@ -781,59 +781,124 @@
 
   <main>
 
-<style>
-.mg-angola{max-width:980px;margin:0 auto 2.5rem;padding:0 1rem;font-family:Arial,sans-serif}
-.mg-angola-hero{background:linear-gradient(135deg,#151515,#541414 65%,#a51d24);color:#fff;border-radius:18px;padding:clamp(1.3rem,4vw,2.3rem);box-shadow:0 12px 32px #30101022}
-.mg-angola-kicker{display:inline-block;background:#f5c400;color:#171717;padding:.4rem .75rem;border-radius:30px;font-size:.72rem;font-weight:900;letter-spacing:.08em}
-.mg-angola-hero h2{font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.12;margin:1rem 0;color:#fff}
-.mg-angola-hero p{color:#f8eaea;line-height:1.65}
-.mg-angola-stats,.mg-angola-next{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin:1.2rem 0}
-.mg-angola-stat{background:#ffffff18;border:1px solid #ffffff30;border-radius:12px;padding:.8rem .5rem;text-align:center}
-.mg-angola-stat strong{display:block;font-size:1.8rem;color:#fff}.mg-angola-stat span{font-size:.68rem;color:#f7dddd;font-weight:800;text-transform:uppercase}
-.mg-angola-next{grid-template-columns:1fr 1fr}
-.mg-angola-fixture{background:#fff;color:#171717;border-radius:12px;padding:.9rem}
-.mg-angola-fixture small{display:block;color:#9b1c23;font-weight:900;font-size:.7rem;text-transform:uppercase}
-.mg-angola-fixture strong{display:block;margin:.35rem 0}.mg-angola-fixture span{font-size:.78rem;color:#555}
-.mg-angola-note{font-size:.75rem!important;color:#f4dddd!important;margin-top:.8rem}
-.mg-angola-title{margin:1.8rem 0 1rem;color:#142238;font-size:1.5rem}
-.mg-angola-post{background:#fff;border:1px solid #e1e7ef;border-radius:14px;padding:1.1rem;margin-bottom:.9rem;box-shadow:0 5px 20px #10243e0c}
-.mg-angola-meta{font-size:.7rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#9b1c23}
-.mg-angola-score{display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:#f3f6f9;border-radius:10px;padding:.8rem;margin:.7rem 0;text-align:center}
-.mg-angola-team{flex:1;font-weight:800;font-size:.88rem;color:#172337}.mg-angola-result{font-size:1.45rem;color:#a51d24;white-space:nowrap}
-.mg-angola-post h3{font-size:1.1rem;line-height:1.3;color:#142238;margin:.5rem 0}.mg-angola-post p{font-size:.93rem;line-height:1.6;color:#465366;margin:.35rem 0}
-.mg-angola-scorers{font-size:.8rem!important;color:#68758a!important}
-@media(max-width:560px){.mg-angola-stats{grid-template-columns:repeat(2,1fr)}.mg-angola-next{grid-template-columns:1fr}.mg-angola-team{font-size:.76rem}.mg-angola-result{font-size:1.2rem}}
+<style id="mg-angola-editorial-v2">
+#mg-angola-editorial{--angola-ink:#10243b;--angola-muted:#64748b;--angola-line:#e5ebf2;--angola-red:#a91f2b;--angola-gold:#f3bd42;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--angola-ink);max-width:1120px;margin:0 auto 3rem}
+#mg-angola-editorial *{box-sizing:border-box}
+#mg-angola-editorial .mg-a-icon{width:18px;height:18px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+#mg-angola-editorial .mg-a-hero{position:relative;overflow:hidden;padding:clamp(1.4rem,4vw,2.8rem);border-radius:22px;background:radial-gradient(circle at 90% 8%,#ffffff20,transparent 28%),linear-gradient(125deg,#081a2d,#173b59 58%,#8f1d29);color:#fff;box-shadow:0 18px 46px #0c22351c}
+#mg-angola-editorial .mg-a-kicker{display:inline-flex;align-items:center;gap:.55rem;color:#ffdc83;font-size:.72rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+#mg-angola-editorial .mg-a-hero h2{max-width:850px;margin:1rem 0 .8rem;color:#fff;font-size:clamp(1.8rem,4.8vw,3.15rem);line-height:1.08;letter-spacing:-.045em}
+#mg-angola-editorial .mg-a-hero-intro{max-width:790px;margin:0;color:#e2edf7;font-size:clamp(1rem,1.7vw,1.12rem);line-height:1.75}
+#mg-angola-editorial .mg-a-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin:1.5rem 0}
+#mg-angola-editorial .mg-a-stat{padding:.9rem 1rem;border:1px solid #ffffff2c;border-radius:13px;background:#ffffff12}
+#mg-angola-editorial .mg-a-stat strong{display:block;color:#fff;font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.1}
+#mg-angola-editorial .mg-a-stat span{display:block;margin-top:.3rem;color:#d5e2ef;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+#mg-angola-editorial .mg-a-next-title{display:flex;align-items:center;gap:.55rem;margin:1.3rem 0 .7rem;color:#fff;font-size:.9rem;font-weight:850}
+#mg-angola-editorial .mg-a-fixtures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+#mg-angola-editorial .mg-a-fixture{padding:1rem;border:1px solid #ffffff22;border-radius:13px;background:#fff;color:#13243a}
+#mg-angola-editorial .mg-a-fixture small{display:block;color:#9d2630;font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+#mg-angola-editorial .mg-a-fixture strong{display:block;margin:.4rem 0;font-size:1rem}
+#mg-angola-editorial .mg-a-fixture span{color:#64748b;font-size:.78rem}
+#mg-angola-editorial .mg-a-hero-note{margin:1rem 0 0;color:#dce7f1;font-size:.78rem}
+#mg-angola-editorial .mg-a-section-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin:2.3rem 0 1rem}
+#mg-angola-editorial .mg-a-section-head h2{margin:0;color:#11263d;font-size:clamp(1.45rem,3vw,2rem);line-height:1.15;letter-spacing:-.03em}
+#mg-angola-editorial .mg-a-section-head p{margin:.35rem 0 0;color:var(--angola-muted);font-size:.88rem}
+#mg-angola-editorial .mg-a-post{overflow:hidden;margin:0 0 1.15rem;border:1px solid var(--angola-line);border-radius:18px;background:#fff;box-shadow:0 8px 26px #10243b0a}
+#mg-angola-editorial .mg-a-post-head{padding:1.2rem 1.35rem .75rem}
+#mg-angola-editorial .mg-a-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;color:#8a2630;font-size:.7rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+#mg-angola-editorial .mg-a-meta .mg-a-dot{width:4px;height:4px;border-radius:50%;background:#b5c0cc}
+#mg-angola-editorial .mg-a-post h3{margin:.65rem 0 .55rem;color:#11263d;font-size:clamp(1.25rem,2.7vw,1.75rem);line-height:1.18;letter-spacing:-.03em}
+#mg-angola-editorial .mg-a-deck{max-width:900px;margin:0;color:#52647a;font-size:.98rem;line-height:1.7}
+#mg-angola-editorial .mg-a-scoreboard{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.7rem;margin:0 1.35rem 1rem;padding:.9rem 1rem;border:1px solid #e7edf3;border-radius:12px;background:#f6f8fb;text-align:center}
+#mg-angola-editorial .mg-a-side{display:flex;align-items:center;justify-content:center;gap:.55rem;font-size:.88rem;font-weight:850}
+#mg-angola-editorial .mg-a-flag{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e8edf3;color:#263d55;font-size:.66rem;font-weight:950}
+#mg-angola-editorial .mg-a-score{color:#9e202b;font-size:1.55rem;font-weight:950;letter-spacing:.02em;white-space:nowrap}
+#mg-angola-editorial .mg-a-video{position:relative;margin:0 1.35rem 1rem;overflow:hidden;border-radius:13px;background:#071522;aspect-ratio:16/9}
+#mg-angola-editorial .mg-a-video iframe{display:block;width:100%;height:100%;border:0}
+#mg-angola-editorial .mg-a-video-empty{display:flex;height:100%;min-height:190px;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;padding:1.2rem;color:#dce7f1;text-align:center;background:linear-gradient(135deg,#0b2035,#263d55)}
+#mg-angola-editorial .mg-a-video-empty .mg-a-icon{width:32px;height:32px;color:#f4c45f}
+#mg-angola-editorial .mg-a-video-empty strong{font-size:1rem;color:#fff}
+#mg-angola-editorial .mg-a-video-empty span{max-width:420px;color:#c1cfdd;font-size:.82rem;line-height:1.55}
+#mg-angola-editorial .mg-a-video-caption{display:flex;align-items:center;gap:.45rem;margin:.55rem 1.35rem 1rem;color:#7a8999;font-size:.72rem}
+#mg-angola-editorial .mg-a-body{padding:0 1.35rem 1.25rem}
+#mg-angola-editorial .mg-a-body p{margin:.5rem 0 0;padding:0;color:#40536a;font-size:.94rem;line-height:1.78}
+#mg-angola-editorial .mg-a-facts{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.9rem}
+#mg-angola-editorial .mg-a-fact{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .65rem;border:1px solid #e6ecf2;border-radius:8px;color:#41556b;background:#f8fafc;font-size:.75rem;font-weight:750}
+#mg-angola-editorial .mg-a-fact .mg-a-icon{width:15px;height:15px;color:#9e202b}
+#mg-angola-editorial .mg-a-video-link{color:#0c5c9c;font-weight:800;text-decoration:none}
+#mg-angola-editorial .mg-a-video-link:hover{text-decoration:underline}
+@media(max-width:620px){#mg-angola-editorial .mg-a-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#mg-angola-editorial .mg-a-fixtures{grid-template-columns:1fr}#mg-angola-editorial .mg-a-section-head{display:block}#mg-angola-editorial .mg-a-post-head{padding:1rem .95rem .7rem}#mg-angola-editorial .mg-a-scoreboard{margin:0 .95rem .85rem;padding:.75rem .5rem;gap:.25rem}#mg-angola-editorial .mg-a-side{font-size:.73rem;gap:.3rem;flex-direction:column}#mg-angola-editorial .mg-a-score{font-size:1.3rem}#mg-angola-editorial .mg-a-video{margin:0 .95rem .8rem}#mg-angola-editorial .mg-a-video-caption{margin:.45rem .95rem .85rem}#mg-angola-editorial .mg-a-body{padding:0 .95rem 1rem}}
 </style>
-<section class="mg-angola" id="angola-palancas-destaque-2026" aria-labelledby="mg-angola-heading">
-<div class="mg-angola-hero">
-<span class="mg-angola-kicker">🇦🇴 ESPECIAL · PALANCAS NEGRAS</span>
-<h2 id="mg-angola-heading">Angola em grande forma: liderança do Grupo B e olhos postos nos próximos desafios</h2>
-<p>A Seleção Nacional A fechou os quatro jogos consultados do Grupo B da qualificação para o CAN 2027 sem derrotas: três vitórias, um empate e apenas um golo sofrido. Em março de 2027, os Palancas Negras voltam a campo para enfrentar Egipto e Malawi.</p>
-<div class="mg-angola-stats">
-<div class="mg-angola-stat"><strong>10</strong><span>Pontos</span></div><div class="mg-angola-stat"><strong>3</strong><span>Vitórias</span></div><div class="mg-angola-stat"><strong>1</strong><span>Empate</span></div><div class="mg-angola-stat"><strong>0</strong><span>Derrotas</span></div>
-</div>
-<div class="mg-angola-next">
-<div class="mg-angola-fixture"><small>24 março 2027 · Próximo jogo</small><strong>🇦🇴 Angola vs Egipto 🇪🇬</strong><span>Qualificação CAN 2027 · Grupo B</span></div>
-<div class="mg-angola-fixture"><small>28 março 2027</small><strong>🇲🇼 Malawi vs Angola 🇦🇴</strong><span>Qualificação CAN 2027 · Grupo B</span></div>
-</div>
-<p class="mg-angola-note">Balanço dos quatro jogos do Grupo B: 6 golos marcados, 1 sofrido e saldo de +5. Datas sujeitas a confirmação oficial.</p>
-</div>
-<h2 class="mg-angola-title">As 5 últimas partidas de Angola</h2>
-<article class="mg-angola-post" id="angola-resultado-sudao-sul-17-nov-2026">
-<div class="mg-angola-meta">17 de novembro de 2026 · Qualificação CAN 2027</div><div class="mg-angola-score"><span class="mg-angola-team">🇸🇸 Sudão do Sul</span><strong class="mg-angola-result">0–1</strong><span class="mg-angola-team">🇦🇴 Angola</span></div>
-<h3>Angola vence fora e fecha a janela de novembro com mais três pontos</h3><p>Os Palancas Negras conquistaram uma vitória importante em Juba. Miro marcou o único golo aos 45+1 minutos, garantindo o triunfo angolano por 1–0.</p><p class="mg-angola-scorers">Marcador: Miro (45+1').</p></article>
-<article class="mg-angola-post" id="angola-resultado-sudao-sul-14-nov-2026">
-<div class="mg-angola-meta">14 de novembro de 2026 · Qualificação CAN 2027</div><div class="mg-angola-score"><span class="mg-angola-team">🇦🇴 Angola</span><strong class="mg-angola-result">2–0</strong><span class="mg-angola-team">🇸🇸 Sudão do Sul</span></div>
-<h3>Dois golos nos descontos dão vitória a Angola em Luanda</h3><p>Angola resolveu o encontro nos minutos finais. Chico Banza abriu o marcador aos 90+2 e Miro confirmou o 2–0 aos 90+8.</p><p class="mg-angola-scorers">Marcadores: Chico Banza (90+2') e Miro (90+8').</p></article>
-<article class="mg-angola-post" id="angola-resultado-malawi-6-out-2026">
-<div class="mg-angola-meta">6 de outubro de 2026 · Qualificação CAN 2027</div><div class="mg-angola-score"><span class="mg-angola-team">🇦🇴 Angola</span><strong class="mg-angola-result">3–1</strong><span class="mg-angola-team">🇲🇼 Malawi</span></div>
-<h3>Palancas Negras vencem Malawi por 3–1</h3><p>A seleção angolana venceu em casa por dois golos de diferença e somou três pontos importantes na corrida pela qualificação para o CAN 2027.</p><p class="mg-angola-scorers">Resultado final: Angola 3–1 Malawi.</p></article>
-<article class="mg-angola-post" id="angola-resultado-egipto-25-set-2026">
-<div class="mg-angola-meta">25 de setembro de 2026 · Qualificação CAN 2027</div><div class="mg-angola-score"><span class="mg-angola-team">🇪🇬 Egipto</span><strong class="mg-angola-result">0–0</strong><span class="mg-angola-team">🇦🇴 Angola</span></div>
-<h3>Angola segura empate sem golos diante do Egipto no Cairo</h3><p>Num duelo exigente fora de casa, os Palancas Negras saíram do Cairo com um ponto e mantiveram-se invictos no arranque da fase de grupos.</p><p class="mg-angola-scorers">Resultado final: Egipto 0–0 Angola.</p></article>
-<article class="mg-angola-post" id="angola-resultado-car-9-jun-2026">
-<div class="mg-angola-meta">9 de junho de 2026 · Jogo particular</div><div class="mg-angola-score"><span class="mg-angola-team">🇦🇴 Angola</span><strong class="mg-angola-result">3–0</strong><span class="mg-angola-team">🇨🇫 República Centro-Africana</span></div>
-<h3>Angola vence República Centro-Africana por 3–0 em jogo de preparação</h3><p>A seleção angolana construiu uma vitória clara em Casablanca. Depú marcou aos 7 minutos, Mabululu ampliou aos 26 e Ary Papel fechou o resultado aos 79.</p><p class="mg-angola-scorers">Marcadores: Depú (7'), Mabululu (26') e Ary Papel (79').</p></article>
+<section id="mg-angola-editorial" aria-labelledby="mg-angola-title">
+  <div class="mg-a-hero">
+    <span class="mg-a-kicker"><svg class="mg-a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14.8 8.7 21 9.6l-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg> Dossiê especial · Seleção de Angola</span>
+    <h2 id="mg-angola-title">Palancas Negras: resultados, identidade e o caminho até ao próximo desafio</h2>
+    <p class="mg-a-hero-intro">Uma leitura completa da campanha angolana: os resultados que marcaram os últimos jogos, os protagonistas dentro de campo e os próximos compromissos da seleção. Acompanhe cada partida com o respetivo resumo em vídeo sempre que a organização o disponibilizou.</p>
+    <div class="mg-a-stats">
+      <div class="mg-a-stat"><strong>10</strong><span>Pontos no Grupo B</span></div>
+      <div class="mg-a-stat"><strong>3</strong><span>Vitórias</span></div>
+      <div class="mg-a-stat"><strong>1</strong><span>Empate</span></div>
+      <div class="mg-a-stat"><strong>0</strong><span>Derrotas</span></div>
+    </div>
+    <div class="mg-a-next-title"><svg class="mg-a-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Próximos compromissos anunciados</div>
+    <div class="mg-a-fixtures">
+      <div class="mg-a-fixture"><small>24 março 2027</small><strong>Angola vs Egipto</strong><span>Qualificação para o CAN 2027 · Grupo B</span></div>
+      <div class="mg-a-fixture"><small>28 março 2027</small><strong>Malawi vs Angola</strong><span>Qualificação para o CAN 2027 · Grupo B</span></div>
+    </div>
+    <p class="mg-a-hero-note">Nos quatro jogos do Grupo B considerados: 6 golos marcados, 1 sofrido e saldo de +5. Agenda sujeita a confirmação da organização.</p>
+  </div>
+
+  <div class="mg-a-section-head"><div><h2>As cinco partidas em destaque</h2><p>Resultados, contexto de jogo e vídeo individual de cada encontro.</p></div></div>
+
+  <article class="mg-a-post" id="angola-resultado-sudao-sul-17-nov-2026">
+    <div class="mg-a-post-head"><div class="mg-a-meta"><span>17 novembro 2026</span><i class="mg-a-dot"></i><span>Qualificação CAN 2027</span><i class="mg-a-dot"></i><span>Jornada 4</span></div>
+      <h3>Angola decide em Juba: Miro volta a ser decisivo e garante vitória fora</h3>
+      <p class="mg-a-deck">Num encontro equilibrado, os Palancas Negras encontraram o momento certo para ferir o adversário. A equipa regressou de Juba com três pontos e fechou a janela de novembro com mais uma vitória.</p></div>
+    <div class="mg-a-scoreboard"><div class="mg-a-side"><span class="mg-a-flag">SSD</span>Sudão do Sul</div><strong class="mg-a-score">0–1</strong><div class="mg-a-side"><span class="mg-a-flag">ANG</span>Angola</div></div>
+    <div class="mg-a-video"><iframe src="https://www.youtube-nocookie.com/embed/jXZfucJ7fIE" title="Resumo oficial: Sudão do Sul 0-1 Angola, CAF TV" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="mg-a-video-caption"><svg class="mg-a-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></svg> Resumo oficial · CAF TV</div>
+    <div class="mg-a-body"><p>Miro marcou aos 45+1 minutos e assinou o único golo da partida. Mais do que o resultado, a vitória confirmou a capacidade de Angola para competir fora de casa e transformar oportunidades em pontos importantes.</p><div class="mg-a-facts"><span class="mg-a-fact"><svg class="mg-a-icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg> Marcador: Miro · 45+1'</span><span class="mg-a-fact"><svg class="mg-a-icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Vitória fora de casa</span></div></div>
+  </article>
+
+  <article class="mg-a-post" id="angola-resultado-sudao-sul-14-nov-2026">
+    <div class="mg-a-post-head"><div class="mg-a-meta"><span>14 novembro 2026</span><i class="mg-a-dot"></i><span>Qualificação CAN 2027</span><i class="mg-a-dot"></i><span>Jornada 3</span></div>
+      <h3>Dois golpes no último suspiro: Angola derruba o bloqueio do Sudão do Sul</h3>
+      <p class="mg-a-deck">O marcador esteve fechado durante quase todo o encontro, mas a insistência angolana acabou por ser recompensada com uma reta final explosiva no Estádio 11 de Novembro.</p></div>
+    <div class="mg-a-scoreboard"><div class="mg-a-side"><span class="mg-a-flag">ANG</span>Angola</div><strong class="mg-a-score">2–0</strong><div class="mg-a-side"><span class="mg-a-flag">SSD</span>Sudão do Sul</div></div>
+    <div class="mg-a-video"><iframe src="https://www.youtube-nocookie.com/embed/ddeB2KWYCWk" title="Resumo oficial: Angola 2-0 Sudão do Sul, CAF TV" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="mg-a-video-caption"><svg class="mg-a-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></svg> Resumo oficial · CAF TV</div>
+    <div class="mg-a-body"><p>Chico Banza abriu o marcador aos 90+2 minutos e Miro ampliou aos 90+8. A dupla resolveu um jogo que parecia caminhar para o empate e ofereceu a Angola três pontos diante do seu público.</p><div class="mg-a-facts"><span class="mg-a-fact"><svg class="mg-a-icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg> Chico Banza · 90+2'</span><span class="mg-a-fact"><svg class="mg-a-icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg> Miro · 90+8'</span></div></div>
+  </article>
+
+  <article class="mg-a-post" id="angola-resultado-malawi-6-out-2026">
+    <div class="mg-a-post-head"><div class="mg-a-meta"><span>6 outubro 2026</span><i class="mg-a-dot"></i><span>Qualificação CAN 2027</span><i class="mg-a-dot"></i><span>Jornada 2</span></div>
+      <h3>Entrada forte, resposta imediata: Palancas vencem Malawi por 3–1</h3>
+      <p class="mg-a-deck">Angola construiu a vantagem com personalidade, sofreu um golo antes do intervalo e voltou a marcar na segunda parte para fechar uma vitória convincente em Luanda.</p></div>
+    <div class="mg-a-scoreboard"><div class="mg-a-side"><span class="mg-a-flag">ANG</span>Angola</div><strong class="mg-a-score">3–1</strong><div class="mg-a-side"><span class="mg-a-flag">MWI</span>Malawi</div></div>
+    <div class="mg-a-video"><iframe src="https://www.youtube-nocookie.com/embed/VCPkhpVWmZ0" title="Resumo: Angola 3-1 Malawi, beIN SPORTS" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="mg-a-video-caption"><svg class="mg-a-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></svg> Resumo · beIN SPORTS</div>
+    <div class="mg-a-body"><p>Milson inaugurou o marcador logo no início, Mabululu aumentou a vantagem e o Malawi reduziu antes do intervalo através de um autogolo de Kialonda Gaspar. Na segunda parte, Miro confirmou o 3–1 e deu tranquilidade à equipa angolana.</p><div class="mg-a-facts"><span class="mg-a-fact"><svg class="mg-a-icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg> Milson · 3'</span><span class="mg-a-fact"><svg class="mg-a-icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg> Mabululu · 38'</span><span class="mg-a-fact"><svg class="mg-a-icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg> Miro · 70'</span></div></div>
+  </article>
+
+  <article class="mg-a-post" id="angola-resultado-egipto-25-set-2026">
+    <div class="mg-a-post-head"><div class="mg-a-meta"><span>25 setembro 2026</span><i class="mg-a-dot"></i><span>Qualificação CAN 2027</span><i class="mg-a-dot"></i><span>Jornada 1</span></div>
+      <h3>Angola resiste no Cairo e arranca a qualificação com um empate de peso</h3>
+      <p class="mg-a-deck">Diante de um adversário experiente e com figuras de dimensão internacional, a seleção angolana mostrou organização defensiva e saiu do Egipto sem sofrer golos.</p></div>
+    <div class="mg-a-scoreboard"><div class="mg-a-side"><span class="mg-a-flag">EGY</span>Egipto</div><strong class="mg-a-score">0–0</strong><div class="mg-a-side"><span class="mg-a-flag">ANG</span>Angola</div></div>
+    <div class="mg-a-video"><iframe src="https://www.youtube-nocookie.com/embed/9ckNyaO23nA" title="Resumo alargado: Egipto 0-0 Angola, beIN SPORTS" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="mg-a-video-caption"><svg class="mg-a-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></svg> Resumo alargado · beIN SPORTS</div>
+    <div class="mg-a-body"><p>O Egipto teve momentos de perigo, mas encontrou uma defesa angolana concentrada. Um golo dos anfitriões foi invalidado por fora de jogo e Angola também criou ocasiões para ameaçar a baliza adversária. O 0–0 garantiu um ponto importante fora de casa.</p><div class="mg-a-facts"><span class="mg-a-fact"><svg class="mg-a-icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg> Baliza inviolada</span><span class="mg-a-fact"><svg class="mg-a-icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Ponto conquistado fora</span></div></div>
+  </article>
+
+  <article class="mg-a-post" id="angola-resultado-car-9-jun-2026">
+    <div class="mg-a-post-head"><div class="mg-a-meta"><span>9 junho 2026</span><i class="mg-a-dot"></i><span>Jogo particular</span><i class="mg-a-dot"></i><span>Preparação</span></div>
+      <h3>Angola impõe-se por 3–0 e assina exibição segura diante da RCA</h3>
+      <p class="mg-a-deck">A seleção angolana controlou o encontro em Casablanca e construiu uma vitória clara, com golos distribuídos ao longo da partida.</p></div>
+    <div class="mg-a-scoreboard"><div class="mg-a-side"><span class="mg-a-flag">ANG</span>Angola</div><strong class="mg-a-score">3–0</strong><div class="mg-a-side"><span class="mg-a-flag">CAF</span>Rep. Centro-Africana</div></div>
+    <div class="mg-a-video"><div class="mg-a-video-empty"><svg class="mg-a-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/><path d="M4 3 20 21"/></svg><strong>Resumo em vídeo ainda não localizado</strong><span>Não foi possível confirmar uma publicação de vídeo específica deste encontro. Preferimos assinalar a indisponibilidade a inserir imagens de outra partida.</span></div></div>
+    <div class="mg-a-video-caption"><svg class="mg-a-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg> Vídeo não disponibilizado numa fonte verificável</div>
+    <div class="mg-a-body"><p>Depú abriu o marcador aos 7 minutos, Mabululu ampliou aos 25 e Angola voltou a marcar na segunda parte para fechar o resultado em 3–0. Foi uma vitória sem sofrer golos, importante para dar confiança ao grupo antes dos compromissos oficiais.</p><div class="mg-a-facts"><span class="mg-a-fact"><svg class="mg-a-icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg> Depú · 7'</span><span class="mg-a-fact"><svg class="mg-a-icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg> Mabululu · 25'</span><span class="mg-a-fact"><svg class="mg-a-icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg> Golo · 79'</span></div></div>
+  </article>
 </section>
 
 
