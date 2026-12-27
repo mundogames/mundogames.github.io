@@ -745,6 +745,7 @@ button { cursor: pointer; }
   <!-- ADEQ Media -->
   <script async src="https://scripts.adeqmedia.com/master.js" data-id="582"></script>
 
+<style id="mg-language-switcher-style">#mg-language-switcher{position:fixed;right:16px;bottom:18px;z-index:2147483000;font:600 13px Arial,sans-serif}#mg-language-switcher select{appearance:none;min-width:145px;max-width:calc(100vw - 32px);padding:12px 36px 12px 14px;border:1px solid #d8e2ec;border-radius:999px;background:#071a2e;color:#fff;font:700 13px Arial,sans-serif;box-shadow:0 8px 26px rgba(7,26,46,.24);cursor:pointer}#mg-language-switcher:after{content:"▾";position:absolute;right:15px;top:11px;color:#f4b942;pointer-events:none}#mg-language-switcher select:focus{outline:3px solid rgba(56,189,248,.55);outline-offset:3px}#mg-google-translate-host{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}.goog-te-banner-frame.skiptranslate,.goog-te-gadget-icon,.goog-te-gadget-simple{display:none!important}body{top:0!important}html.translated-ltr,html.translated-rtl{margin-top:0!important}@media(max-width:600px){#mg-language-switcher{right:10px;bottom:12px}#mg-language-switcher select{min-width:132px;padding:11px 34px 11px 12px}}</style>
 </head>
 <body>
 
@@ -768,6 +769,8 @@ button { cursor: pointer; }
     </button>
   </div>
 </header>
+<div id="mg-language-switcher"><select id="mg-language-select" aria-label="Escolher idioma do MundoGames"><option value="pt">🇲🇿 Português</option><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option></select></div><div id="mg-google-translate-host" aria-hidden="true"><div id="google_translate_element"></div></div>
+
 
 <!-- Banner Canal WhatsApp -->
 <div class="wa-banner">
@@ -1034,5 +1037,6 @@ button { cursor: pointer; }
 </script>
 
 
+<script id="mg-auto-translation">(function(){ "use strict";var langs=["pt","fr","en","es","de"],sel=document.getElementById("mg-language-select"),host=document.getElementById("google_translate_element");if(!sel||!host)return;function cookie(){var p=document.cookie.split("; ");for(var i=0;i<p.length;i++){if(p[i].indexOf("googtrans=")===0)return decodeURIComponent(p[i].slice(10));}return "";}function setCookie(lang){var v="/pt/"+lang;document.cookie="googtrans="+v+"; path=/; max-age=31536000; SameSite=Lax";document.cookie="googtrans="+v+"; path=/; domain=.mundogames.co.mz; max-age=31536000; SameSite=Lax";}var saved=cookie().split("/").pop(),browser=(navigator.languages&&navigator.languages[0]||navigator.language||"pt").toLowerCase().split("-")[0],initial=langs.indexOf(saved)>=0?saved:(langs.indexOf(browser)>=0?browser:"pt");if(!saved&&initial!=="pt")setCookie(initial);sel.value=initial;window.googleTranslateElementInit=function(){if(!window.google||!google.translate)return;new google.translate.TranslateElement({pageLanguage:"pt",includedLanguages:"pt,fr,en,es,de",autoDisplay:false,multilanguagePage:true},"google_translate_element");var n=0,t=setInterval(function(){var c=document.querySelector(".goog-te-combo");if(c){clearInterval(t);if(sel.value!=="pt"&&c.value!==sel.value){c.value=sel.value;c.dispatchEvent(new Event("change"));}}else if(++n>40)clearInterval(t);},250);};sel.addEventListener("change",function(){var l=sel.value;if(langs.indexOf(l)<0)return;if(l==="pt"){document.cookie="googtrans=; path=/; max-age=0";document.cookie="googtrans=; path=/; domain=.mundogames.co.mz; max-age=0";location.reload();return;}setCookie(l);var c=document.querySelector(".goog-te-combo");if(c){c.value=l;c.dispatchEvent(new Event("change"));}else location.reload();});var g=document.createElement("script");g.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";g.async=true;g.onerror=function(){sel.title="Tradução temporariamente indisponível";};document.head.appendChild(g);})();</script>
 </body>
 </html>
