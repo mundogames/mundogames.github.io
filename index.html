@@ -1334,13 +1334,30 @@
 "use strict";
 var select=document.getElementById("mg-language-select"),host=document.getElementById("google_translate_element");
 if(!select||!host)return;
-function getCookie(){var parts=document.cookie.split("; ");for(var i=0;i<parts.length;i++){if(parts[i].indexOf("googtrans=")===0)return decodeURIComponent(parts[i].slice(10));}return "";}
-function saveLanguage(code){var value="/pt/"+code;document.cookie="googtrans="+value+"; path=/; max-age=31536000; SameSite=Lax";document.cookie="googtrans="+value+"; path=/; domain=.mundogames.co.mz; max-age=31536000; SameSite=Lax";}
-function clearLanguage(){document.cookie="googtrans=; path=/; max-age=0";document.cookie="googtrans=; path=/; domain=.mundogames.co.mz; max-age=0";}
-function browserLanguage(){var list=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"pt"];for(var i=0;i<list.length;i++){var code=String(list[i]).toLowerCase().split("-")[0];if(code)return code;}return "pt";}
-var saved=getCookie().split("/").pop(),preferred=saved||browserLanguage(),userHasChoice=!!saved;
-select.innerHTML='<option value="pt">🇲🇿 Português</option>';
-select.value=preferred;
+var COOKIE_DOMAIN="; domain=.mundogames.co.mz";
+function readCookie(name){var m=document.cookie.match(new RegExp("(?:^|; )"+name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"=([^;]*)"));return m?decodeURIComponent(m[1]):"";}
+function setCookie(name,value){document.cookie=name+"="+encodeURIComponent(value)+"; path=/; max-age=31536000; SameSite=Lax"+COOKIE_DOMAIN;}
+function clearCookie(name){document.cookie=name+"=; path=/; max-age=0; SameSite=Lax";document.cookie=name+"=; path=/; domain=.mundogames.co.mz; max-age=0; SameSite=Lax";}
+function browserLocale(){var list=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"pt"];return String(list[0]||"pt").toLowerCase();}
+function countryLanguage(country,locale){
+ var map={
+ BR:"pt",PT:"pt",MZ:"pt",AO:"pt",CV:"pt",GW:"pt",ST:"pt",TL:"pt",
+ FR:"fr",BJ:"fr",BF:"fr",CI:"fr",CD:"fr",CG:"fr",CM:"fr",SN:"fr",TG:"fr",NE:"fr",ML:"fr",GA:"fr",GN:"fr",HT:"fr",BE:"fr",CH:"fr",LU:"fr",
+ IT:"it",DE:"de",AT:"de",ES:"es",MX:"es",AR:"es",CO:"es",CL:"es",PE:"es",UY:"es",PY:"es",BO:"es",EC:"es",VE:"es",
+ GB:"en",US:"en",CA:"en",AU:"en",NZ:"en",IE:"en",NG:"en",GH:"en",ZA:"en",KE:"en",UG:"en",ZW:"en",
+ NL:"nl",PL:"pl",RU:"ru",UA:"uk",TR:"tr",SA:"ar",EG:"ar",MA:"ar",TN:"ar",JP:"ja",CN:"zh-CN",TW:"zh-TW",KR:"ko",
+ IN:"hi",BD:"bn",PK:"ur",ID:"id",MY:"ms",TH:"th",VN:"vi",GR:"el",SE:"sv",NO:"no",DK:"da",FI:"fi",RO:"ro",HU:"hu",CZ:"cs",SK:"sk",BG:"bg",HR:"hr",RS:"sr",IL:"iw"
+ };
+ return map[country]||locale.split("-")[0]||"pt";
+}
+function applyLanguage(code){
+ var combo=document.querySelector(".goog-te-combo");
+ if(!code||code==="pt"){clearCookie("googtrans");return;}
+ setCookie("googtrans","/pt/"+code);
+ if(combo&&combo.value!==code){combo.value=code;combo.dispatchEvent(new Event("change"));}
+}
+var manual=readCookie("mg_user_lang"),saved=readCookie("googtrans").split("/").pop(),preferred=manual||saved||"";
+select.innerHTML='<option value="pt">Português</option>';
 window.googleTranslateElementInit=function(){
  if(!window.google||!google.translate||!google.translate.TranslateElement)return;
  new google.translate.TranslateElement({pageLanguage:"pt",autoDisplay:false,multilanguagePage:true},"google_translate_element");
@@ -1350,23 +1367,31 @@ window.googleTranslateElementInit=function(){
   clearInterval(timer);
   var options=Array.prototype.slice.call(combo.options).filter(function(o){return o.value;});
   select.innerHTML="";
-  options.forEach(function(o){
-   var option=document.createElement("option");option.value=o.value;option.textContent=o.textContent;select.appendChild(option);
-  });
-  var available=options.some(function(o){return o.value===preferred;});
-  var target=available?preferred:(options.some(function(o){return o.value==="en";})?"en":"pt");
-  select.value=target;
-  if(!userHasChoice&&target!=="pt")saveLanguage(target);
-  if(target!=="pt"&&combo.value!==target){combo.value=target;combo.dispatchEvent(new Event("change"));}
+  options.forEach(function(o){var option=document.createElement("option");option.value=o.value;option.textContent=o.textContent;select.appendChild(option);});
+  if(preferred&&options.some(function(o){return o.value===preferred;})){select.value=preferred;applyLanguage(preferred);}
+  else if(!manual){
+   detectCountry().then(function(code){
+    var target=options.some(function(o){return o.value===code;})?code:(options.some(function(o){return o.value===browserLocale().split("-")[0];})?browserLocale().split("-")[0]:"pt");
+    select.value=target;
+    if(target!=="pt")applyLanguage(target);
+   });
+  }else{select.value="pt";}
  },250);
 };
+function detectCountry(){
+ var controller=typeof AbortController!=="undefined"?new AbortController():null;
+ var timer=setTimeout(function(){if(controller)controller.abort();},4500);
+ return fetch("https://ipapi.co/json/",{headers:{Accept:"application/json"},signal:controller?controller.signal:undefined})
+ .then(function(response){if(!response.ok)throw new Error("Geo lookup failed");return response.json();})
+ .then(function(data){if(!data||!data.country_code)throw new Error("No country");return countryLanguage(String(data.country_code).toUpperCase(),browserLocale());})
+ .catch(function(){return browserLocale().split("-")[0]||"pt";})
+ .then(function(code){clearTimeout(timer);return code;});
+}
 select.addEventListener("change",function(){
- var lang=select.value,combo=document.querySelector(".goog-te-combo");
+ var lang=select.value;
  if(!lang)return;
- if(lang==="pt"){clearLanguage();location.reload();return;}
- saveLanguage(lang);
- if(combo){combo.value=lang;combo.dispatchEvent(new Event("change"));}
- else location.reload();
+ if(lang==="pt"){clearCookie("mg_user_lang");clearCookie("googtrans");location.reload();return;}
+ setCookie("mg_user_lang",lang);applyLanguage(lang);
 });
 var g=document.createElement("script");g.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";g.async=true;
 g.onerror=function(){select.title="O serviço de tradução está temporariamente indisponível.";};
