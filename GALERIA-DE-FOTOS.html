@@ -1037,6 +1037,47 @@ button { cursor: pointer; }
 </script>
 
 
-<script id="mg-auto-translation">(function(){ "use strict";var langs=["pt","fr","en","es","de"],sel=document.getElementById("mg-language-select"),host=document.getElementById("google_translate_element");if(!sel||!host)return;function cookie(){var p=document.cookie.split("; ");for(var i=0;i<p.length;i++){if(p[i].indexOf("googtrans=")===0)return decodeURIComponent(p[i].slice(10));}return "";}function setCookie(lang){var v="/pt/"+lang;document.cookie="googtrans="+v+"; path=/; max-age=31536000; SameSite=Lax";document.cookie="googtrans="+v+"; path=/; domain=.mundogames.co.mz; max-age=31536000; SameSite=Lax";}var saved=cookie().split("/").pop(),browser=(navigator.languages&&navigator.languages[0]||navigator.language||"pt").toLowerCase().split("-")[0],initial=langs.indexOf(saved)>=0?saved:(langs.indexOf(browser)>=0?browser:"pt");if(!saved&&initial!=="pt")setCookie(initial);sel.value=initial;window.googleTranslateElementInit=function(){if(!window.google||!google.translate)return;new google.translate.TranslateElement({pageLanguage:"pt",includedLanguages:"pt,fr,en,es,de",autoDisplay:false,multilanguagePage:true},"google_translate_element");var n=0,t=setInterval(function(){var c=document.querySelector(".goog-te-combo");if(c){clearInterval(t);if(sel.value!=="pt"&&c.value!==sel.value){c.value=sel.value;c.dispatchEvent(new Event("change"));}}else if(++n>40)clearInterval(t);},250);};sel.addEventListener("change",function(){var l=sel.value;if(langs.indexOf(l)<0)return;if(l==="pt"){document.cookie="googtrans=; path=/; max-age=0";document.cookie="googtrans=; path=/; domain=.mundogames.co.mz; max-age=0";location.reload();return;}setCookie(l);var c=document.querySelector(".goog-te-combo");if(c){c.value=l;c.dispatchEvent(new Event("change"));}else location.reload();});var g=document.createElement("script");g.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";g.async=true;g.onerror=function(){sel.title="Tradução temporariamente indisponível";};document.head.appendChild(g);})();</script>
+<script id="mg-auto-translation">(function(){
+"use strict";
+var select=document.getElementById("mg-language-select"),host=document.getElementById("google_translate_element");
+if(!select||!host)return;
+function getCookie(){var parts=document.cookie.split("; ");for(var i=0;i<parts.length;i++){if(parts[i].indexOf("googtrans=")===0)return decodeURIComponent(parts[i].slice(10));}return "";}
+function saveLanguage(code){var value="/pt/"+code;document.cookie="googtrans="+value+"; path=/; max-age=31536000; SameSite=Lax";document.cookie="googtrans="+value+"; path=/; domain=.mundogames.co.mz; max-age=31536000; SameSite=Lax";}
+function clearLanguage(){document.cookie="googtrans=; path=/; max-age=0";document.cookie="googtrans=; path=/; domain=.mundogames.co.mz; max-age=0";}
+function browserLanguage(){var list=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"pt"];for(var i=0;i<list.length;i++){var code=String(list[i]).toLowerCase().split("-")[0];if(code)return code;}return "pt";}
+var saved=getCookie().split("/").pop(),preferred=saved||browserLanguage(),userHasChoice=!!saved;
+select.innerHTML='<option value="pt">🇲🇿 Português</option>';
+select.value=preferred;
+window.googleTranslateElementInit=function(){
+ if(!window.google||!google.translate||!google.translate.TranslateElement)return;
+ new google.translate.TranslateElement({pageLanguage:"pt",autoDisplay:false,multilanguagePage:true},"google_translate_element");
+ var tries=0,timer=setInterval(function(){
+  var combo=document.querySelector(".goog-te-combo");
+  if(!combo){if(++tries>80)clearInterval(timer);return;}
+  clearInterval(timer);
+  var options=Array.prototype.slice.call(combo.options).filter(function(o){return o.value;});
+  select.innerHTML="";
+  options.forEach(function(o){
+   var option=document.createElement("option");option.value=o.value;option.textContent=o.textContent;select.appendChild(option);
+  });
+  var available=options.some(function(o){return o.value===preferred;});
+  var target=available?preferred:(options.some(function(o){return o.value==="en";})?"en":"pt");
+  select.value=target;
+  if(!userHasChoice&&target!=="pt")saveLanguage(target);
+  if(target!=="pt"&&combo.value!==target){combo.value=target;combo.dispatchEvent(new Event("change"));}
+ },250);
+};
+select.addEventListener("change",function(){
+ var lang=select.value,combo=document.querySelector(".goog-te-combo");
+ if(!lang)return;
+ if(lang==="pt"){clearLanguage();location.reload();return;}
+ saveLanguage(lang);
+ if(combo){combo.value=lang;combo.dispatchEvent(new Event("change"));}
+ else location.reload();
+});
+var g=document.createElement("script");g.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";g.async=true;
+g.onerror=function(){select.title="O serviço de tradução está temporariamente indisponível.";};
+document.head.appendChild(g);
+})();</script>
 </body>
 </html>
