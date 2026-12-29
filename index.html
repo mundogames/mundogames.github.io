@@ -743,6 +743,9 @@
 #mg-girabola-2026-update .mg-g-foot{color:#52657b!important}
 #mg-angola-editorial .mg-a-section-head p{color:#4b5d73!important}
 #mg-angola-editorial .mg-a-body p font{color:inherit!important}
+#mg-angola-editorial font{color:inherit!important}
+#mg-angola-editorial .mg-a-post-foot{color:#52657b!important}
+#mg-angola-editorial .mg-a-post-foot font{color:inherit!important}
 #mg-angola-editorial .mg-a-hero-intro font{color:#e2edf7!important}
 </style>
 </head>
@@ -1324,7 +1327,7 @@ document.head.appendChild(g);
 (function(){
   var observer;
   function labelTranslateFrames(){
-    var frames=document.querySelectorAll('iframe.skiptranslate, iframe.goog-te-menu-frame');
+    var frames=document.querySelectorAll('iframe.skiptranslate, iframe.goog-te-menu-frame, div.skiptranslate iframe');
     if(!frames.length)return;
     frames.forEach(function(frame){
       if(!frame.getAttribute('title'))frame.setAttribute('title','Google Translate language selector');
