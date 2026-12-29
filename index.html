@@ -797,6 +797,14 @@
 #mg-latest-news .mg-latest-foot{margin:.9rem 0 0;color:#718399;font-size:.75rem}
 #mg-archive-note{max-width:1120px;margin:1.8rem auto 1rem;padding:.9rem 1rem;border-left:4px solid #d6a63a;background:#fff9ec;color:#705b32;border-radius:8px;font: .82rem/1.6 Arial,sans-serif}
 @media(max-width:520px){#mg-latest-news .mg-latest-card{min-height:0}}
+#mg-archive-details{max-width:1120px;margin:1.2rem auto 1.8rem;border:1px solid #dce6ef;border-radius:14px;background:#fff;color:#17314a;font-family:Inter,Arial,sans-serif;overflow:hidden}
+#mg-archive-details summary{cursor:pointer;list-style:none;padding:1rem 1.15rem;font-weight:900;color:#123b5b;background:#f5f8fb}
+#mg-archive-details summary::-webkit-details-marker{display:none}
+#mg-archive-details summary:after{content:"＋";float:right;color:#9a6814;font-size:1.1rem}
+#mg-archive-details[open] summary:after{content:"−"}
+#mg-archive-details .mg-archive-content{padding:1rem}
+#mg-archive-details .mg-archive-content article{margin-bottom:1.6rem}
+#mg-archive-details .mg-archive-content iframe{max-width:100%}
 </style>
 <span class="mg-latest-kicker">MundoGames · Atualização editorial · 29 de dezembro de 2026</span>
 <h2 id="mg-latest-title">Notícias recentes de futebol e desporto</h2>
@@ -990,10 +998,13 @@
 
 
   
-<div id="mg-archive-note"><strong>Arquivo editorial:</strong> as reportagens seguintes foram publicadas nas datas indicadas e são mantidas como histórico. Para as notícias mais recentes, consulta o bloco “Notícias recentes” acima.</div>
+<div id="mg-archive-note"><strong>Arquivo editorial:</strong> as matérias antigas continuam disponíveis para consulta, mas deixaram de fazer parte da seleção principal de notícias.</div>
 
   
-    <!-- Destaque de Basketball: Nuggets vs Lakers -->
+    <details id="mg-archive-details" class="mg-archive-details">
+<summary>Ver reportagens anteriores · Arquivo editorial 2026</summary>
+<div class="mg-archive-content">
+<!-- Destaque de Basketball: Nuggets vs Lakers -->
     <article id="nuggets-lakers-murray-2026" class="mg-editorial-article" style="margin:0 0 3rem;padding:0 0 3rem;border-bottom:1px solid #e5e7eb">
       <div class="meta">Basketball · NBA · 24 de dezembro de 2026 · MundoGames</div>
       <h2 style="font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin:1rem 0;color:#101827" class="mg-editorial-h2">Jamal Murray explode com 39 pontos e Denver Nuggets atropelam os Lakers por 132–110</h2>
@@ -1174,6 +1185,9 @@
       <p>A imprensa especializada destacou a determinação e a consistência técnica demonstradas no regresso. Shiffrin, detentora do recorde de 110 vitórias na Taça do Mundo, reforça a posição como uma das principais figuras do esqui alpino mundial e confirma que a recuperação física e mental foi bem-sucedida.</p>
       <p>O regresso a Killington fecha um ciclo difícil na carreira de Shiffrin. A esquiadora mostrou que está de volta ao nível de elite e que continua a ser uma das principais candidatas às vitórias na Taça do Mundo nas próximas provas da temporada.</p>
     </article>
+
+</div>
+</details>
 <section aria-labelledby="mg-related-stories-title" style="max-width:1120px;margin:2.5rem auto;padding:1.4rem;border:1px solid #dbe3ec;border-radius:16px;background:#fff;font-family:Arial,Helvetica,sans-serif">
   <p style="margin:0 0 .35rem;color:#a16b12;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase">Mais para descobrir</p>
   <h2 id="mg-related-stories-title" style="margin:0 0 1rem;color:#10243b;font-size:1.45rem">Outras notícias do MundoGames</h2>
