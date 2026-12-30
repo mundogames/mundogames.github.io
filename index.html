@@ -613,7 +613,31 @@
       .image-wrap .article-image{min-height:0}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sport-news-card,.sport-event-card,.mg-nav a,#sport-refresh{transition:none}}
-  </style>
+  
+    /* Cabeçalho editorial: identidade de publicação desportiva */
+    header{padding:clamp(1.35rem,3.4vw,2.35rem) 1rem 0;background:radial-gradient(ellipse at 50% 0%,rgba(65,125,170,.2),transparent 54%),linear-gradient(180deg,#061426 0%,#0a2038 100%);border-bottom:3px solid #c69a45}
+    .mg-header-editorial{max-width:900px;margin:.35rem auto 1.45rem;padding:0 1rem}
+    .mg-header-editorial .mg-editorial-kicker{display:inline-flex;align-items:center;gap:.65rem;margin-bottom:.72rem;color:#d5b878;font-size:.68rem;font-weight:850;letter-spacing:.19em}
+    .mg-header-editorial .mg-live-dot{width:6px;height:6px;background:#c69a45;box-shadow:0 0 0 3px rgba(198,154,69,.16)}
+    .mg-header-editorial h1{margin:0 auto;color:#fff;background:none;width:auto;max-width:850px;padding:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,4.1vw,2.8rem);font-weight:700;line-height:1.12;letter-spacing:-.025em}
+    .mg-header-editorial p{margin:.7rem auto 0;color:#b9c9d9;font-size:clamp(.88rem,1.5vw,1rem);font-weight:450;letter-spacing:.015em}
+    .mg-nav{display:flex;justify-content:center;align-items:stretch;gap:clamp(.15rem,1.5vw,1.1rem);flex-wrap:wrap;max-width:1120px;margin:0 auto;padding:0 1rem;border-top:1px solid rgba(255,255,255,.13)}
+    .mg-nav a{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.48rem;min-height:49px;padding:.7rem .65rem;border:0;border-radius:0;background:transparent;color:#dce6ef;text-decoration:none;font-size:.79rem;font-weight:750;letter-spacing:.025em;white-space:nowrap;transition:color .18s ease}
+    .mg-nav a:hover,.mg-nav a:focus-visible{color:#f0cf88;background:transparent;transform:none;outline-offset:-2px}
+    .mg-nav a::after{content:"";position:absolute;left:.65rem;right:.65rem;bottom:0;height:2px;background:#c69a45;transform:scaleX(0);transform-origin:center;transition:transform .18s ease}
+    .mg-nav a:hover::after,.mg-nav a:focus-visible::after{transform:scaleX(1)}
+    .mg-nav svg{width:15px;height:15px;color:#c69a45}
+    @media(max-width:640px){
+      header{padding:1.25rem .65rem 0}
+      .mg-header-editorial{margin:.35rem auto 1.1rem;padding:0 .5rem}
+      .mg-header-editorial h1{font-size:clamp(1.55rem,6.3vw,2.05rem);max-width:520px}
+      .mg-header-editorial p{font-size:.84rem}
+      .mg-nav{justify-content:flex-start;flex-wrap:nowrap;gap:.15rem;overflow-x:auto;overflow-y:hidden;padding:0 .25rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .mg-nav::-webkit-scrollbar{display:none}
+      .mg-nav a{flex:0 0 auto;min-height:46px;padding:.65rem .72rem;font-size:.75rem}
+    }
+    @media(prefers-reduced-motion:reduce){.mg-nav a,.mg-nav a::after{transition:none}}
+</style>
 
 
   <style id="mundogames-modern-v2">
@@ -899,14 +923,18 @@ header{overflow:visible!important;z-index:1100!important}.mg-more-button{z-index
 <body>
   <header>
     <img class="logo-img" src="/assets/images/mundogames-desporto-logo.jpg" alt="DESPORTO — Autoridade e rigor no desporto" width="2064" height="512" decoding="async" loading="eager" fetchpriority="high">
-    <h1 class="mg-header-copy"><span class="mg-live-dot"></span> Notícias de futebol africano, resultados e futebol mundial</h1>
+    <div class="mg-header-editorial">
+      <span class="mg-editorial-kicker"><span class="mg-live-dot"></span> JORNALISMO DESPORTIVO</span>
+      <h1>Futebol africano em foco. O mundo em jogo.</h1>
+      <p>Notícias, resultados e análise com contexto.</p>
+    </div>
     <nav class="mg-nav" aria-label="Navegação principal">
-      <a href="#mg-latest-news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg> Últimas notícias</a>
-      <a href="/football-africain.html">Futebol africano</a>
+      <a href="#mg-latest-news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg> Em destaque</a>
+      <a href="/football-africain.html">África</a>
       <a href="/benin/">Benim</a>
       <a href="/pays/mozambique.html">Moçambique</a>
-      <a href="/noticia/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg> Todas as notícias</a>
-      <a href="/GALERIA-DE-FOTOS.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.7"/><path d="m21 15-5-5L5 21M14 20l3.5-4"/></svg> Galeria</a>
+      <a href="/noticia/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg> Notícias</a>
+      <a href="/GALERIA-DE-FOTOS.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.7"/><path d="m21 15-5-5L5 21M14 20l3.5-4"/></svg> Fotogaleria</a>
     </nav>
     <button class="mg-more-button" type="button" aria-label="Mais opções">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
