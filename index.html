@@ -855,6 +855,40 @@ html,html.translated-ltr,html.translated-rtl{margin-top:0!important;top:0!import
   </style>
 
   <script defer src="/assets/js/mg-navigation.js"></script>
+<style id="mg-professional-menu-v2">
+.mg-more-menu{position:absolute!important;top:calc(100% - 2px)!important;right:clamp(12px,3vw,28px)!important;z-index:1200!important;display:none;width:min(430px,calc(100vw - 24px))!important;max-height:min( min(720px, calc(100dvh - 88px)), 720px)!important;overflow-y:auto!important;overscroll-behavior:contain;padding:0!important;border:1px solid #d8e2ec!important;border-radius:18px!important;background:#fff!important;box-shadow:0 24px 70px rgba(3,18,35,.28),0 4px 12px rgba(3,18,35,.1)!important;color:#152b40!important;text-align:left!important;scrollbar-width:thin}
+.mg-more-menu.is-open{display:block!important;animation:mgMenuIn .18s ease-out both}
+@keyframes mgMenuIn{from{opacity:0;transform:translateY(-7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.mg-menu-heading{padding:20px 22px 17px;background:linear-gradient(120deg,#071a2e,#123b5b);color:#fff}
+.mg-menu-eyebrow{display:block;margin-bottom:7px;color:#f4c765;font:800 10px/1.2 Arial,sans-serif;letter-spacing:.18em}
+.mg-menu-heading>strong{display:block;font:800 20px/1.2 Arial,sans-serif;letter-spacing:-.02em}
+.mg-menu-caption{display:block;margin-top:5px;color:#c4d4e3;font:400 12px/1.45 Arial,sans-serif}
+.mg-menu-section-label{padding:17px 20px 9px;color:#718196;font:800 10px/1 Arial,sans-serif;letter-spacing:.14em}
+.mg-menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 16px}
+.mg-more-menu a.mg-menu-card{display:flex;align-items:center;gap:10px;min-width:0;min-height:70px;padding:11px 10px;border:1px solid #e3eaf1;border-radius:12px;background:#fff;color:#18344d;text-decoration:none;transition:background .16s,border-color .16s,transform .16s}
+.mg-more-menu a.mg-menu-card:hover,.mg-more-menu a.mg-menu-card:focus-visible{background:#f3f7fb;border-color:#b9cbdc;color:#102b45;transform:translateY(-1px);outline:2px solid transparent}
+.mg-menu-card>svg{width:21px;height:21px;flex:0 0 21px;fill:none;stroke:#b17b20;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mg-menu-card>span{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.mg-menu-card strong{color:#17334d;font:750 12px/1.25 Arial,sans-serif}
+.mg-menu-card small{color:#718196;font:400 10px/1.3 Arial,sans-serif}
+.mg-menu-card>b{color:#9aabba;font:400 20px/1 Arial,sans-serif}
+.mg-menu-bottom{padding:14px 16px 13px;border-top:1px solid #e7edf3;background:#f7f9fc}
+.mg-menu-language{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mg-menu-language-title{display:flex;align-items:center;gap:10px;min-width:0}
+.mg-menu-language-title>svg{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:#9a6a1b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mg-menu-language-title>span{display:flex;flex-direction:column;gap:3px}
+.mg-menu-language-title strong{color:#17334d;font:750 12px/1.2 Arial,sans-serif}
+.mg-menu-language-title small{color:#718196;font:400 10px/1.2 Arial,sans-serif}
+#mg-language-select{appearance:auto;width:142px;max-width:45%;height:38px;padding:0 8px;border:1px solid #cbd6e1;border-radius:8px;background:#fff;color:#18344d;font:700 12px Arial,sans-serif;cursor:pointer}
+#mg-language-select:focus-visible{outline:2px solid #1b78b7;outline-offset:2px}
+.mg-menu-legal{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:13px;padding-top:11px;border-top:1px solid #e1e8ef}
+.mg-menu-legal a{display:inline-flex;min-height:24px;padding:2px 0;border-radius:0;color:#61758a;font:600 10px/1.4 Arial,sans-serif;text-decoration:none}
+.mg-menu-legal a:hover{color:#124d79;text-decoration:underline}
+.mg-more-button{z-index:1201}
+@media(max-width:600px){.mg-more-menu{top:calc(100% - 1px)!important;right:10px!important;width:min(390px,calc(100vw - 20px))!important;max-height:calc(100dvh - 76px)!important;border-radius:15px!important}.mg-menu-heading{padding:17px 18px 14px}.mg-menu-grid{gap:7px;padding:0 9px 13px}.mg-more-menu a.mg-menu-card{min-height:68px;padding:9px 8px;gap:7px}.mg-menu-card>svg{width:19px;height:19px;flex-basis:19px}.mg-menu-card strong{font-size:11px}.mg-menu-card small{font-size:9px}.mg-menu-bottom{padding:12px}.mg-menu-legal{gap:7px 13px}}
+@media(max-width:360px){.mg-menu-grid{grid-template-columns:1fr}.mg-more-menu a.mg-menu-card{min-height:58px}}
+@media(prefers-reduced-motion:reduce){.mg-more-menu.is-open{animation:none}}
+</style>
 </head>
 <body>
   <header>
@@ -875,19 +909,60 @@ html,html.translated-ltr,html.translated-rtl{margin-top:0!important;top:0!import
         <circle cx="12" cy="19" r="1.8"></circle>
       </svg>
     </button>
-    <nav class="mg-more-menu" id="mg-more-menu" aria-label="Mais páginas" hidden>
-      <div class="mg-language-menu-item">
-        <div class="mg-language-menu-label">
-          <svg class="mg-language-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
-          <span>Idioma / Language</span>
-        </div>
-        <select id="mg-language-select" aria-label="Escolher idioma do MundoGames" title="Selecionar idioma"><option value="pt">Português</option><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option></select>
+    <nav class="mg-more-menu" id="mg-more-menu" aria-label="Menu principal" hidden>
+      <div class="mg-menu-heading">
+        <span class="mg-menu-eyebrow">MUNDOGAMES</span>
+        <strong>Explore o website</strong>
+        <span class="mg-menu-caption">Acompanhe o futebol e as notícias.</span>
       </div>
-      <div class="mg-menu-divider" role="separator"></div>
-      <a class="mg-gallery-link" href="./benin/football-beninois.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"></path><path d="M8 9h8M8 13h8M8 17h5"></path></svg><span>Football béninois</span><svg class="mg-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
-      <a class="mg-gallery-link" href="./football-africain.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M8 3.8l2.2 5.1-1.5 5.5 3.3 5.8M16 4l-1.2 5.1 3.2 4.5"></path></svg><span>Football africain</span><svg class="mg-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
-      <a class="mg-gallery-link" href="#mg-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"></path><path d="m4 7 8 6 8-6"></path></svg><span>Contacto editorial</span><svg class="mg-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
-      <a class="mg-gallery-link" href="./GALERIA-DE-FOTOS.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg><span>Galeria de Fotos</span><svg class="mg-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+      <div class="mg-menu-section-label">EXPLORAR</div>
+      <div class="mg-menu-grid">
+        <a class="mg-menu-card" href="/benin/football-beninois.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 7v10L12 21l7.5-4V7L12 3Z"/><path d="m4.8 7.2 7.2 4 7.2-4M12 11.2V21M8 5l7.5 4.1"/></svg>
+          <span><strong>Futebol do Benim</strong><small>Clubes, seleção e campeonato</small></span>
+          <b aria-hidden="true">›</b>
+        </a>
+        <a class="mg-menu-card" href="/football-africain.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M8 3.8l2.2 5.1-1.5 5.5 3.3 5.8M16 4l-1.2 5.1 3.2 4.5"/></svg>
+          <span><strong>Futebol africano</strong><small>Países e competições</small></span>
+          <b aria-hidden="true">›</b>
+        </a>
+        <a class="mg-menu-card" href="/pays/mozambique.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M4 15h16"/></svg>
+          <span><strong>Moçambique</strong><small>Mambas e futebol nacional</small></span>
+          <b aria-hidden="true">›</b>
+        </a>
+        <a class="mg-menu-card" href="/noticia/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg>
+          <span><strong>Todas as notícias</strong><small>Últimas publicações</small></span>
+          <b aria-hidden="true">›</b>
+        </a>
+        <a class="mg-menu-card" href="/GALERIA-DE-FOTOS.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span><strong>Galeria de fotos</strong><small>Imagens do desporto</small></span>
+          <b aria-hidden="true">›</b>
+        </a>
+        <a class="mg-menu-card" href="#mg-contact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          <span><strong>Contacto editorial</strong><small>Fale com o MundoGames</small></span>
+          <b aria-hidden="true">›</b>
+        </a>
+      </div>
+      <div class="mg-menu-bottom">
+        <div class="mg-menu-language">
+          <div class="mg-menu-language-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <span><strong>Idioma</strong><small>Escolha o idioma do website</small></span>
+          </div>
+          <select id="mg-language-select" aria-label="Escolher idioma do MundoGames" title="Selecionar idioma"><option value="pt">Português</option><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option></select>
+        </div>
+        <div class="mg-menu-legal" aria-label="Informações institucionais">
+          <a href="/sobre-nos.html">Sobre nós</a>
+          <a href="/contacto.html">Contacto</a>
+          <a href="/politica-de-privacidade.html">Privacidade</a>
+          <a href="/termos-de-uso.html">Termos</a>
+        </div>
+      </div>
     </nav>
   </header>
 
@@ -1415,31 +1490,34 @@ html,html.translated-ltr,html.translated-rtl{margin-top:0!important;top:0!import
       const button = document.querySelector(".mg-more-button");
       const menu = document.getElementById("mg-more-menu");
       if (!button || !menu) return;
-      const closeMenu = () => {
+      const closeMenu = (returnFocus = false) => {
         menu.classList.remove("is-open");
         menu.hidden = true;
         button.setAttribute("aria-expanded", "false");
+        if (returnFocus) button.focus();
       };
       button.setAttribute("aria-haspopup", "true");
       button.setAttribute("aria-controls", "mg-more-menu");
       button.setAttribute("aria-expanded", "false");
       button.addEventListener("click", (event) => {
         event.stopPropagation();
-        const opening = menu.hidden;
-        if (opening) {
+        if (menu.hidden) {
           menu.hidden = false;
           menu.classList.add("is-open");
           button.setAttribute("aria-expanded", "true");
+          const first = menu.querySelector("a,select");
+          if (first) first.focus({preventScroll:true});
         } else closeMenu();
       });
+      menu.addEventListener("click", (event) => event.stopPropagation());
       document.addEventListener("click", (event) => {
         if (!menu.contains(event.target) && !button.contains(event.target)) closeMenu();
       });
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-          closeMenu();
-          button.focus();
-        }
+        if (event.key === "Escape" && !menu.hidden) closeMenu(true);
+      });
+      menu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) closeMenu();
       });
     })();
   </script>
