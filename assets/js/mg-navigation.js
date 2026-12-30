@@ -1,5 +1,30 @@
 (function(){
 "use strict";
+if(window.__MG_MOBILE_NAV__)return;window.__MG_MOBILE_NAV__=true;
+var path=(location.pathname||"/").toLowerCase();
+var items=[
+{href:"/",label:"Início",icon:"⌂"},
+{href:"/football-africain.html",label:"África",icon:"◎"},
+{href:"/benin/",label:"Benim",icon:"🇧🇯"},
+{href:"/noticia/",label:"Notícias",icon:"▤"},
+{href:"/GALERIA-DE-FOTOS.html",label:"Galeria",icon:"▧"}
+];
+var nav=document.createElement("nav");nav.className="mg-mobile-dock";nav.setAttribute("aria-label","Navegação rápida");
+items.forEach(function(item){
+var a=document.createElement("a");a.href=item.href;
+var active=(item.href==="/" ? path==="/" : path===item.href.toLowerCase() || (item.href!=="/" && path.indexOf(item.href.toLowerCase())===0));
+if(active){a.setAttribute("aria-current","page");}
+var icon=document.createElement("span");icon.className="mg-dock-icon";icon.setAttribute("aria-hidden","true");icon.textContent=item.icon;
+var label=document.createElement("span");label.className="mg-dock-label";label.textContent=item.label;
+a.appendChild(icon);a.appendChild(label);nav.appendChild(a);
+});
+document.body.appendChild(nav);
+var style=document.createElement("style");style.textContent=
+".mg-mobile-dock{display:none;position:fixed;z-index:999;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));padding:7px 5px calc(7px + env(safe-area-inset-bottom));grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;border:1px solid rgba(255,255,255,.14);border-radius:17px;background:rgba(7,26,46,.96);box-shadow:0 12px 35px rgba(0,0,0,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}.mg-mobile-dock a{display:flex;min-width:0;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:11px;color:#c8d7e7;text-decoration:none;font-size:10px;font-weight:750;line-height:1.15}.mg-mobile-dock a[aria-current=page]{background:rgba(244,185,66,.16);color:#ffd36e}.mg-dock-icon{font-size:17px;line-height:1.2}.mg-mobile-dock a:focus-visible{outline:2px solid #f4b942;outline-offset:1px}body{padding-bottom:0!important}@media(max-width:680px){.mg-mobile-dock{display:grid}body{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}}@media(prefers-reduced-motion:reduce){.mg-mobile-dock *{scroll-behavior:auto!important}}";
+document.head.appendChild(style);
+})();
+(function(){
+"use strict";
 if(window.__MG_NAV_FLOW__)return;window.__MG_NAV_FLOW__=true;
 var p=decodeURI(location.pathname||"/"),lang=(document.documentElement.lang||"pt").toLowerCase(),fr=lang.indexOf("fr")===0,en=lang.indexOf("en")===0;
 var T=fr?{home:"Accueil",africa:"Football africain",next:"Continuer à explorer",intro:"Poursuivez votre lecture avec des sujets et des pages liés à ce contenu.",contact:"Contacter MundoGames",latest:"Actualités récentes",about:"À propos de MundoGames",gallery:"Galerie de photos"}:en?{home:"Home",africa:"African football",next:"Keep exploring",intro:"Continue with related coverage and useful sections of MundoGames.",contact:"Contact MundoGames",latest:"Latest sports news",about:"About MundoGames",gallery:"Photo gallery"}:{home:"Início",africa:"Futebol africano",next:"Continue a explorar",intro:"Descubra conteúdos relacionados e outras secções do MundoGames.",contact:"Contactar o MundoGames",latest:"Últimas notícias",about:"Sobre o MundoGames",gallery:"Galeria de fotos"};
