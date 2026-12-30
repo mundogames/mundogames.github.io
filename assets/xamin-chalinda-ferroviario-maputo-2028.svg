@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Xamin Chalinda no Ferroviário de Maputo até 2028</title><desc id="desc">Arte editorial desportiva com um jogador de futebol estilizado, bola e cores inspiradas no Ferroviário de Maputo.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071426"/><stop offset="1" stop-color="#164b43"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7d77c"/><stop offset="1" stop-color="#d79a32"/></linearGradient><pattern id="lines" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M0 52 52 0" stroke="#fff" stroke-opacity=".055" stroke-width="2"/></pattern></defs>
+<rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#lines)"/>
+<path d="M790 0h410v675H680c180-120 260-260 110-675Z" fill="#0d342f" opacity=".8"/>
+<circle cx="950" cy="315" r="235" fill="none" stroke="#f4c45e" stroke-opacity=".2" stroke-width="3"/><circle cx="950" cy="315" r="185" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+<g transform="translate(840 110)">
+<path d="M140 70c-40 0-66 30-66 70 0 33 19 55 44 64l-7 47-82 42c-28 14-46 42-48 74l-8 115h330l-8-115c-2-32-20-60-48-74l-82-42-7-47c25-9 44-31 44-64 0-40-26-70-66-70Z" fill="#e5b94e" opacity=".95"/>
+<path d="M82 230 20 270l54 80 75-43 75 43 54-80-62-40-76 45Z" fill="#0c2d40"/>
+<path d="m149 275-33 77 31 52 31-52Z" fill="#f5f0df"/>
+<path d="M55 335 22 475h255l-32-140-82 49-76-49Z" fill="#f5f0df"/>
+<path d="M95 70c17-28 43-40 72-33 31 7 47 29 47 60-21-8-42-23-57-42-11 24-32 38-62 43Z" fill="#101a25"/>
+</g>
+<g transform="translate(1000 495)"><circle r="54" fill="#f6f1df"/><path d="m0-25 21 15-8 25H-13l-8-25Zm-46-4 22-17 17 15-7 24-25 5Zm92 0L24-46 7-31l7 24 25 5ZM-30 38l7-23h46l7 23-23 17Zm-23-42 22 2 12 23-12 20-24-10Zm106 0-22 2-12 23 12 20 24-10Z" fill="#16364a"/></g>
+<g fill="#fff"><text x="82" y="118" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" letter-spacing="7" opacity=".8">MUNDOGAMES · MERCADO</text><text x="78" y="270" font-family="Arial,Helvetica,sans-serif" font-size="70" font-weight="900" letter-spacing="-2">XAMIN</text><text x="78" y="350" font-family="Arial,Helvetica,sans-serif" font-size="70" font-weight="900" letter-spacing="-2">CHALINDA</text><rect x="82" y="390" width="370" height="4" fill="url(#gold)"/><text x="82" y="453" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" letter-spacing="2" fill="#f6d57e">FERROVIÁRIO DE MAPUTO</text><text x="82" y="525" font-family="Arial,Helvetica,sans-serif" font-size="44" font-weight="900">ATÉ 2028</text><text x="82" y="590" font-family="Arial,Helvetica,sans-serif" font-size="18" letter-spacing="3" opacity=".72">NOVA ETAPA NO FUTEBOL MOÇAMBICANO</text></g>
+</svg>
