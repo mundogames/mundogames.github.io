@@ -856,7 +856,7 @@ html,html.translated-ltr,html.translated-rtl{margin-top:0!important;top:0!import
 
   <script defer src="/assets/js/mg-navigation.js"></script>
 <style id="mg-professional-menu-v2">
-.mg-more-menu{position:absolute!important;top:calc(100% - 2px)!important;right:clamp(12px,3vw,28px)!important;z-index:1200!important;display:none;width:min(430px,calc(100vw - 24px))!important;max-height:min( min(720px, calc(100dvh - 88px)), 720px)!important;overflow-y:auto!important;overscroll-behavior:contain;padding:0!important;border:1px solid #d8e2ec!important;border-radius:18px!important;background:#fff!important;box-shadow:0 24px 70px rgba(3,18,35,.28),0 4px 12px rgba(3,18,35,.1)!important;color:#152b40!important;text-align:left!important;scrollbar-width:thin}
+.mg-more-menu{position:absolute!important;top:70px!important;right:clamp(12px,3vw,28px)!important;z-index:1200!important;display:none;width:min(430px,calc(100vw - 24px))!important;max-height:min( min(720px, calc(100dvh - 88px)), 720px)!important;overflow-y:auto!important;overscroll-behavior:contain;padding:0!important;border:1px solid #d8e2ec!important;border-radius:18px!important;background:#fff!important;box-shadow:0 24px 70px rgba(3,18,35,.28),0 4px 12px rgba(3,18,35,.1)!important;color:#152b40!important;text-align:left!important;scrollbar-width:thin}
 .mg-more-menu.is-open{display:block!important;animation:mgMenuIn .18s ease-out both}
 @keyframes mgMenuIn{from{opacity:0;transform:translateY(-7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 .mg-menu-heading{padding:20px 22px 17px;background:linear-gradient(120deg,#071a2e,#123b5b);color:#fff}
@@ -884,8 +884,8 @@ html,html.translated-ltr,html.translated-rtl{margin-top:0!important;top:0!import
 .mg-menu-legal{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:13px;padding-top:11px;border-top:1px solid #e1e8ef}
 .mg-menu-legal a{display:inline-flex;min-height:24px;padding:2px 0;border-radius:0;color:#61758a;font:600 10px/1.4 Arial,sans-serif;text-decoration:none}
 .mg-menu-legal a:hover{color:#124d79;text-decoration:underline}
-.mg-more-button{z-index:1201}
-@media(max-width:600px){.mg-more-menu{top:calc(100% - 1px)!important;right:10px!important;width:min(390px,calc(100vw - 20px))!important;max-height:calc(100dvh - 76px)!important;border-radius:15px!important}.mg-menu-heading{padding:17px 18px 14px}.mg-menu-grid{gap:7px;padding:0 9px 13px}.mg-more-menu a.mg-menu-card{min-height:68px;padding:9px 8px;gap:7px}.mg-menu-card>svg{width:19px;height:19px;flex-basis:19px}.mg-menu-card strong{font-size:11px}.mg-menu-card small{font-size:9px}.mg-menu-bottom{padding:12px}.mg-menu-legal{gap:7px 13px}}
+header{overflow:visible!important;z-index:1100!important}.mg-more-button{z-index:1201}
+@media(max-width:600px){header{overflow:visible!important;z-index:1100!important}.mg-more-menu{top:60px!important;right:10px!important;width:min(390px,calc(100vw - 20px))!important;max-height:calc(100dvh - 76px)!important;border-radius:15px!important}.mg-menu-heading{padding:17px 18px 14px}.mg-menu-grid{gap:7px;padding:0 9px 13px}.mg-more-menu a.mg-menu-card{min-height:68px;padding:9px 8px;gap:7px}.mg-menu-card>svg{width:19px;height:19px;flex-basis:19px}.mg-menu-card strong{font-size:11px}.mg-menu-card small{font-size:9px}.mg-menu-bottom{padding:12px}.mg-menu-legal{gap:7px 13px}}
 @media(max-width:360px){.mg-menu-grid{grid-template-columns:1fr}.mg-more-menu a.mg-menu-card{min-height:58px}}
 @media(prefers-reduced-motion:reduce){.mg-more-menu.is-open{animation:none}}
 </style>
