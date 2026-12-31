@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulte a área de Vagas de Emprego do MundoGames. Oportunidades profissionais em Moçambique e no estrangeiro, com informação clara sobre candidaturas.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#071a2e">
+  <link rel="canonical" href="https://mundogames.co.mz/vagas-de-emprego.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MundoGames">
+  <meta property="og:title" content="Vagas de Emprego | MundoGames">
+  <meta property="og:description" content="Oportunidades profissionais em Moçambique e no estrangeiro, apresentadas com informação clara e responsável.">
+  <meta property="og:url" content="https://mundogames.co.mz/vagas-de-emprego.html">
+  <title>Vagas de Emprego | MundoGames</title>
+  <style>
+    :root{color-scheme:light;--navy:#071a2e;--navy2:#103653;--gold:#f4b942;--ink:#17283b;--muted:#617286;--line:#dce5ee;--paper:#fff;--bg:#f2f6fa;--blue:#17649a}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.65}
+    a{color:inherit}
+    .page-header{min-height:170px;display:grid;place-items:center;padding:2.3rem 1rem;background:radial-gradient(circle at 80% 0,rgba(56,189,248,.16),transparent 30%),linear-gradient(135deg,#061426,#0d2945 62%,#123b5b);border-bottom:4px solid var(--gold);text-align:center}
+    .page-header h1{margin:0;color:#fff;font-size:clamp(2rem,5vw,3.15rem);font-weight:850;letter-spacing:-.045em;line-height:1.1}
+    .wrap{width:min(1080px,calc(100% - 32px));margin:0 auto;padding:2rem 0 4rem}
+    .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin:0 0 1.25rem}
+    .eyebrow{display:block;margin-bottom:.45rem;color:#8a641e;font-size:.7rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+    .intro h2{margin:0;color:#102b45;font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.2;letter-spacing:-.025em}
+    .intro p{max-width:620px;margin:.55rem 0 0;color:var(--muted);font-size:.96rem}
+    .home-link{flex:0 0 auto;display:inline-flex;align-items:center;gap:.5rem;padding:.72rem 1rem;border:1px solid #cbd8e4;border-radius:9px;background:#fff;color:#153c5b;text-decoration:none;font-size:.88rem;font-weight:750}
+    .home-link:hover{border-color:#8ba9c2;background:#f9fbfd}
+    .tools{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(180px,.8fr) minmax(180px,.8fr);gap:.75rem;margin:1.4rem 0 1rem;padding:1rem;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:0 7px 22px rgba(16,36,62,.04)}
+    .field{display:grid;gap:.35rem}
+    .field label{color:#465a6f;font-size:.76rem;font-weight:800}
+    .field input,.field select{width:100%;min-height:45px;padding:.65rem .75rem;border:1px solid #cbd7e2;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:.9rem}
+    .field input:focus,.field select:focus{outline:3px solid rgba(56,189,248,.2);border-color:#1680b9}
+    .results-line{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:1.15rem .1rem .7rem;color:#53677b;font-size:.82rem}
+    .results-line strong{color:#1a3853}
+    .empty{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:1.1rem;padding:clamp(1.25rem,4vw,2.2rem);border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 12px 32px rgba(16,36,62,.055)}
+    .empty-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:13px;background:#edf4fa;color:#174f79}
+    .empty-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .empty h3{margin:.1rem 0 .35rem;color:#17344e;font-size:1.15rem}
+    .empty p{max-width:690px;margin:0;color:var(--muted);font-size:.93rem}
+    .trust-note{display:flex;align-items:flex-start;gap:.65rem;margin:1rem 0 0;padding:1rem 1.1rem;border-left:3px solid var(--gold);border-radius:0 9px 9px 0;background:#fff;color:#53677b;font-size:.85rem}
+    .trust-note svg{width:19px;height:19px;flex:0 0 19px;color:#8a641e;fill:none;stroke:currentColor;stroke-width:1.8}
+    .contact{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.5rem;padding:1.25rem 1.4rem;border:1px solid #d8e4ed;border-radius:14px;background:linear-gradient(120deg,#fff,#f7fafc)}
+    .contact h3{margin:0 0 .2rem;color:#153651;font-size:1rem}
+    .contact p{margin:0;color:var(--muted);font-size:.87rem}
+    .contact a{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:.68rem 1rem;border-radius:8px;background:#0e694a;color:#fff;text-decoration:none;font-size:.86rem;font-weight:800;white-space:nowrap}
+    .contact a:hover{background:#09583e}
+    footer{padding:1.7rem 1rem;background:#071a2e;border-top:4px solid var(--gold);color:#cbd8e5;text-align:center;font-size:.82rem}
+    footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.65rem 1rem;margin:.75rem auto}
+    footer a{color:#e4edf6;text-underline-offset:3px}
+    footer small{display:block;margin-top:.7rem;color:#aabacc}
+    @media(max-width:720px){.intro{align-items:flex-start;flex-direction:column}.tools{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}.contact a{width:100%}}
+    @media(max-width:480px){.wrap{width:min(100% - 24px,1080px);padding:1.4rem 0 2.7rem}.page-header{min-height:145px}.empty{grid-template-columns:1fr}.empty-icon{width:46px;height:46px}.results-line{align-items:flex-start;flex-direction:column;gap:.15rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <h1>Vagas de Emprego</h1>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="opportunities-title">
+      <div>
+        <span class="eyebrow">MUNDOGAMES · OPORTUNIDADES PROFISSIONAIS</span>
+        <h2 id="opportunities-title">Encontre a próxima oportunidade</h2>
+        <p>Uma área dedicada à divulgação de oportunidades profissionais, com informação essencial para avaliar cada anúncio antes de avançar com a candidatura.</p>
+      </div>
+      <a class="home-link" href="/" aria-label="Voltar à página inicial do MundoGames">← Página inicial</a>
+    </section>
+
+    <section class="tools" aria-label="Pesquisa de vagas">
+      <div class="field">
+        <label for="job-search">Pesquisar oportunidades</label>
+        <input id="job-search" type="search" placeholder="Cargo, área ou palavra-chave" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="job-location">Localização</label>
+        <select id="job-location">
+          <option value="">Todas as localizações</option>
+          <option value="mozambique">Moçambique</option>
+          <option value="international">Estrangeiro</option>
+          <option value="remote">Remoto</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="job-type">Modalidade</label>
+        <select id="job-type">
+          <option value="">Todas as modalidades</option>
+          <option value="presencial">Presencial</option>
+          <option value="hibrido">Híbrido</option>
+          <option value="remoto">Remoto</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="results-line">
+      <strong>Oportunidades disponíveis</strong>
+      <span id="result-count" aria-live="polite">Nenhuma vaga publicada neste momento</span>
+    </div>
+
+    <section class="empty" aria-labelledby="empty-title">
+      <div class="empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></svg>
+      </div>
+      <div>
+        <h3 id="empty-title">Ainda não há vagas publicadas</h3>
+        <p>Estamos a preparar esta secção para apresentar anúncios com dados claros sobre a entidade recrutadora, funções, requisitos, localização, modalidade de trabalho e prazo de candidatura. Não apresentamos anúncios fictícios nem oportunidades sem informação verificável.</p>
+      </div>
+    </section>
+
+    <p class="trust-note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+      <span>Antes de te candidatares, confirma sempre a identidade da entidade recrutadora e nunca pagues taxas para garantir uma vaga ou entrevista.</span>
+    </p>
+
+    <section class="contact" aria-label="Contacto para oportunidades">
+      <div>
+        <h3>Tem uma oportunidade para divulgar?</h3>
+        <p>Envia os dados da vaga à equipa MundoGames para análise editorial.</p>
+      </div>
+      <a href="mailto:yurijoaotaiobo@gmail.com?subject=Oportunidade%20de%20emprego%20para%20divulga%C3%A7%C3%A3o">Enviar oportunidade</a>
+    </section>
+  </main>
+
+  <footer>
+    <strong>MUNDOGAMES</strong>
+    <nav aria-label="Informações institucionais">
+      <a href="/sobre-nos.html">Sobre nós</a>
+      <a href="/contacto.html">Contacto</a>
+      <a href="/politica-de-privacidade.html">Política de Privacidade</a>
+      <a href="/termos-de-uso.html">Termos de Utilização</a>
+    </nav>
+    <small>© 2026 MundoGames. Todos os direitos reservados.</small>
+  </footer>
+</body>
+</html>
