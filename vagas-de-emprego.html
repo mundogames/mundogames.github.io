@@ -67,6 +67,26 @@
     .safety strong{display:block;margin-bottom:3px;color:#4c3a1b;font-size:.9rem}
     .safety p{margin:0;color:#65583f;font-size:.86rem}
 
+    .job-card{margin-top:18px;overflow:hidden;border:1px solid #e4d7bd;border-radius:14px;background:#fff;box-shadow:0 10px 28px rgba(17,35,54,.06)}
+    .job-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 19px;background:#fff5df;border-bottom:1px solid #efdfbd}
+    .job-urgent{display:inline-flex;align-items:center;gap:7px;color:#8a3d20;font-size:.76rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+    .job-date{color:#6d5730;font-size:.78rem;font-weight:750}
+    .job-body{padding:clamp(19px,4vw,27px)}
+    .job-title{margin:0 0 5px;color:#142d43;font-size:clamp(1.25rem,3vw,1.65rem);letter-spacing:-.025em}
+    .job-intro{margin:0 0 19px;color:#5b6d7e;font-size:.92rem}
+    .job-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 19px}
+    .job-fact{padding:12px;border:1px solid #e5eaf0;border-radius:9px;background:#f8fafc}
+    .job-fact span{display:block;color:#68798a;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+    .job-fact strong{display:block;margin-top:3px;color:#1b344b;font-size:.94rem}
+    .job-subtitle{margin:18px 0 7px;color:#1b344b;font-size:.98rem}
+    .job-list{margin:0;padding-left:19px;color:#526477;font-size:.88rem}
+    .job-list li+li{margin-top:4px}
+    .job-contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:21px;padding-top:18px;border-top:1px solid #e7ebef}
+    .job-whatsapp{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 17px;border-radius:8px;background:#176b49;color:#fff;text-decoration:none;font-weight:850}
+    .job-whatsapp:hover{background:#10573b}
+    .job-contact-note{color:#657587;font-size:.8rem}
+    .job-disclaimer{margin:16px 0 0;padding:12px 14px;border-radius:8px;background:#f2f5f7;color:#596a79;font-size:.78rem}
+    @media(max-width:650px){.job-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.job-banner{align-items:flex-start;flex-direction:column}}
     .trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:18px}
     .trust-card{padding:19px;border:1px solid var(--line);border-radius:12px;background:#fff}
     .trust-card svg{width:24px;height:24px;margin-bottom:10px;color:#9a7029;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -98,7 +118,7 @@
       {"@type":"WebSite","@id":"https://mundogames.co.mz/#website","url":"https://mundogames.co.mz/","name":"MundoGames","inLanguage":"pt-MZ"},
       {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://mundogames.co.mz/"},{"@type":"ListItem","position":2,"name":"Vagas de Emprego","item":"https://mundogames.co.mz/vagas-de-emprego.html"}]},
       {"@type":"FAQPage","mainEntity":[
-        {"@type":"Question","name":"Onde encontrar vagas de emprego em Moçambique?","acceptedAnswer":{"@type":"Answer","text":"Consulte esta página do MundoGames. As oportunidades serão apresentadas quando houver anúncios recebidos e avaliados editorialmente. Neste momento, ainda não há vagas publicadas."}},
+        {"@type":"Question","name":"Onde encontrar vagas de emprego em Moçambique?","acceptedAnswer":{"@type":"Answer","text":"Consulte esta página do MundoGames para ver oportunidades anunciadas. Cada anúncio apresenta os dados fornecidos e uma nota sobre os limites da verificação editorial; confirme sempre os detalhes junto da entidade recrutadora."}},
         {"@type":"Question","name":"Como posso divulgar uma vaga no MundoGames?","acceptedAnswer":{"@type":"Answer","text":"Envie a descrição da oportunidade, a entidade recrutadora, os requisitos, a localização, a modalidade de trabalho e o prazo de candidatura para yurijoaotaiobo@gmail.com, para análise editorial."}},
         {"@type":"Question","name":"É seguro pagar para conseguir uma vaga de emprego?","acceptedAnswer":{"@type":"Answer","text":"Desconfie de pedidos de pagamento para garantir uma entrevista, contratação ou vaga. Confirme sempre a identidade da entidade recrutadora através dos seus canais oficiais."}}
       ]}
@@ -139,17 +159,41 @@
       <div class="listing-panel" id="oportunidades">
         <div class="listing-head">
           <h3>Vagas publicadas no MundoGames</h3>
-          <span class="status">Estado da publicação</span>
+          <span class="status">1 oportunidade publicada</span>
         </div>
-        <div class="empty">
-          <div class="empty-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></svg>
+        <article class="job-card" aria-labelledby="job-diarista-title">
+          <div class="job-banner">
+            <span class="job-urgent">Entrevista hoje · oportunidade urgente</span>
+            <span class="job-date">31 de dezembro de 2026 · 16h</span>
           </div>
-          <div>
-            <h4>Ainda não há vagas publicadas</h4>
-            <p>Estamos a preparar a publicação de oportunidades com informação suficiente para avaliar cada anúncio. Não mostramos vagas fictícias, expiradas ou sem dados essenciais. Volte a consultar esta página para acompanhar novas publicações.</p>
+          <div class="job-body">
+            <h4 class="job-title" id="job-diarista-title">Diarista — trabalho doméstico</h4>
+            <p class="job-intro">Oportunidade anunciada para prestação de serviços domésticos três vezes por semana, na zona da Pandora.</p>
+            <div class="job-facts" aria-label="Detalhes da oportunidade">
+              <div class="job-fact"><span>Localização</span><strong>Pandora</strong></div>
+              <div class="job-fact"><span>Frequência</span><strong>3 vezes por semana</strong></div>
+              <div class="job-fact"><span>Remuneração indicada</span><strong>3.500 MT</strong></div>
+              <div class="job-fact"><span>Idade indicada</span><strong>30 a 45 anos</strong></div>
+              <div class="job-fact"><span>Entrevista</span><strong>Hoje, às 16h</strong></div>
+              <div class="job-fact"><span>Entidade anunciada</span><strong>Agência REBUS</strong></div>
+            </div>
+            <h5 class="job-subtitle">Perfil e experiência</h5>
+            <p class="job-intro">O anúncio procura uma candidata com experiência em trabalho doméstico. Na mensagem de candidatura, explique onde trabalhou, durante quanto tempo e quais tarefas sabe realizar.</p>
+            <h5 class="job-subtitle">Informações para enviar pelo WhatsApp</h5>
+            <ul class="job-list">
+              <li>Nome completo e idade;</li>
+              <li>Local onde vive;</li>
+              <li>Nome e zona da vaga: Pandora;</li>
+              <li>Número de telefone para contacto;</li>
+              <li>Experiência anterior em trabalho doméstico e tarefas que sabe executar.</li>
+            </ul>
+            <div class="job-contact">
+              <a class="job-whatsapp" href="https://wa.me/258870291910?text=Ol%C3%A1%2C%20tenho%20interesse%20na%20vaga%20de%20diarista%20na%20Pandora%20divulgada%20no%20MundoGames." target="_blank" rel="noopener noreferrer">Candidatar-se pelo WhatsApp ↗</a>
+              <span class="job-contact-note">O anúncio indica candidatura exclusivamente por WhatsApp: 870 291 910.</span>
+            </div>
+            <p class="job-disclaimer"><strong>Nota editorial:</strong> oportunidade divulgada com os dados fornecidos no anúncio atribuído à Agência de Emprego REBUS (LeonitaRebus). O MundoGames não confirmou de forma independente a identidade da agência, o local de trabalho ou as condições. Confirme os detalhes diretamente antes de partilhar documentos ou aceitar qualquer pagamento. A publicação não garante contratação.</p>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
@@ -215,7 +259,7 @@
       <div class="faq">
         <article class="faq-item">
           <h3>Onde encontrar vagas de emprego em Moçambique?</h3>
-          <p>Consulte esta página do MundoGames. As oportunidades serão apresentadas quando houver anúncios recebidos e avaliados editorialmente. Neste momento, ainda não há vagas publicadas.</p>
+          <p>Consulte esta página do MundoGames para ver oportunidades anunciadas. Cada anúncio apresenta os dados fornecidos e uma nota sobre os limites da verificação editorial; confirme sempre os detalhes junto da entidade recrutadora.</p>
         </article>
         <article class="faq-item">
           <h3>Como posso divulgar uma vaga no MundoGames?</h3>
