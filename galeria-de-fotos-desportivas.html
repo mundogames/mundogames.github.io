@@ -1403,7 +1403,7 @@ document.head.appendChild(g);
     var id=section?section.id:"";
     var alt=(card.querySelector("img")||{}).alt||"";
     if(id==="atualizacoes-recentes"){
-      card.dataset.categories=/basquetebol|basketball|ferroviario|al ahly/i.test(alt+" "+card.textContent)?"recentes basquetebol":"recentes futebol";
+      var recentText=alt+" "+card.textContent;var recentCats=/basquetebol|basketball|ferroviario|al ahly/i.test(recentText)?"recentes basquetebol":"recentes futebol";if(/benim|benin|guépards/i.test(recentText))recentCats+=" benim";card.dataset.categories=recentCats;
     }else if(id==="jogadores-benim"){
       card.dataset.categories="benim futebol";
     }else if(id==="desporto-internacional"){
@@ -1441,7 +1441,7 @@ document.head.appendChild(g);
       button.setAttribute("aria-pressed",selected?"true":"false");
     });
   }
-  buttons.forEach(function(button){button.addEventListener("click",function(){applyFilter();});});
+  buttons.forEach(function(button){button.addEventListener("click",function(){buttons.forEach(function(item){item.classList.remove("is-active");item.setAttribute("aria-pressed","false");});button.classList.add("is-active");button.setAttribute("aria-pressed","true");applyFilter();});});
   if(search)search.addEventListener("input",applyFilter);
   applyFilter();
 })();
