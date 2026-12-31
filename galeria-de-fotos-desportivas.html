@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-MZ">
 <head>
 <script async src="https://anuncios.hongayetu.com/ads/pub/v1/hy-ads.js" data-hy-pub="hy-pub-nfwqcqsk"></script> 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -9,8 +9,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080b12">
 <link rel="canonical" href="https://mundogames.co.mz/galeria-de-fotos-desportivas.html">
-<meta name="description" content="Galeria de fotos desportivas do MundoGames: vê imagens de futebol africano, basquetebol e atletas do Benim. Explora as fotos e abre os perfis.">
-<title>Galeria de Fotos Desportivas em África | MundoGames</title>
+<meta name="description" content="Fotografias de futebol africano, seleções, clubes e basquetebol. Explora imagens por modalidade e país, com legendas, créditos e notícias relacionadas.">
+<title>Galeria de Fotos Desportivas | MundoGames</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -728,6 +728,34 @@ button { cursor: pointer; }
 .side-card a{color:#b9d4f2;text-decoration:none}.side-card a:hover{color:#fff;text-decoration:underline}
 @media(max-width:640px){.gallery-intro{padding:25px 19px}.gallery-lead{font-size:15px}.gallery-jump{gap:7px}.gallery-jump a{font-size:12px;padding:9px 11px}}
 
+
+/* Galeria editorial: filtros, pesquisa e grelha adaptável */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.gallery-toolbar{margin:0 0 34px;padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(18,32,54,.98),rgba(12,29,46,.98));}
+.gallery-toolbar-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.gallery-toolbar-heading h2{margin:0 0 7px;color:#fff;font-size:clamp(22px,3vw,28px);font-weight:900;letter-spacing:-.7px}
+.gallery-toolbar-heading p:not(.gallery-kicker){margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.gallery-search-wrap{display:block;flex:0 1 340px;min-width:min(100%,240px)}
+.gallery-search-wrap input{width:100%;min-height:48px;padding:0 16px;border:1px solid #38516f;border-radius:12px;background:#091626;color:#fff;outline:none}
+.gallery-search-wrap input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(0,229,255,.14)}
+.gallery-filters{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.gallery-filter{min-height:40px;padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:#0c1c30;color:#c4d4e8;font-size:13px;font-weight:800;transition:background .2s,border-color .2s,color .2s}
+.gallery-filter:hover,.gallery-filter:focus-visible{border-color:var(--accent2);color:#fff;outline:none}
+.gallery-filter.is-active{border-color:rgba(0,200,83,.65);background:rgba(0,200,83,.16);color:#baffd5}
+.gallery-result-count{margin:16px 0 0;color:#9fb4ce;font-size:12px;font-weight:700}
+.gallery-no-results{margin:16px 0 0;padding:16px;border:1px dashed #47617f;border-radius:12px;color:#d8e6f5;font-size:14px}
+.gallery-section .photo-card[hidden]{display:none!important}
+.gallery-section.is-filtered-empty{display:none!important}
+.photo-card img{aspect-ratio:16/10;height:auto;min-height:180px}
+.photo-card figcaption strong{display:block;margin-bottom:5px;color:#fff;font-size:15px;line-height:1.4}
+.photo-card figcaption span{display:inline-block;margin-top:9px;color:#9db2cc;font-size:12px}
+.photo-card figcaption span a{display:inline!important;margin:0!important;color:#7ce8b2!important;text-decoration:underline!important}
+.photo-card:focus-within{outline:2px solid var(--accent2);outline-offset:3px}
+@media(min-width:1000px){.photo-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+@media(min-width:641px) and (max-width:999px){.photo-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:640px){.gallery-toolbar{padding:19px}.gallery-search-wrap{flex-basis:100%}.gallery-filter{padding:9px 12px;font-size:12px}.photo-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.photo-card img{min-height:130px}.photo-card figcaption{padding:12px;font-size:13px}}
+@media(max-width:430px){.photo-gallery-grid{grid-template-columns:1fr}.photo-card img{min-height:190px}}
+
 </style>
 <!-- Google Analytics (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-39JJ8PJD95"></script>
@@ -766,12 +794,12 @@ button { cursor: pointer; }
 
 <style id="mg-language-switcher-style">#mg-language-switcher{position:fixed;right:16px;bottom:18px;z-index:2147483000;font:600 13px Arial,sans-serif}#mg-language-switcher select{appearance:none;min-width:145px;max-width:calc(100vw - 32px);padding:12px 36px 12px 14px;border:1px solid #d8e2ec;border-radius:999px;background:#071a2e;color:#fff;font:700 13px Arial,sans-serif;box-shadow:0 8px 26px rgba(7,26,46,.24);cursor:pointer}#mg-language-switcher:after{content:"▾";position:absolute;right:15px;top:11px;color:#f4b942;pointer-events:none}#mg-language-switcher select:focus{outline:3px solid rgba(56,189,248,.55);outline-offset:3px}#mg-google-translate-host{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate,iframe.goog-te-banner-frame,.goog-te-menu-frame,.goog-te-balloon-frame,.goog-te-gadget,.goog-te-gadget-icon,.goog-te-gadget-simple,.goog-tooltip,.goog-tooltip:hover,.goog-text-highlight{display:none!important;visibility:hidden!important}body{top:0!important;position:static!important}html,html.translated-ltr,html.translated-rtl{margin-top:0!important;top:0!important}@media(max-width:600px){#mg-language-switcher{right:10px;bottom:12px}#mg-language-switcher select{min-width:132px;padding:11px 34px 11px 12px}}</style>
 <meta property="og:site_name" content="MundoGames">
-<meta property="og:title" content="Galeria de Fotos Desportivas em África | MundoGames">
-<meta property="og:description" content="Galeria de fotos desportivas do MundoGames: vê imagens de futebol africano, basquetebol e atletas do Benim. Explora as fotos e abre os perfis.">
+<meta property="og:title" content="Galeria de Fotos Desportivas | MundoGames">
+<meta property="og:description" content="Fotografias de futebol africano, seleções, clubes e basquetebol, organizadas por modalidade e país.">
 <meta property="og:url" content="https://mundogames.co.mz/galeria-de-fotos-desportivas.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Galeria de Fotos Desportivas em África | MundoGames">
-<meta name="twitter:description" content="Galeria de fotos desportivas do MundoGames: vê imagens de futebol africano, basquetebol e atletas do Benim. Explora as fotos e abre os perfis.">
+<meta name="twitter:title" content="Galeria de Fotos Desportivas | MundoGames">
+<meta name="twitter:description" content="Fotografias de futebol africano, seleções, clubes e basquetebol, com legendas e créditos.">
 
 
   <meta name="google-adsense-account" content="ca-pub-5828504800496854">
@@ -787,7 +815,7 @@ button { cursor: pointer; }
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Galeria de Fotos Desportivas do MundoGames",
-  "description": "Galeria de fotos desportivas do MundoGames: vê imagens de futebol africano, basquetebol e atletas do Benim. Explora as fotos e abre os perfis.",
+  "description": "Galeria editorial de fotografias de futebol africano, seleções, clubes e basquetebol, organizada por modalidade e com legendas e créditos.",
   "url": "https://mundogames.co.mz/galeria-de-fotos-desportivas.html",
   "dateModified": "2026-12-31",
   "inLanguage": "pt-MZ",
@@ -914,6 +942,31 @@ button { cursor: pointer; }
         "@type": "ImageObject",
         "contentUrl": "https://i0.1616.ro/media/541/2981/37870/21737297/1/roche-foto-fc-petrolul.jpg?width=1200",
         "caption": "Yohan Roche — defesa internacional do Benim, jogador do FC Petrolul. Fotografia: Orange Sport / FC Petrolul. Ver perfil de Yohan Roche"
+      },
+      {
+        "@type": "ImageObject",
+        "contentUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Mozambique-Tunisia_match_2009.jpg",
+        "caption": "Vista geral do encontro entre Moçambique e Tunísia no estádio de Radès, em 2009"
+      },
+      {
+        "@type": "ImageObject",
+        "contentUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Football_players.jpg",
+        "caption": "Jogadores dos Camarões e da Costa do Marfim disputam a bola durante uma partida"
+      },
+      {
+        "@type": "ImageObject",
+        "contentUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Angola_vs_Morocco_2013_AFCON.jpg",
+        "caption": "Jogadores de Angola e Marrocos disputam a bola durante a CAN de 2013"
+      },
+      {
+        "@type": "ImageObject",
+        "contentUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Tipp_Off%21%21_Olympic_Women%27s_Basketball_-_Angola_v_Croatia.jpg",
+        "caption": "Lance do jogo de basquetebol feminino entre Angola e Croácia nos Jogos Olímpicos de Londres 2012"
+      },
+      {
+        "@type": "ImageObject",
+        "contentUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/20260905_WBWC_NGR_HUN_2673.jpg/960px-20260905_WBWC_NGR_HUN_2673.jpg",
+        "caption": "Pallas Kunaiyi, da Nigéria, salta durante o jogo contra a Hungria no Mundial feminino de basquetebol de 2026"
       }
     ]
   }
@@ -926,7 +979,7 @@ button { cursor: pointer; }
   "@id": "https://mundogames.co.mz/galeria-de-fotos-desportivas.html#webpage",
   "url": "https://mundogames.co.mz/galeria-de-fotos-desportivas.html",
   "name": "Galeria de Fotos Desportivas do MundoGames",
-  "description": "Galeria de fotos desportivas do MundoGames: vê imagens de futebol africano, basquetebol e atletas do Benim. Explora as fotos e abre os perfis.",
+  "description": "Galeria editorial de fotografias de futebol africano, seleções, clubes e basquetebol, organizada por modalidade e com legendas e créditos.",
   "inLanguage": "pt-MZ",
   "dateModified": "2026-12-31",
   "mainEntity": {
@@ -977,8 +1030,34 @@ button { cursor: pointer; }
       <a href="#futebol-africano">Futebol africano</a>
       <a href="#desporto-internacional">Desporto internacional</a>
       <a href="#jogadores-benim">Jogadores do Benim</a>
+      <a href="#arquivo-africano">Arquivo africano</a>
+      <a href="#basquetebol-africano">Basquetebol</a>
     </nav>
   </header>
+
+  <section class="gallery-toolbar" aria-label="Pesquisar e filtrar fotografias">
+    <div class="gallery-toolbar-heading">
+      <div>
+        <p class="gallery-kicker">Explorar coleção</p>
+        <h2>Encontra uma fotografia</h2>
+        <p>Filtra por modalidade ou procura um país, clube, atleta ou competição.</p>
+      </div>
+      <label class="gallery-search-wrap">
+        <span class="sr-only">Pesquisar fotografias</span>
+        <input id="gallery-search" type="search" placeholder="Pesquisar na galeria…" autocomplete="off">
+      </label>
+    </div>
+    <div class="gallery-filters" role="group" aria-label="Filtrar fotografias">
+      <button class="gallery-filter is-active" type="button" data-filter="todos" aria-pressed="true">Todas</button>
+      <button class="gallery-filter" type="button" data-filter="futebol" aria-pressed="false">Futebol</button>
+      <button class="gallery-filter" type="button" data-filter="basquetebol" aria-pressed="false">Basquetebol</button>
+      <button class="gallery-filter" type="button" data-filter="benim" aria-pressed="false">Benim</button>
+      <button class="gallery-filter" type="button" data-filter="recentes" aria-pressed="false">Atualizações recentes</button>
+    </div>
+    <p id="gallery-result-count" class="gallery-result-count" aria-live="polite">A carregar fotografias…</p>
+    <p id="gallery-no-results" class="gallery-no-results" hidden>Não encontrámos fotografias com esses critérios. Experimenta outra pesquisa ou escolhe “Todas”.</p>
+  </section>
+
 <section class="gallery-section" id="atualizacoes-recentes" aria-labelledby="atualizacoes-recentes-title">
   <p class="gallery-kicker">Atualizado em 31 de dezembro de 2026</p>
   <h2 id="atualizacoes-recentes-title">Atualizações desportivas em destaque</h2>
@@ -1029,6 +1108,27 @@ button { cursor: pointer; }
 <figure class="photo-card"><img src="https://img.youtube.com/vi/0tZbpMAMO5M/hqdefault.jpg" alt="Imagem da partida Angola 3-0 República Centro-Africana" loading="lazy" decoding="async"><figcaption>Imagem da partida Angola 3-0 República Centro-Africana</figcaption></figure>
 </div>
 </section>
+
+<section class="gallery-section" id="arquivo-africano" aria-labelledby="arquivo-africano-title">
+  <p class="gallery-kicker">Memória do futebol africano</p>
+  <h2 id="arquivo-africano-title">Arquivo de jogos e seleções africanas</h2>
+  <p class="gallery-section-intro">Registos de diferentes edições e encontros internacionais. As datas aparecem nas legendas para distinguir fotografias de arquivo das notícias atuais.</p>
+  <div class="photo-gallery-grid">
+    <figure class="photo-card" data-categories="futebol">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/Mozambique-Tunisia_match_2009.jpg" alt="Vista geral do encontro entre Moçambique e Tunísia no estádio de Radès, em 2009" loading="lazy" decoding="async">
+      <figcaption><strong>Moçambique frente à Tunísia, em Radès</strong><br>Um registo de arquivo do encontro entre as duas seleções, disputado na Tunísia em junho de 2009.<br><span>Fotografia: Khaled Abdelmoumen / Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Mozambique-Tunisia_match_2009.jpg" target="_blank" rel="noopener">CC BY 2.0</a>.</span></figcaption>
+    </figure>
+    <figure class="photo-card" data-categories="futebol">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Football_players.jpg" alt="Jogadores dos Camarões e da Costa do Marfim disputam a bola durante uma partida" loading="lazy" decoding="async">
+      <figcaption><strong>Camarões e Costa do Marfim em disputa</strong><br>Momento de uma partida entre as duas seleções africanas, fotografado em setembro de 2014.<br><span>Fotografia: Happi Raphael / Wikimedia Commons. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</span></figcaption>
+    </figure>
+    <figure class="photo-card" data-categories="futebol">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/d7/Angola_vs_Morocco_2013_AFCON.jpg" alt="Jogadores de Angola e Marrocos disputam a bola durante a CAN de 2013" loading="lazy" decoding="async">
+      <figcaption><strong>Angola e Marrocos na CAN de 2013</strong><br>As duas seleções encontraram-se na fase de grupos da competição continental, em janeiro de 2013.<br><span>Fotografia: Magharebia / Wikimedia Commons. <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
       <section class="gallery-section" id="desporto-internacional" aria-labelledby="desporto-internacional-title">
 <h2 id="desporto-internacional-title">Basquetebol e desporto internacional</h2>
 <p class="gallery-section-intro">Momentos de atletas e competições acompanhadas pelo MundoGames, dentro e fora dos relvados.</p>
@@ -1037,6 +1137,23 @@ button { cursor: pointer; }
 <figure class="photo-card"><img src="https://images.mlssoccer.com/image/private/t_keep-aspect-ratio-e-mobile/f_png/mls/rgh0qwy8cignrin0xfrj.png" alt="Imagem oficial da MLS dedicada a Lionel Messi e ao prémio Landon Donovan MVP de 2026" loading="lazy" decoding="async"><figcaption>Imagem oficial da MLS dedicada a Lionel Messi e ao prémio Landon Donovan MVP de 2026</figcaption></figure>
 </div>
 </section>
+
+<section class="gallery-section" id="basquetebol-africano" aria-labelledby="basquetebol-africano-title">
+  <p class="gallery-kicker">Basquetebol feminino</p>
+  <h2 id="basquetebol-africano-title">Basquetebol africano em competição</h2>
+  <p class="gallery-section-intro">A presença africana no basquetebol internacional, com fotografias de arquivo dos Jogos Olímpicos e do Campeonato do Mundo feminino de 2026.</p>
+  <div class="photo-gallery-grid">
+    <figure class="photo-card" data-categories="basquetebol">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Tipp_Off%21%21_Olympic_Women%27s_Basketball_-_Angola_v_Croatia.jpg" alt="Lance do jogo de basquetebol feminino entre Angola e Croácia nos Jogos Olímpicos de Londres 2012" loading="lazy" decoding="async">
+      <figcaption><strong>Angola no torneio olímpico de basquetebol</strong><br>A seleção feminina angolana defrontou a Croácia na fase de grupos dos Jogos Olímpicos de Londres, em agosto de 2012.<br><span>Fotografia: &amp;DC / Wikimedia Commons. <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>.</span></figcaption>
+    </figure>
+    <figure class="photo-card" data-categories="basquetebol">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/20260905_WBWC_NGR_HUN_2673.jpg/960px-20260905_WBWC_NGR_HUN_2673.jpg" alt="Pallas Kunaiyi, da Nigéria, salta durante o jogo contra a Hungria no Mundial feminino de basquetebol de 2026" loading="lazy" decoding="async">
+      <figcaption><strong>Pallas Kunaiyi no Mundial feminino de 2026</strong><br>A internacional nigeriana participa no encontro da fase de grupos frente à Hungria, disputado em Berlim, em setembro de 2026.<br><span>Fotografia: Ailura / Wikimedia Commons. <a href="https://creativecommons.org/licenses/by-sa/3.0/at/" target="_blank" rel="noopener">CC BY-SA 3.0 AT</a>.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
       <section class="gallery-section" id="jogadores-benim" aria-labelledby="jogadores-benim-title">
 <h2 id="jogadores-benim-title">Jogadores da seleção do Benim</h2>
 <p class="gallery-section-intro">Conhece alguns dos futebolistas que representam os Guépards do Benim. Abre cada perfil para encontrar mais informação sobre o percurso e a carreira de cada jogador.</p>
@@ -1270,5 +1387,65 @@ var g=document.createElement("script");g.src="https://translate.google.com/trans
 g.onerror=function(){select.title="O serviço de tradução está temporariamente indisponível.";};
 document.head.appendChild(g);
 })();</script>
+
+<script id="mg-gallery-filters">
+(function(){
+  "use strict";
+  var cards=Array.prototype.slice.call(document.querySelectorAll(".photo-card"));
+  var buttons=Array.prototype.slice.call(document.querySelectorAll(".gallery-filter"));
+  var search=document.getElementById("gallery-search");
+  var count=document.getElementById("gallery-result-count");
+  var empty=document.getElementById("gallery-no-results");
+  if(!cards.length||!buttons.length||!count)return;
+  cards.forEach(function(card){
+    if(card.dataset.categories)return;
+    var section=card.closest(".gallery-section");
+    var id=section?section.id:"";
+    var alt=(card.querySelector("img")||{}).alt||"";
+    if(id==="atualizacoes-recentes"){
+      card.dataset.categories=/basquetebol|basketball|ferroviario|al ahly/i.test(alt+" "+card.textContent)?"recentes basquetebol":"recentes futebol";
+    }else if(id==="jogadores-benim"){
+      card.dataset.categories="benim futebol";
+    }else if(id==="desporto-internacional"){
+      card.dataset.categories=/jamal|basketball|basquetebol/i.test(alt+" "+card.textContent)?"basquetebol":"futebol";
+    }else if(id==="basquetebol-africano"){
+      card.dataset.categories="basquetebol";
+    }else{
+      card.dataset.categories="futebol";
+    }
+  });
+  function applyFilter(){
+    var active=document.querySelector(".gallery-filter.is-active");
+    var category=active?active.dataset.filter:"todos";
+    var query=search?search.value.trim().toLocaleLowerCase("pt-MZ"):"";
+    var visible=0;
+    cards.forEach(function(card){
+      var cats=(card.dataset.categories||"").split(/\s+/);
+      var haystack=(card.textContent+" "+((card.querySelector("img")||{}).alt||"")).toLocaleLowerCase("pt-MZ");
+      var show=(category==="todos"||cats.indexOf(category)!==-1)&&(!query||haystack.indexOf(query)!==-1);
+      card.hidden=!show;
+      if(show)visible++;
+    });
+    document.querySelectorAll(".gallery-section").forEach(function(section){
+      var sectionCards=section.querySelectorAll(".photo-card");
+      if(sectionCards.length){
+        var hasVisible=Array.prototype.some.call(sectionCards,function(card){return !card.hidden;});
+        section.classList.toggle("is-filtered-empty",!hasVisible);
+      }
+    });
+    count.textContent=visible+" "+(visible===1?"fotografia visível":"fotografias visíveis");
+    if(empty)empty.hidden=visible!==0;
+    buttons.forEach(function(button){
+      var selected=button.dataset.filter===category;
+      button.classList.toggle("is-active",selected);
+      button.setAttribute("aria-pressed",selected?"true":"false");
+    });
+  }
+  buttons.forEach(function(button){button.addEventListener("click",function(){applyFilter();});});
+  if(search)search.addEventListener("input",applyFilter);
+  applyFilter();
+})();
+</script>
+
 </body>
 </html>
