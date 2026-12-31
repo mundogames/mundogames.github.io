@@ -66,6 +66,14 @@
     .safety svg{flex:0 0 21px;width:21px;height:21px;margin-top:2px;color:#8a641e;fill:none;stroke:currentColor;stroke-width:1.8}
     .safety strong{display:block;margin-bottom:3px;color:#4c3a1b;font-size:.9rem}
     .safety p{margin:0;color:#65583f;font-size:.86rem}
+
+    .trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:18px}
+    .trust-card{padding:19px;border:1px solid var(--line);border-radius:12px;background:#fff}
+    .trust-card svg{width:24px;height:24px;margin-bottom:10px;color:#9a7029;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .trust-card h3{margin:0 0 6px;color:#1a354e;font-size:.96rem}
+    .trust-card p{margin:0;color:var(--muted);font-size:.86rem}
+    .editorial-note{margin-top:14px;padding:14px 16px;border-radius:9px;background:#eaf0f5;color:#41566a;font-size:.85rem}
+    @media(max-width:700px){.trust-grid{grid-template-columns:1fr}}
     .faq{border-top:1px solid var(--line)}
     .faq-item{padding:16px 0;border-bottom:1px solid var(--line)}
     .faq-item h3{margin:0 0 5px;color:#1a354e;font-size:.98rem}
@@ -175,6 +183,30 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><path d="M12 8v5m0 3h.01"/></svg>
         <div><strong>Proteja-se contra falsas ofertas de emprego</strong><p>Desconfie de promessas de contratação garantida e de pedidos de pagamento para entrevistas, formação obrigatória ou reserva de vagas. Confirme a identidade da empresa e não partilhe documentos sensíveis com contactos que não conseguiu verificar.</p></div>
       </aside>
+    </section>
+
+    <section class="section" aria-labelledby="trust-title">
+      <p class="section-kicker">Transparência editorial</p>
+      <h2 id="trust-title">Como tratamos os anúncios de emprego</h2>
+      <p class="lead">Queremos que os candidatos encontrem informação clara antes de avançarem com uma candidatura. Por isso, cada anúncio submetido passa por uma verificação editorial básica antes de ser considerado para publicação.</p>
+      <div class="trust-grid">
+        <article class="trust-card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 10.8l2 2 4-4"/></svg>
+          <h3>Identificação da entidade</h3>
+          <p>Procuramos confirmar o nome da empresa ou organização e verificar se os contactos e canais indicados são coerentes com a oportunidade.</p>
+        </article>
+        <article class="trust-card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M15 3v5h5M9 13h7M9 17h7"/></svg>
+          <h3>Detalhes essenciais</h3>
+          <p>Verificamos se a descrição inclui função, requisitos, localização, prazo e instruções de candidatura suficientes para o leitor compreender a oferta.</p>
+        </article>
+        <article class="trust-card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <h3>Clareza e segurança</h3>
+          <p>Não publicamos anúncios que prometam contratação garantida ou exijam pagamentos suspeitos para assegurar uma vaga. Podemos pedir esclarecimentos antes da publicação.</p>
+        </article>
+      </div>
+      <p class="editorial-note"><strong>Nota:</strong> a análise editorial não representa uma garantia de contratação nem substitui a confirmação direta da oportunidade junto da entidade recrutadora. Os candidatos devem verificar os dados antes de partilhar documentos ou informações pessoais.</p>
     </section>
 
     <section class="section" aria-labelledby="faq-title">
