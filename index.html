@@ -1724,7 +1724,7 @@ function applyLanguage(code,country){
  },250);
 }
 buildCountryList();
-var savedLang=readCookie("mg_user_lang"),savedCountry=readCookie("mg_user_country")||"MZ";
+var savedCountry=readCookie("mg_user_country")||"MZ",savedLang=countryLanguage[savedCountry]||"pt";
 window.googleTranslateElementInit=function(){
  if(!window.google||!google.translate||!google.translate.TranslateElement)return;
  new google.translate.TranslateElement({pageLanguage:"pt",autoDisplay:false,multilanguagePage:true},"google_translate_element");
