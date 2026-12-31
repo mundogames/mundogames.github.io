@@ -580,7 +580,7 @@
     #mg-contact h2{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.2;margin:.35rem 0 .55rem;color:#102b45}
     #mg-contact p{max-width:760px;color:#52677b;font-size:.96rem;line-height:1.65;margin:0 0 1rem}
     .mg-contact-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0}
-    .mg-contact-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.75rem 1rem;border-radius:10px;text-decoration:none;font:700 .9rem/1.25 Arial,Helvetica,sans-serif}
+    .mg-contact-actions a,.mg-contact-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.75rem 1rem;border:0;border-radius:10px;text-decoration:none;font:700 .9rem/1.25 Arial,Helvetica,sans-serif;cursor:pointer}
     .mg-contact-whatsapp{background:#128c55;color:#fff}
     .mg-contact-secondary{background:#102b45;color:#fff}
     .mg-contact-details{display:flex;flex-wrap:wrap;gap:.55rem 1.25rem;margin-top:.8rem;font-size:.88rem}
@@ -1101,8 +1101,8 @@ header{overflow:visible!important;z-index:1100!important}.mg-more-button{z-index
   <h2 id="mg-football-africa-title" style="font-size:clamp(1.5rem,4vw,2.15rem);line-height:1.15;margin:.6rem 0;color:#102b45">Notícias de futebol, competições e seleções africanas</h2>
   <p style="max-width:850px;color:#52677b;margin:0 0 1.1rem">Acompanhe o futebol africano por país e competição. Consulte notícias, resultados e análises de clubes e seleções.</p>
   <div id="mg-primary-cta" style="display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:0 0 1.35rem">
-    <a href="https://wa.me/258859573853" target="_blank" rel="noopener noreferrer" aria-label="Contactar o MundoGames pelo WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1.15rem;border-radius:10px;background:#128c55;color:#fff;font-weight:800;font-size:.92rem;text-decoration:none">Enviar mensagem pelo WhatsApp</a>
-    <a href="#mg-latest-news" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1.15rem;border:1px solid #cbd8e4;border-radius:10px;background:#fff;color:#123b5b;font-weight:800;font-size:.92rem;text-decoration:none">Ver notícias recentes</a>
+    <button type="button" onclick="window.open('https://wa.me/258859573853','_blank','noopener,noreferrer')" aria-label="Enviar mensagem pelo WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1.15rem;border:0;border-radius:10px;background:#128c55;color:#fff;font:800 .92rem Arial,sans-serif;cursor:pointer">Enviar mensagem pelo WhatsApp</button>
+    <button type="button" onclick="document.getElementById('mg-latest-news').scrollIntoView({behavior:'smooth'})" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1.15rem;border:1px solid #cbd8e4;border-radius:10px;background:#fff;color:#123b5b;font:800 .92rem Arial,sans-serif;cursor:pointer">Ver notícias recentes</button>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.8rem">
     <a href="/football-africain.html" style="display:block;padding:1rem;border-radius:12px;background:#102b45;color:#fff;text-decoration:none"><strong>Football africain</strong><br><span style="font-size:.86rem;color:#d5e4f1">Explorar os 54 países e as notícias do continente →</span></a>
@@ -1623,8 +1623,8 @@ header{overflow:visible!important;z-index:1100!important}.mg-more-button{z-index
   <h2 id="mg-contact-title">Fale com o MundoGames</h2>
   <p>Fale diretamente com a equipa do MundoGames para enviar uma sugestão, comunicar uma correção, esclarecer uma questão editorial ou apresentar uma proposta de publicidade e parceria. Escolha o canal adequado e envie a sua mensagem.</p>
   <div class="mg-contact-actions">
-    <a class="mg-contact-whatsapp" href="https://wa.me/258859573853" target="_blank" rel="noopener noreferrer" aria-label="Enviar mensagem à equipa editorial do MundoGames pelo WhatsApp">Enviar mensagem pelo WhatsApp</a>
-    <a class="mg-contact-secondary" href="mailto:yurijoaotaiobo@gmail.com?subject=Publicidade%20e%20parcerias%20-%20MundoGames">Solicitar parceria ou publicidade</a>
+    <button class="mg-contact-whatsapp" type="button" onclick="window.open('https://wa.me/258859573853','_blank','noopener,noreferrer')" aria-label="Enviar mensagem à equipa editorial pelo WhatsApp">Enviar mensagem pelo WhatsApp</button>
+    <button class="mg-contact-secondary" type="button" onclick="window.location.href='mailto:yurijoaotaiobo@gmail.com?subject=Publicidade%20e%20parcerias%20-%20MundoGames'">Solicitar parceria ou publicidade</button>
   </div>
   <div class="mg-contact-details">
     <span>Email: <a href="mailto:yurijoaotaiobo@gmail.com">yurijoaotaiobo@gmail.com</a></span>
