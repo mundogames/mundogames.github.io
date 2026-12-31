@@ -107,6 +107,9 @@
     .job-whatsapp:hover{background:#106c43}
     .job-whatsapp svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
     .job-contact-note{grid-column:1/-1;color:#60796c;font-size:.75rem}
+    .job-contact-actions{display:flex;flex-wrap:wrap;gap:9px}
+    .job-contact-actions .job-whatsapp{background:#173b5c;box-shadow:none}
+    .job-contact-actions .job-whatsapp:hover{background:#102b49}
     .job-disclaimer{margin:17px 0 0;padding:13px 15px;border-left:3px solid #d7b66e;border-radius:8px;background:#f5f6f7;color:#596a79;font-size:.78rem;line-height:1.55}
     @media(max-width:760px){.job-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:560px){.job-banner{align-items:flex-start;flex-direction:column;padding:12px 16px}.job-heading{align-items:flex-start;gap:12px}.job-icon{flex-basis:48px;width:48px;height:48px;border-radius:12px}.job-icon svg{width:25px;height:25px}.job-highlight{align-items:flex-start;flex-direction:column}.job-highlight-note{align-self:flex-start}.job-apply-panel{grid-template-columns:1fr}.job-whatsapp{width:100%}.job-contact-note{grid-column:auto}}
@@ -184,8 +187,56 @@
       <div class="listing-panel" id="oportunidades">
         <div class="listing-head">
           <h3>Vagas publicadas no MundoGames</h3>
-          <span class="status">1 oportunidade publicada</span>
+          <span class="status">2 oportunidades publicadas</span>
         </div>
+        <article class="job-card job-card-featured" aria-labelledby="job-seguranca-title">
+          <div class="job-banner">
+            <span class="job-urgent"><span class="job-pulse" aria-hidden="true"></span> Nova oportunidade · disponibilidade imediata indicada</span>
+            <span class="job-date">Prazo não indicado</span>
+          </div>
+          <div class="job-body">
+            <div class="job-heading">
+              <div class="job-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+              <div class="job-heading-copy">
+                <span class="job-category">SEGURANÇA · VIGILÂNCIA</span>
+                <h4 class="job-title" id="job-seguranca-title">Agente de Segurança</h4>
+                <p class="job-location"><span aria-hidden="true">⌖</span> Bairro Central · Maputo</p>
+              </div>
+            </div>
+            <div class="job-highlight">
+              <div><span class="job-highlight-label">REMUNERAÇÃO MENSAL INDICADA</span><strong>5.000 MT</strong></div>
+              <span class="job-highlight-note">24h de serviço · dia sim, dia não</span>
+            </div>
+            <div class="job-facts" aria-label="Detalhes da oportunidade">
+              <div class="job-fact"><span>Função</span><strong>Agente de Segurança</strong></div>
+              <div class="job-fact"><span>Local de trabalho</span><strong>Bairro Central, Maputo</strong></div>
+              <div class="job-fact"><span>Regime indicado</span><strong>24h de serviço, alternado</strong></div>
+              <div class="job-fact"><span>Entidade anunciante</span><strong>Hoppe Agency &amp; Services</strong></div>
+            </div>
+            <div class="job-section-block">
+              <h5 class="job-subtitle"><span class="job-step">01</span> Requisitos indicados</h5>
+              <ul class="job-list job-checklist">
+                <li>Responsabilidade e pontualidade</li>
+                <li>Disciplina e boa conduta</li>
+                <li>Experiência na área de segurança (preferencial)</li>
+                <li>Disponibilidade imediata, conforme o anúncio</li>
+              </ul>
+            </div>
+            <div class="job-section-block">
+              <h5 class="job-subtitle"><span class="job-step">02</span> Informações a confirmar</h5>
+              <p class="job-intro">O anúncio não indica prazo de candidatura, tipo de contrato, local exato do posto, benefícios ou detalhes adicionais sobre o regime de 24 horas. Confirme essas condições diretamente com a entidade antes de aceitar a proposta.</p>
+            </div>
+            <div class="job-apply-panel">
+              <div class="job-apply-copy"><strong>Tem interesse nesta oportunidade?</strong><span>Ligue para um dos contactos fornecidos no anúncio.</span></div>
+              <div class="job-contact-actions">
+                <a class="job-whatsapp" href="tel:+258825484191">Ligar: 82 548 4191</a>
+                <a class="job-whatsapp" href="tel:+258845428124">Ligar: 84 542 8124</a>
+              </div>
+              <span class="job-contact-note">Contactos indicados pelo anunciante. Não foi fornecido um prazo de encerramento.</span>
+            </div>
+            <p class="job-disclaimer"><strong>Nota de transparência:</strong> oportunidade divulgada com as informações fornecidas em nome da Hoppe Agency &amp; Services. O MundoGames não confirmou de forma independente a identidade da entidade, a existência do posto ou as condições de trabalho. Confirme a identidade do recrutador, o local, o horário, a remuneração e as condições antes de entregar documentos ou aceitar a proposta. A publicação não garante contratação.</p>
+          </div>
+        </article>
         <article class="job-card job-card-featured" aria-labelledby="job-diarista-title">
           <div class="job-banner">
             <span class="job-urgent"><span class="job-pulse" aria-hidden="true"></span> Oportunidade em destaque · Entrevista hoje</span>
