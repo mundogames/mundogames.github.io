@@ -1685,55 +1685,64 @@ header{overflow:visible!important;z-index:1100!important}.mg-more-button{z-index
 var select=document.getElementById("mg-language-select");
 if(!select)return;
 var COOKIE_DOMAIN="; domain=.mundogames.co.mz";
-var pendingLanguage="";
 function readCookie(name){var m=document.cookie.match(new RegExp("(?:^|; )"+name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"=([^;]*)"));return m?decodeURIComponent(m[1]):"";}
 function setCookie(name,value){document.cookie=name+"="+encodeURIComponent(value)+"; path=/; max-age=31536000; SameSite=Lax"+COOKIE_DOMAIN;}
 function clearCookie(name){document.cookie=name+"=; path=/; max-age=0; SameSite=Lax";document.cookie=name+"=; path=/; domain=.mundogames.co.mz; max-age=0; SameSite=Lax";}
-function applyLanguage(code){
+var countryLanguage={
+AF:"fa",AL:"sq",DZ:"ar",AD:"ca",AO:"pt",AG:"en",AR:"es",AM:"hy",AU:"en",AT:"de",AZ:"az",BS:"en",BH:"ar",BD:"bn",BB:"en",BY:"ru",BE:"nl",BZ:"en",BJ:"fr",BT:"dz",BO:"es",BA:"bs",BW:"en",BR:"pt",BN:"ms",BG:"bg",BF:"fr",BI:"rn",CV:"pt",KH:"km",CM:"fr",CA:"en",CF:"fr",TD:"fr",CL:"es",CN:"zh-CN",CO:"es",KM:"ar",CG:"fr",CD:"fr",CR:"es",CI:"fr",HR:"hr",CU:"es",CY:"el",CZ:"cs",DK:"da",DJ:"fr",DM:"en",DO:"es",EC:"es",EG:"ar",SV:"es",GQ:"es",ER:"ti",EE:"et",SZ:"en",ET:"am",FJ:"en",FI:"fi",FR:"fr",GA:"fr",GM:"en",GE:"ka",DE:"de",GH:"en",GR:"el",GD:"en",GT:"es",GN:"fr",GW:"pt",GY:"en",HT:"fr",HN:"es",HU:"hu",IS:"is",IN:"hi",ID:"id",IR:"fa",IQ:"ar",IE:"en",IL:"he",IT:"it",JM:"en",JP:"ja",JO:"ar",KZ:"kk",KE:"sw",KI:"en",KP:"ko",KR:"ko",KW:"ar",KG:"ky",LA:"lo",LV:"lv",LB:"ar",LS:"en",LR:"en",LY:"ar",LI:"de",LT:"lt",LU:"fr",MG:"mg",MW:"en",MY:"ms",MV:"dv",ML:"fr",MT:"mt",MH:"en",MR:"ar",MU:"en",MX:"es",FM:"en",MD:"ro",MC:"fr",MN:"mn",ME:"sr",MA:"ar",MZ:"pt",MM:"my",NA:"en",NR:"en",NP:"ne",NL:"nl",NZ:"en",NI:"es",NE:"fr",NG:"en",MK:"mk",NO:"no",OM:"ar",PK:"ur",PW:"en",PA:"es",PG:"en",PY:"es",PE:"es",PH:"tl",PL:"pl",PT:"pt",QA:"ar",RO:"ro",RU:"ru",RW:"rw",KN:"en",LC:"en",VC:"en",WS:"sm",SM:"it",ST:"pt",SA:"ar",SN:"fr",RS:"sr",SC:"en",SL:"en",SG:"en",SK:"sk",SI:"sl",SB:"en",SO:"so",ZA:"en",SS:"en",ES:"es",LK:"si",SD:"ar",SR:"nl",SE:"sv",CH:"de",SY:"ar",TJ:"tg",TZ:"sw",TH:"th",TL:"pt",TG:"fr",TO:"to",TT:"en",TN:"ar",TR:"tr",TM:"tk",TV:"en",UG:"en",UA:"uk",AE:"ar",GB:"en",US:"en",UY:"es",UZ:"uz",VU:"bi",VA:"it",VE:"es",VN:"vi",YE:"ar",ZM:"en",ZW:"en",PS:"ar"
+};
+var languageNames={af:"Africâner",am:"Amárico",ar:"Árabe",az:"Azerbaijano",bg:"Búlgaro",bi:"Bislama",bn:"Bengali",bs:"Bósnio",ca:"Catalão",cs:"Checo",da:"Dinamarquês",de:"Alemão",dv:"Divehi",dz:"Dzongkha",el:"Grego",en:"Inglês",es:"Espanhol",et:"Estónio",fa:"Persa",fi:"Finlandês",fr:"Francês",he:"Hebraico",hi:"Hindi",hr:"Croata",hu:"Húngaro",hy:"Arménio",id:"Indonésio",is:"Islandês",it:"Italiano",ja:"Japonês",ka:"Georgiano",kk:"Cazaque",km:"Khmer",ko:"Coreano",ky:"Quirguiz",lo:"Lao",lt:"Lituano",lv:"Letão",mg:"Malgaxe",mk:"Macedónio",mn:"Mongol",ms:"Malaio",mt:"Maltês",my:"Birmanês",ne:"Nepalês",nl:"Neerlandês",no:"Norueguês",pl:"Polaco",pt:"Português",ro:"Romeno",rn:"Kirundi",ru:"Russo",rw:"Quiniaruanda",si:"Cingalês",sk:"Eslovaco",sl:"Esloveno",sm:"Samoano",so:"Somali",sq:"Albanês",sr:"Sérvio",sv:"Sueco",sw:"Suaíli",ta:"Tâmil",tg:"Tajique",th:"Tailandês",ti:"Tigrínia",tk:"Turcomeno",tl:"Filipino",to:"Tonganês",tr:"Turco",uk:"Ucraniano",ur:"Urdu",uz:"Usbeque",vi:"Vietnamita","zh-CN":"Chinês"};
+var displayNames;
+try{displayNames=new Intl.DisplayNames(["pt"],{type:"region"});}catch(e){displayNames=null;}
+function flag(code){return String.fromCodePoint.apply(null,code.split("").map(function(c){return 127397+c.charCodeAt(0);}));}
+function countryName(code){return displayNames?displayNames.of(code):code;}
+function buildCountryList(){
+ var codes=Object.keys(countryLanguage).sort(function(a,b){return countryName(a).localeCompare(countryName(b),"pt");});
+ select.innerHTML="";
+ var placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="🌍 Escolha o seu país";placeholder.disabled=true;select.appendChild(placeholder);
+ codes.forEach(function(code){
+  var lang=countryLanguage[code],option=document.createElement("option");
+  option.value=code;option.setAttribute("data-language",lang);
+  option.textContent=flag(code)+"  "+countryName(code)+" — "+(languageNames[lang]||lang);
+  select.appendChild(option);
+ });
+ var savedCountry=readCookie("mg_user_country")||"MZ";
+ if(countryLanguage[savedCountry])select.value=savedCountry;else select.value="MZ";
+}
+function applyLanguage(code,country){
  if(!code)return;
- if(code==="pt"){clearCookie("mg_user_lang");clearCookie("googtrans");location.reload();return;}
+ if(country)setCookie("mg_user_country",country);
+ if(code==="pt"){setCookie("mg_user_lang","pt");clearCookie("googtrans");location.reload();return;}
  setCookie("mg_user_lang",code);
  setCookie("googtrans","/pt/"+code);
- pendingLanguage=code;
  var combo=document.querySelector(".goog-te-combo");
- if(combo){
-  combo.value=code;
-  combo.dispatchEvent(new Event("change",{bubbles:true}));
-  pendingLanguage="";
-  return;
- }
+ if(combo){combo.value=code;combo.dispatchEvent(new Event("change",{bubbles:true}));return;}
  var tries=0,wait=setInterval(function(){
   var ready=document.querySelector(".goog-te-combo");
-  if(ready){
-   clearInterval(wait);ready.value=code;
-   ready.dispatchEvent(new Event("change",{bubbles:true}));
-   pendingLanguage="";
-  }else if(++tries>=40){clearInterval(wait);}
+  if(ready){clearInterval(wait);ready.value=code;ready.dispatchEvent(new Event("change",{bubbles:true}));}
+  else if(++tries>=40)clearInterval(wait);
  },250);
 }
-var manual=readCookie("mg_user_lang"),saved=readCookie("googtrans").split("/").pop();
-if(manual&&Array.prototype.some.call(select.options,function(o){return o.value===manual;}))select.value=manual;
-else if(saved&&Array.prototype.some.call(select.options,function(o){return o.value===saved;}))select.value=saved;
+buildCountryList();
+var savedLang=readCookie("mg_user_lang"),savedCountry=readCookie("mg_user_country")||"MZ";
 window.googleTranslateElementInit=function(){
  if(!window.google||!google.translate||!google.translate.TranslateElement)return;
  new google.translate.TranslateElement({pageLanguage:"pt",autoDisplay:false,multilanguagePage:true},"google_translate_element");
  var tries=0,wait=setInterval(function(){
   var combo=document.querySelector(".goog-te-combo");
-  if(combo){
-   clearInterval(wait);
-   var code=pendingLanguage||manual||saved;
-   if(code&&code!=="pt"){combo.value=code;combo.dispatchEvent(new Event("change",{bubbles:true}));}
-  }else if(++tries>=80){clearInterval(wait);}
+  if(combo){clearInterval(wait);var lang=savedLang||countryLanguage[savedCountry]||"pt";if(lang!=="pt"){combo.value=lang;combo.dispatchEvent(new Event("change",{bubbles:true}));}}
+  else if(++tries>=80)clearInterval(wait);
  },250);
 };
 select.addEventListener("change",function(){
- var code=select.value;
- if(code)applyLanguage(code);
+ var option=select.options[select.selectedIndex];
+ if(!option||!option.value)return;
+ applyLanguage(option.getAttribute("data-language"),option.value);
 });
 var g=document.createElement("script");
 g.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
 g.async=true;
-g.onerror=function(){select.title="A lista de idiomas está disponível, mas a tradução está temporariamente indisponível.";};
+g.onerror=function(){select.title="A lista de países está disponível, mas a tradução está temporariamente indisponível.";};
 document.head.appendChild(g);
 })();</script>
 
