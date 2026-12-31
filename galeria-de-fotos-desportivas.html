@@ -1053,6 +1053,13 @@ button { cursor: pointer; }
       <button class="gallery-filter" type="button" data-filter="basquetebol" aria-pressed="false">Basquetebol</button>
       <button class="gallery-filter" type="button" data-filter="benim" aria-pressed="false">Benim</button>
       <button class="gallery-filter" type="button" data-filter="recentes" aria-pressed="false">Atualizações recentes</button>
+      <button class="gallery-filter" type="button" data-filter="mocambique" aria-pressed="false">Moçambique</button>
+      <button class="gallery-filter" type="button" data-filter="angola" aria-pressed="false">Angola</button>
+      <button class="gallery-filter" type="button" data-filter="benim" aria-pressed="false">Benim</button>
+      <button class="gallery-filter" type="button" data-filter="guine" aria-pressed="false">Guiné</button>
+      <button class="gallery-filter" type="button" data-filter="camaroes" aria-pressed="false">Camarões</button>
+      <button class="gallery-filter" type="button" data-filter="nigeria" aria-pressed="false">Nigéria</button>
+      <button class="gallery-filter" type="button" data-filter="marrocos" aria-pressed="false">Marrocos</button>
     </div>
     <p id="gallery-result-count" class="gallery-result-count" aria-live="polite">A carregar fotografias…</p>
     <p id="gallery-no-results" class="gallery-no-results" hidden>Não encontrámos fotografias com esses critérios. Experimenta outra pesquisa ou escolhe “Todas”.</p>
@@ -1398,21 +1405,35 @@ document.head.appendChild(g);
   var empty=document.getElementById("gallery-no-results");
   if(!cards.length||!buttons.length||!count)return;
   cards.forEach(function(card){
-    if(card.dataset.categories)return;
     var section=card.closest(".gallery-section");
     var id=section?section.id:"";
-    var alt=(card.querySelector("img")||{}).alt||"";
-    if(id==="atualizacoes-recentes"){
-      var recentText=alt+" "+card.textContent;var recentCats=/basquetebol|basketball|ferroviario|al ahly/i.test(recentText)?"recentes basquetebol":"recentes futebol";if(/benim|benin|guépards/i.test(recentText))recentCats+=" benim";card.dataset.categories=recentCats;
-    }else if(id==="jogadores-benim"){
-      card.dataset.categories="benim futebol";
-    }else if(id==="desporto-internacional"){
-      card.dataset.categories=/jamal|basketball|basquetebol/i.test(alt+" "+card.textContent)?"basquetebol":"futebol";
-    }else if(id==="basquetebol-africano"){
-      card.dataset.categories="basquetebol";
-    }else{
-      card.dataset.categories="futebol";
+    var img=card.querySelector("img");
+    var alt=img?img.alt:"";
+    var searchable=(alt+" "+card.textContent).toLocaleLowerCase("pt-MZ");
+    var existing=(card.dataset.categories||"").split(/\s+/).filter(Boolean);
+    var base=existing.length?existing:[];
+    if(!base.length){
+      if(id==="atualizacoes-recentes"){
+        base=/basquetebol|basketball|ferroviario|al ahly/i.test(searchable)?["recentes","basquetebol"]:["recentes","futebol"];
+      }else if(id==="jogadores-benim"){
+        base=["benim","futebol"];
+      }else if(id==="desporto-internacional"){
+        base=/jamal|basketball|basquetebol/i.test(searchable)?["basquetebol"]:["futebol"];
+      }else if(id==="basquetebol-africano"){
+        base=["basquetebol"];
+      }else{
+        base=["futebol"];
+      }
     }
+    var countries=[];
+    if(/moçambique|mozambique|mambas|ratifo|ferroviario/i.test(searchable))countries.push("mocambique");
+    if(/angola|angolano|angolana|wiliete/i.test(searchable))countries.push("angola");
+    if(/benim|benin|guépards/i.test(searchable))countries.push("benim");
+    if(/guiné|guinea|paulo duarte/i.test(searchable))countries.push("guine");
+    if(/camarões|cameroon/i.test(searchable))countries.push("camaroes");
+    if(/nigéria|nigeria|pallas kunaiyi/i.test(searchable))countries.push("nigeria");
+    if(/marrocos|morocco/i.test(searchable))countries.push("marrocos");
+    card.dataset.categories=Array.from(new Set(base.concat(countries))).join(" ");
   });
   function applyFilter(){
     var active=document.querySelector(".gallery-filter.is-active");
@@ -1421,7 +1442,8 @@ document.head.appendChild(g);
     var visible=0;
     cards.forEach(function(card){
       var cats=(card.dataset.categories||"").split(/\s+/);
-      var haystack=(card.textContent+" "+((card.querySelector("img")||{}).alt||"")).toLocaleLowerCase("pt-MZ");
+      var img=card.querySelector("img");
+      var haystack=(card.textContent+" "+(img?img.alt:"")).toLocaleLowerCase("pt-MZ");
       var show=(category==="todos"||cats.indexOf(category)!==-1)&&(!query||haystack.indexOf(query)!==-1);
       card.hidden=!show;
       if(show)visible++;
@@ -1441,7 +1463,10 @@ document.head.appendChild(g);
       button.setAttribute("aria-pressed",selected?"true":"false");
     });
   }
-  buttons.forEach(function(button){button.addEventListener("click",function(){buttons.forEach(function(item){item.classList.remove("is-active");item.setAttribute("aria-pressed","false");});button.classList.add("is-active");button.setAttribute("aria-pressed","true");applyFilter();});});
+  buttons.forEach(function(button){button.addEventListener("click",function(){
+    buttons.forEach(function(item){item.classList.remove("is-active");item.setAttribute("aria-pressed","false");});
+    button.classList.add("is-active");button.setAttribute("aria-pressed","true");applyFilter();
+  });});
   if(search)search.addEventListener("input",applyFilter);
   applyFilter();
 })();
